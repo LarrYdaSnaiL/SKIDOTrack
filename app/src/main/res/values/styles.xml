@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!--    Default Theme   -->
+    <style name="Theme.SKIDOTrack" parent="android:Theme.Material.Light.NoActionBar">
+
+    </style>
+    <!--    Default Theme   -->
+
+    <!--    Boy Theme   -->
+    <style name="Boy" parent="Theme.SKIDOTrack">
+
+    </style>
+    <!--    Boy Theme   -->
+
+    <!--    Girl Theme  -->
+    <style name="Girl" parent="Theme.SKIDOTrack">
+
+    </style>
+    <!--    Girl Theme  -->
+
+</resources>

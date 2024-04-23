@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "743518516680",
+    "project_id": "skidotracck",
+    "storage_bucket": "skidotracck.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:743518516680:android:59a9649bf4fdf9e5d67cfd",
+        "android_client_info": {
+          "package_name": "com.susaidsekuad.skidotrack"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBESlJGeroW-xIke4o4eZ8wAeUp8fy7G-k"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
