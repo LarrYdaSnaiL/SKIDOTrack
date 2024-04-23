@@ -2,9 +2,7 @@
 <resources>
 
     <!--    Default Theme   -->
-    <style name="Theme.SKIDOTrack" parent="android:Theme.Material.Light.NoActionBar">
-
-    </style>
+    <style name="Theme.SKIDOTrack" parent="Theme.AppCompat.Light.NoActionBar"/>
     <!--    Default Theme   -->
 
     <!--    Boy Theme   -->
