@@ -2,20 +2,31 @@
 <resources>
     <!--    Default Palette  -->
     <color name="transparent">#00000000</color>
+
     <color name="white">#FFFFFF</color>
     <color name="black">#000000</color>
-    <color name="gray">#808080</color>
-    <color name="light_gray">#D3D3D3</color>
-    <color name="clay">#EEEBE3</color>
 
+    <color name="lightGray">#D3D3D3</color>
+    <color name="gray">#808080</color>
+    <color name="darkGray">#515151</color>
+
+    <color name="orange">#FF9A00</color>
     <!--    Default Palette  -->
 
-    <!--    Boy Palette    -->
+    <!--    Background Color    -->
+    <color name="clay">#EEEBE3</color>
+    <!--    Background Color    -->
 
+    <!--    Boy Palette    -->
+    <color name="lightBlue">#00A6DA</color>
+    <color name="blue">#006BB9</color>
+    <color name="darkBlue">#3B289C</color>
     <!--    Boy Palette    -->
 
     <!--    Girl Palette    -->
-
+    <color name="lightPink">#EC84BC</color>
+    <color name="pink">#DC458C</color>
+    <color name="darkPink">#B72B82</color>
     <!--    Girl Palette    -->
 
 </resources>

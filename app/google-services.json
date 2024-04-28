@@ -12,7 +12,20 @@
           "package_name": "com.susaidsekuad.skidotrack"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "743518516680-bi7t1qd6i91hg8njfrn5efmkahurml8m.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.susaidsekuad.skidotrack",
+            "certificate_hash": "84bd1fd95ab2ed1c7ad8b47a44628c28ecb8af70"
+          }
+        },
+        {
+          "client_id": "743518516680-7jr9n9norplalbicmc900jo6v5n8l5ed.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyBESlJGeroW-xIke4o4eZ8wAeUp8fy7G-k"
@@ -20,7 +33,12 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "743518516680-7jr9n9norplalbicmc900jo6v5n8l5ed.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }
