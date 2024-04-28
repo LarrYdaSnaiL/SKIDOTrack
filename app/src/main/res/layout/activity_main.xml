@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/clay">
+    android:background="@color/clay"
+    tools:context=".activities.MainActivity">
 
     <ImageView
         android:id="@+id/logo"
@@ -22,164 +24,89 @@
         android:layout_centerHorizontal="true"
         android:fontFamily="@font/poppinsbold"
         android:text="SKIDOTrack"
-        android:textColor="@color/darkGray"
+        android:textColor="@color/black"
         android:textSize="20sp" />
 
-    <LinearLayout
-        android:id="@+id/form"
+    <androidx.cardview.widget.CardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_below="@id/tvLogo"
-        android:layout_marginTop="20dp"
-        android:orientation="vertical">
+        android:layout_centerInParent="true"
+        android:layout_margin="20dp"
+        app:cardBackgroundColor="@color/brown"
+        app:cardCornerRadius="15dp">
 
-        <RelativeLayout
-            android:id="@+id/formLogin"
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="30dp"
-            android:layout_marginEnd="30dp">
+            android:layout_height="match_parent"
+            android:layout_margin="20dp"
+            android:orientation="vertical">
 
-            <EditText
-                android:id="@+id/emailLogin"
+            <Button
+                android:id="@+id/btnLogin"
                 android:layout_width="match_parent"
                 android:layout_height="50dp"
-                android:background="@drawable/input_box"
-                android:drawableStart="@drawable/app_email"
-                android:drawablePadding="10dp"
-                android:drawableTint="@color/gray"
-                android:fontFamily="@font/poppinsregular"
-                android:hint="Email"
-                android:includeFontPadding="false"
-                android:inputType="textEmailAddress"
-                android:padding="10dp"
-                android:textColor="@color/darkGray"
-                android:textColorHint="@color/gray"
-                android:textSize="16sp" />
+                android:layout_marginStart="30dp"
+                android:layout_marginEnd="30dp"
+                android:layout_marginBottom="20dp"
+                android:background="@drawable/input_button"
+                android:fontFamily="@font/poppinsbold"
+                android:text="MASUK"
+                android:textColor="@color/black"
+                android:textSize="14sp" />
 
-            <EditText
-                android:id="@+id/passwordLogin"
+            <Button
+                android:id="@+id/btnDaftar"
                 android:layout_width="match_parent"
                 android:layout_height="50dp"
-                android:layout_below="@id/emailLogin"
-                android:layout_marginTop="10dp"
-                android:background="@drawable/input_box"
-                android:drawableStart="@drawable/app_password_on"
-                android:drawablePadding="10dp"
-                android:drawableTint="@color/gray"
-                android:fontFamily="@font/poppinsregular"
-                android:hint="Kata Sandi"
-                android:includeFontPadding="false"
-                android:inputType="textPassword"
-                android:padding="10dp"
-                android:textColor="@color/darkGray"
-                android:textColorHint="@color/gray"
-                android:textSize="16sp" />
+                android:layout_marginStart="30dp"
+                android:layout_marginEnd="30dp"
+                android:layout_marginBottom="20dp"
+                android:background="@drawable/input_button"
+                android:fontFamily="@font/poppinsbold"
+                android:text="DAFTAR"
+                android:textColor="@color/black"
+                android:textSize="14sp" />
 
-        </RelativeLayout>
-
-        <RelativeLayout
-            android:id="@+id/formDaftar"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="30dp"
-            android:layout_marginEnd="30dp"
-            android:visibility="gone">
-
-            <EditText
-                android:id="@+id/namaDaftar"
+            <RelativeLayout
                 android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:background="@drawable/input_box"
-                android:drawableStart="@drawable/img_person"
-                android:drawablePadding="10dp"
-                android:drawableTint="@color/gray"
-                android:fontFamily="@font/poppinsregular"
-                android:hint="Nama Lengkap"
-                android:includeFontPadding="false"
-                android:inputType="textEmailAddress"
-                android:padding="10dp"
-                android:textColor="@color/darkGray"
-                android:textColorHint="@color/gray"
-                android:textSize="16sp" />
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="20dp">
 
-            <EditText
-                android:id="@+id/emailDaftar"
-                android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:layout_below="@id/namaDaftar"
-                android:layout_marginTop="10dp"
-                android:background="@drawable/input_box"
-                android:drawableStart="@drawable/app_email"
-                android:drawablePadding="10dp"
-                android:drawableTint="@color/gray"
-                android:fontFamily="@font/poppinsregular"
-                android:hint="Email"
-                android:includeFontPadding="false"
-                android:inputType="textEmailAddress"
-                android:padding="10dp"
-                android:textColor="@color/darkGray"
-                android:textColorHint="@color/gray"
-                android:textSize="16sp" />
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_centerVertical="true"
+                    android:src="@color/lightBrown" />
 
-            <EditText
-                android:id="@+id/passwordDaftar"
-                android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:layout_below="@id/emailDaftar"
-                android:layout_marginTop="10dp"
-                android:background="@drawable/input_box"
-                android:drawableStart="@drawable/app_password_on"
-                android:drawablePadding="10dp"
-                android:drawableTint="@color/gray"
-                android:fontFamily="@font/poppinsregular"
-                android:hint="Kata Sandi"
-                android:includeFontPadding="false"
-                android:inputType="textPassword"
-                android:padding="10dp"
-                android:textColor="@color/darkGray"
-                android:textColorHint="@color/gray"
-                android:textSize="16sp" />
-        </RelativeLayout>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerHorizontal="true"
+                    android:background="@color/brown"
+                    android:fontFamily="@font/poppinsmedium"
+                    android:includeFontPadding="false"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:text="Atau"
+                    android:textColor="@color/lightBrown" />
+            </RelativeLayout>
 
-        <CheckBox
-            android:id="@+id/showPassword"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="40dp"
-            android:layout_marginTop="5dp"
-            android:fontFamily="@font/poppinsregular"
-            android:includeFontPadding="false"
-            android:text="Lihat Kata Sandi"
-            android:textSize="14sp" />
-    </LinearLayout>
+            <androidx.cardview.widget.CardView
+                android:id="@+id/btnGoogle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                app:cardBackgroundColor="@color/lightBrown"
+                app:cardCornerRadius="100dp">
 
-    <Button
-        android:id="@+id/btnLogin"
-        android:layout_width="match_parent"
-        android:layout_height="40dp"
-        android:layout_below="@id/form"
-        android:layout_centerHorizontal="true"
-        android:layout_marginStart="80dp"
-        android:layout_marginTop="50dp"
-        android:layout_marginEnd="80dp"
-        android:background="@drawable/input_button"
-        android:text="MASUK"
-        android:textColor="@color/white"
-        android:textSize="14sp" />
+                <ImageView
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
+                    android:layout_gravity="center"
+                    android:layout_margin="3dp"
+                    android:src="@drawable/img_google" />
 
-    <Button
-        android:id="@+id/btnDaftar"
-        android:layout_width="match_parent"
-        android:layout_height="40dp"
-        android:layout_below="@id/btnLogin"
-        android:layout_centerHorizontal="true"
-        android:layout_marginStart="80dp"
-        android:layout_marginTop="10dp"
-        android:layout_marginEnd="80dp"
-        android:background="@drawable/input_button"
-        android:text="DAFTAR"
-        android:textColor="@color/white"
-        android:textSize="14sp" />
-
+            </androidx.cardview.widget.CardView>
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
 </RelativeLayout>

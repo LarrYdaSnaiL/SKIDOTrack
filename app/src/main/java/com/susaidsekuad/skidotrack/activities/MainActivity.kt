@@ -1,186 +1,106 @@
 package com.susaidsekuad.skidotrack.activities
 
-import android.app.Activity
-import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import android.text.InputType
-import android.view.View
-import android.view.inputmethod.InputMethodManager
-import android.widget.AdapterView
-import android.widget.ArrayAdapter
-import android.widget.Toast
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.constraintlayout.widget.ConstraintSet
-import androidx.core.content.ContextCompat
-import androidx.core.content.res.ResourcesCompat
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.isVisible
-import com.google.firebase.Firebase
+import androidx.credentials.CredentialManager
+import androidx.credentials.CustomCredential
+import androidx.credentials.GetCredentialRequest
+import androidx.credentials.GetCredentialResponse
+import androidx.credentials.exceptions.GetCredentialException
+import androidx.lifecycle.lifecycleScope
+import com.google.android.libraries.identity.googleid.GetGoogleIdOption
+import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
+import com.google.android.libraries.identity.googleid.GoogleIdTokenParsingException
+import com.google.firebase.auth.AuthCredential
 import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.firestore.firestore
-import com.google.firebase.storage.storage
+import com.google.firebase.auth.FirebaseUser
+import com.google.firebase.auth.GoogleAuthProvider
 import com.susaidsekuad.skidotrack.R
 import com.susaidsekuad.skidotrack.databinding.ActivityMainBinding
+import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
 
-    private var jk: String? = null
-    private var auth = FirebaseAuth.getInstance()
-    private var db = Firebase.firestore
+    private lateinit var auth: FirebaseAuth
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        binding.showPassword.setOnCheckedChangeListener { _, isChecked ->
-            if (isChecked) {
-                binding.passwordLogin.inputType = InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
-                binding.passwordDaftar.inputType = InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
-
-                binding.passwordLogin.includeFontPadding = false
-                binding.passwordDaftar.includeFontPadding = false
-                binding.passwordLogin.typeface =
-                    ResourcesCompat.getFont(this, R.font.poppinsregular)
-                binding.passwordDaftar.typeface =
-                    ResourcesCompat.getFont(this, R.font.poppinsregular)
-            } else {
-                binding.passwordLogin.inputType =
-                    InputType.TYPE_TEXT_VARIATION_PASSWORD or InputType.TYPE_CLASS_TEXT
-                binding.passwordDaftar.inputType =
-                    InputType.TYPE_TEXT_VARIATION_PASSWORD or InputType.TYPE_CLASS_TEXT
-
-                binding.passwordLogin.includeFontPadding = false
-                binding.passwordDaftar.includeFontPadding = false
-                binding.passwordLogin.typeface =
-                    ResourcesCompat.getFont(this, R.font.poppinsregular)
-                binding.passwordDaftar.typeface =
-                    ResourcesCompat.getFont(this, R.font.poppinsregular)
-            }
-        }
-
         binding.btnLogin.setOnClickListener {
-            hideKeyboard()
-
-            if (binding.formLogin.isVisible) {
-                val email = binding.emailLogin.text.toString()
-                val password = binding.passwordLogin.text.toString()
-
-                if (email.isNotEmpty() && password.isNotEmpty()) {
-                    auth.signInWithEmailAndPassword(email, password)
-                        .addOnCompleteListener { login ->
-                            if (login.isSuccessful) {
-                                Toast.makeText(
-                                    this,
-                                    "Login Berhasil!",
-                                    Toast.LENGTH_SHORT
-                                ).show()
-                                startActivity(Intent(this, DataAnakActivity::class.java))
-                            } else {
-                                Toast.makeText(
-                                    this,
-                                    "Login Gagal!",
-                                    Toast.LENGTH_SHORT
-                                ).show()
-                            }
-                        }
-                } else {
-                    Toast.makeText(
-                        this,
-                        "Email atau Password Kosong",
-                        Toast.LENGTH_SHORT
-                    ).show()
-                }
-            } else {
-                binding.formLogin.visibility = View.VISIBLE
-                binding.formDaftar.visibility = View.GONE
-
-                binding.emailLogin.setText("")
-                binding.passwordLogin.setText("")
-                binding.namaDaftar.setText("")
-                binding.emailDaftar.setText("")
-                binding.passwordDaftar.setText("")
-            }
+            val intent = Intent(this, MasukActivity::class.java)
+            startActivity(intent)
         }
 
         binding.btnDaftar.setOnClickListener {
-            hideKeyboard()
+            val intent = Intent(this, DaftarActivity::class.java)
+            startActivity(intent)
+        }
 
-            if (binding.formDaftar.isVisible) {
-                val nama = binding.namaDaftar.text.toString()
-                val email = binding.emailDaftar.text.toString()
-                val password = binding.passwordDaftar.text.toString()
+        binding.btnGoogle.setOnClickListener {
+            loginWithGoogle()
+        }
+    }
 
-                if (nama.isNotEmpty() && email.isNotEmpty() && password.isNotEmpty()) {
-                    auth.createUserWithEmailAndPassword(email, password)
-                        .addOnCompleteListener { daftar ->
-                            if (daftar.isSuccessful) {
-                                Toast.makeText(
-                                    this,
-                                    "Pendaftaran Berhasil!",
-                                    Toast.LENGTH_SHORT
-                                ).show()
+    private fun loginWithGoogle() {
+        val credentialManager = CredentialManager.create(this)
 
-                                val uid = FirebaseAuth.getInstance().currentUser!!.uid
-                                val user = hashMapOf(
-                                    "email" to email,
-                                    "password" to password,
-                                    "uid" to uid,
-                                    "isUser" to true,
-                                    "isCheck" to false
-                                )
-                                db.collection("Users").document(uid).set(user)
+        val googleIdOption = GetGoogleIdOption.Builder()
+            .setFilterByAuthorizedAccounts(false)
+            .setServerClientId(getString(R.string.web_client_id))
+            .build()
 
-                                startActivity(Intent(this, DataAnakActivity::class.java))
-                            } else {
-                                Toast.makeText(
-                                    this,
-                                    "Pendaftaran Gagal!",
-                                    Toast.LENGTH_SHORT
-                                ).show()
-                            }
-                        }
-                } else {
-                    Toast.makeText(
-                        this,
-                        "Pastikan Semua Bagian Terisi!",
-                        Toast.LENGTH_SHORT
-                    ).show()
-                }
-            } else {
-                binding.formDaftar.visibility = View.VISIBLE
-                binding.formLogin.visibility = View.GONE
+        val request = GetCredentialRequest.Builder()
+            .addCredentialOption(googleIdOption)
+            .build()
 
-                binding.emailLogin.setText("")
-                binding.passwordLogin.setText("")
-                binding.namaDaftar.setText("")
-                binding.emailDaftar.setText("")
-                binding.passwordDaftar.setText("")
+        lifecycleScope.launch {
+            try {
+                val result: GetCredentialResponse = credentialManager.getCredential(
+                    request = request,
+                    context = this@MainActivity,
+                )
+                handleSignIn(result)
+            } catch (e: GetCredentialException) {
+                // Handle error
             }
         }
     }
 
-    //    Untuk Menyembunyikan Keyboard
-    private fun hideKeyboard() {
-        hideKeyboard(currentFocus ?: View(this))
+    private fun handleSignIn(result: GetCredentialResponse) {
+        when (val credential = result.credential) {
+            is CustomCredential -> {
+                if (credential.type == GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL) {
+                    try {
+                        val googleIdTokenCredential =
+                            GoogleIdTokenCredential.createFrom(credential.data)
+                        firebaseAuthWithGoogle(googleIdTokenCredential.idToken)
+                    } catch (e: GoogleIdTokenParsingException) {
+                        // Handle error
+                    }
+                }
+            }
+        }
     }
 
-    private fun Context.hideKeyboard(view: View) {
-        val imm = getSystemService(Activity.INPUT_METHOD_SERVICE) as InputMethodManager
-        imm.hideSoftInputFromWindow(view.windowToken, 0)
+    private fun firebaseAuthWithGoogle(idToken: String) {
+        val credential: AuthCredential = GoogleAuthProvider.getCredential(idToken, null)
+        auth.signInWithCredential(credential)
+            .addOnCompleteListener(this) { task ->
+                if (task.isSuccessful) {
+                    val user: FirebaseUser? = auth.currentUser
+                }
+            }
     }
 
     override fun onStart() {
         super.onStart()
-
         if (FirebaseAuth.getInstance().currentUser != null) {
             val intent = Intent(this, HomeActivity::class.java)
             startActivity(intent)
         }
-
     }
 }
