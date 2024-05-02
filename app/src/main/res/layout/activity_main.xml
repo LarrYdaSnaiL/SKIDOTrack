@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/clay"
+    android:background="@color/bgDefault"
     tools:context=".activities.MainActivity">
 
     <ImageView
@@ -30,7 +30,7 @@
     <androidx.cardview.widget.CardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_centerInParent="true"
+        android:layout_below="@id/tvLogo"
         android:layout_margin="20dp"
         app:cardBackgroundColor="@color/brown"
         app:cardCornerRadius="15dp">

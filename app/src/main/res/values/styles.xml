@@ -2,7 +2,9 @@
 <resources>
 
     <!--    Default Theme   -->
-    <style name="Theme.SKIDOTrack" parent="Theme.AppCompat.Light.NoActionBar" />
+    <style name="Theme.SKIDOTrack" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:statusBarColor">@color/brown</item>
+    </style>
     <!--    Default Theme   -->
 
     <!--    Boy Theme   -->

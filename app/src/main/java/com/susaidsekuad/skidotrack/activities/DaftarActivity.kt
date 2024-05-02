@@ -64,8 +64,8 @@ class DaftarActivity : AppCompatActivity() {
                                 "isCheck" to false
                             )
                             db.collection("Users").document(uid).set(user)
-
                             startActivity(Intent(this, DataAnakActivity::class.java))
+                            finish()
                         } else {
                             Toast.makeText(
                                 this,

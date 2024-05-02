@@ -47,14 +47,14 @@ class MasukActivity : AppCompatActivity() {
                         if (login.isSuccessful) {
                             Toast.makeText(
                                 this,
-                                "Login Berhasil!",
+                                "Berhasil Masuk!",
                                 Toast.LENGTH_SHORT
                             ).show()
                             startActivity(Intent(this, DataAnakActivity::class.java))
                         } else {
                             Toast.makeText(
                                 this,
-                                "Login Gagal!",
+                                "Gagal Masuk!",
                                 Toast.LENGTH_SHORT
                             ).show()
                         }

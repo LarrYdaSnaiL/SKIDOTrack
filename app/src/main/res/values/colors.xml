@@ -14,22 +14,24 @@
     <color name="darkGray">#515151</color>
 
     <color name="orange">#FF9A00</color>
-    <!--    Default Palette  -->
 
-    <!--    Background Color    -->
     <color name="clay">#EEEBE3</color>
-    <!--    Background Color    -->
+
+    <color name="bgDefault">#FFFEF2</color>
+    <!--    Default Palette  -->
 
     <!--    Boy Palette    -->
     <color name="lightBlue">#00A6DA</color>
     <color name="blue">#006BB9</color>
     <color name="darkBlue">#3B289C</color>
+    <color name="bgCowo">#E4F8FF</color>
     <!--    Boy Palette    -->
 
     <!--    Girl Palette    -->
     <color name="lightPink">#EC84BC</color>
     <color name="pink">#DC458C</color>
     <color name="darkPink">#B72B82</color>
+    <color name="bgCewe">#FBE9F3</color>
     <!--    Girl Palette    -->
 
 </resources>
