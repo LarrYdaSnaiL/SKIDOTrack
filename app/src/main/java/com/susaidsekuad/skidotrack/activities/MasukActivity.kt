@@ -6,6 +6,7 @@ import android.content.Intent
 import android.graphics.drawable.Drawable
 import android.os.Bundle
 import android.text.InputType
+import android.util.Log
 import android.view.View
 import android.view.inputmethod.InputMethodManager
 import android.widget.Toast
@@ -39,8 +40,9 @@ class MasukActivity : AppCompatActivity() {
 
         binding.btnLogin.setOnClickListener {
             hideKeyboard()
-            val email = binding.loginEmail.toString()
-            val password = binding.loginPassword.toString()
+            val email = binding.loginEmail.text.toString()
+            val password = binding.loginPassword.text.toString()
+
             if (email.isNotEmpty() && password.isNotEmpty()) {
                 auth.signInWithEmailAndPassword(email, password)
                     .addOnCompleteListener { login ->

@@ -18,5 +18,10 @@
         <item name="android:statusBarColor">@color/pink</item>
     </style>
     <!--    Girl Theme  -->
+    
+    <style name="CustomText">
+        <item name="android:fontFamily">@font/poppinsmedium</item>
+        <item name="android:textSize">12sp</item>
+    </style>
 
 </resources>

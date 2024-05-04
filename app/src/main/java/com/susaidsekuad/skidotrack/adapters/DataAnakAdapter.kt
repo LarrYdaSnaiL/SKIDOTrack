@@ -6,6 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
+import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.cardview.widget.CardView
 import androidx.core.content.ContextCompat
@@ -19,6 +20,7 @@ class DataAnakAdapter(private val context: Context, private val dataAnakList: Ar
     RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
     private lateinit var onItemClickCallback: DataAnakAdapter.OnItemClickCallback
+    private lateinit var onCardClickCallback: DataAnakAdapter.OnCardClickCallback
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
         val itemView =
@@ -28,9 +30,11 @@ class DataAnakAdapter(private val context: Context, private val dataAnakList: Ar
 
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
         val anak = dataAnakList[position]
+
+        anak.umur?.split("/")
         val viewHolder = holder as DataAnakAdapter.ViewHolder
 
-        holder.namaLengkap.text = anak.namaLengkap //holder manggil variable di class tadi dibawah
+        holder.namaLengkap.text = anak.namaLengkap
         holder.umur.text = anak.umur
         holder.jenisKelamin.text = anak.jenisKelamin
         Glide.with(context).load(anak.fotoAnak).into(holder.fotoAnak)
@@ -44,14 +48,26 @@ class DataAnakAdapter(private val context: Context, private val dataAnakList: Ar
         holder.hapus.setOnClickListener {
             onItemClickCallback.onItemClicked(dataAnakList[holder.bindingAdapterPosition])
         }
+
+        holder.click.setOnClickListener {
+            onCardClickCallback.onCardClicked(dataAnakList[holder.bindingAdapterPosition])
+        }
     }
 
     fun setOnClickCallback(onItemClickCallback: OnItemClickCallback) {
         this.onItemClickCallback = onItemClickCallback
     }
 
+    fun setOnCardClickCallback(onItemClickCallback: OnCardClickCallback) {
+        this.onCardClickCallback = onItemClickCallback
+    }
+
     interface OnItemClickCallback {
         fun onItemClicked(data: DataAnak)
+    }
+
+    interface OnCardClickCallback {
+        fun onCardClicked(data: DataAnak)
     }
 
     override fun getItemCount(): Int {
@@ -60,6 +76,7 @@ class DataAnakAdapter(private val context: Context, private val dataAnakList: Ar
 
     class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val card: CardView = itemView.findViewById(R.id.card)
+        val click: LinearLayout = itemView.findViewById(R.id.clickMe)
 
         val namaLengkap: TextView = itemView.findViewById(R.id.namaLengkap)
         val fotoAnak: ImageView = itemView.findViewById(R.id.fotoAnak)

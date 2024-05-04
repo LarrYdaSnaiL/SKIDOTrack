@@ -49,7 +49,6 @@ class DataAnakActivity : AppCompatActivity() {
 
     private lateinit var pUri: Uri
     private var value: Boolean = false
-    private var namaFoto: String? = null
 
     private var jkAnak: String? = null
 
@@ -93,6 +92,15 @@ class DataAnakActivity : AppCompatActivity() {
                     //  Do Something
                 }
                 builder.show()
+            }
+        })
+
+        adapter.setOnCardClickCallback(object : DataAnakAdapter.OnCardClickCallback {
+            override fun onCardClicked(data: DataAnak) {
+                val intent = Intent(this@DataAnakActivity, HomeActivity::class.java)
+                intent.putExtra("namaAnak", data.namaLengkap)
+                intent.putExtra("jkAnak", data.jenisKelamin)
+                startActivity(intent)
             }
         })
 
@@ -165,7 +173,7 @@ class DataAnakActivity : AppCompatActivity() {
                                     db.collection("Users")
                                         .document(FirebaseAuth.getInstance().currentUser!!.uid)
                                         .collection("DataAnak")
-                                        .document("anak_${namaAnak}")
+                                        .document(namaAnak)
                                         .set(dataAnak)
                                         .addOnSuccessListener {
                                             Toast.makeText(
