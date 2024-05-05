@@ -78,6 +78,7 @@
                 android:includeFontPadding="false"
                 android:paddingStart="5dp"
                 android:textColor="@color/black"
+                android:textCursorDrawable="@null"
                 android:textSize="14sp" />
 
             <EditText
@@ -97,6 +98,7 @@
                 android:inputType="textEmailAddress"
                 android:paddingStart="5dp"
                 android:textColor="@color/black"
+                android:textCursorDrawable="@null"
                 android:textSize="14sp" />
 
             <EditText
@@ -116,6 +118,7 @@
                 android:inputType="textPassword"
                 android:paddingStart="5dp"
                 android:textColor="@color/black"
+                android:textCursorDrawable="@null"
                 android:textSize="14sp" />
 
             <CheckBox

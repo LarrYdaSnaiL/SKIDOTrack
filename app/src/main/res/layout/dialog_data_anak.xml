@@ -48,6 +48,7 @@
             android:inputType="text"
             android:paddingStart="5dp"
             android:textColor="@color/black"
+            android:textCursorDrawable="@null"
             android:textSize="14sp" />
 
         <TextView
@@ -137,6 +138,7 @@
                 android:includeFontPadding="false"
                 android:inputType="numberDecimal"
                 android:textAlignment="center"
+                android:textCursorDrawable="@null"
                 android:textSize="14sp" />
 
             <EditText
@@ -152,6 +154,7 @@
                 android:includeFontPadding="false"
                 android:inputType="numberDecimal"
                 android:textAlignment="center"
+                android:textCursorDrawable="@null"
                 android:textSize="14sp" />
 
         </LinearLayout>
