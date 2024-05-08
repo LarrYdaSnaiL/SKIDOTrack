@@ -81,4 +81,9 @@ dependencies {
     implementation(libs.library)
     implementation(libs.glide)
     implementation(libs.joda.time)
+    implementation(libs.compose)
+    implementation(libs.compose.m2)
+    implementation(libs.compose.m3)
+    implementation(libs.core)
+    implementation(libs.views)
 }

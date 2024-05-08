@@ -104,7 +104,7 @@
                     android:layout_height="50dp"
                     android:layout_gravity="center"
                     android:layout_margin="3dp"
-                    android:src="@drawable/img_google" />
+                    android:src="@drawable/app_google" />
 
             </androidx.cardview.widget.CardView>
         </LinearLayout>

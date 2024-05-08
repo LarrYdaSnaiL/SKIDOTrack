@@ -58,6 +58,7 @@ class DaftarActivity : AppCompatActivity() {
                             val uid = FirebaseAuth.getInstance().currentUser!!.uid
                             val user = hashMapOf(
                                 "email" to email,
+                                "namaLengkap" to nama,
                                 "password" to password,
                                 "uid" to uid,
                                 "isUser" to true,

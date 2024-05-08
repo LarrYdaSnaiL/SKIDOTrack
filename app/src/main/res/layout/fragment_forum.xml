@@ -36,7 +36,7 @@
         android:layout_marginTop="10dp"
         android:layout_marginEnd="20dp"
         android:background="@drawable/inp_cowo"
-        android:drawableStart="@drawable/app_bookmark"
+        android:drawableStart="@drawable/forum_bookmark_on"
         android:drawablePadding="10dp"
         android:drawableTint="@color/white"
         android:fontFamily="@font/poppinsmedium"
@@ -49,13 +49,14 @@
         android:textSize="14sp" />
 
     <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_below="@id/bookmark"
         android:layout_marginStart="20dp"
         android:layout_marginTop="10dp"
         android:layout_marginEnd="20dp"
-        tools:listitem="" />
+        tools:listitem="@layout/list_forum" />
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/fab"
@@ -63,12 +64,12 @@
         android:layout_height="60dp"
         android:layout_alignParentEnd="true"
         android:layout_alignParentBottom="true"
-        android:layout_marginEnd="35dp"
-        android:layout_marginBottom="35dp"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="20dp"
         android:elevation="6dp"
         android:src="@drawable/forum_add"
-        android:tint="@color/lightBrown"
-        app:backgroundTint="@color/blue"
+        android:tint="@color/white"
+        app:backgroundTint="@color/lightBlue"
         app:maxImageSize="25dp"
         tools:ignore="ContentDescription" />
 </RelativeLayout>

@@ -13,19 +13,6 @@
         android:layout_height="match_parent"
         android:layout_above="@id/botnav" />
 
-    <com.google.android.material.floatingactionbutton.FloatingActionButton
-        android:id="@+id/fab"
-        android:layout_width="60dp"
-        android:layout_height="60dp"
-        android:layout_above="@id/botnav"
-        android:layout_alignParentEnd="true"
-        android:layout_marginEnd="20dp"
-        android:layout_marginBottom="20dp"
-        android:elevation="6dp"
-        android:src="@drawable/app_add"
-        app:maxImageSize="50dp"
-        tools:ignore="ContentDescription" />
-
     <nl.joery.animatedbottombar.AnimatedBottomBar
         android:id="@+id/botnav"
         android:layout_width="match_parent"

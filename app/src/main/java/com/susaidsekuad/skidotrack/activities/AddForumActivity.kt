@@ -1,0 +1,180 @@
+package com.susaidsekuad.skidotrack.activities
+
+import android.app.Activity
+import android.content.Context
+import android.content.res.ColorStateList
+import android.net.Uri
+import android.os.Build
+import android.os.Bundle
+import android.util.Log
+import android.view.View
+import android.view.inputmethod.InputMethodManager
+import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.RequiresApi
+import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.content.res.AppCompatResources
+import androidx.documentfile.provider.DocumentFile
+import com.google.firebase.Firebase
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.firestore
+import com.google.firebase.storage.storage
+import com.susaidsekuad.skidotrack.R
+import com.susaidsekuad.skidotrack.databinding.ActivityAddForumBinding
+import java.time.LocalDate
+import java.time.LocalTime
+import java.time.format.DateTimeFormatter
+
+class AddForumActivity : AppCompatActivity() {
+    private lateinit var binding: ActivityAddForumBinding
+
+    private var db = Firebase.firestore
+    private var str = Firebase.storage.reference
+
+    private var namaFile: String? = null
+    private lateinit var pUri: Uri
+    private var value: Boolean = false
+
+    @RequiresApi(Build.VERSION_CODES.O)
+    override fun onCreate(savedInstanceState: Bundle?) {
+        if (intent.extras?.getString("jkAnak") == "Laki-Laki") {
+            setTheme(R.style.Boy)
+        } else {
+            setTheme(R.style.Girl)
+        }
+        super.onCreate(savedInstanceState)
+        binding = ActivityAddForumBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+        theme()
+
+        binding.back.setOnClickListener {
+            finish()
+        }
+
+        binding.gallery.setOnClickListener {
+            picker.launch("image/*")
+        }
+
+        val ref = db.collection("Users")
+            .document(FirebaseAuth.getInstance().currentUser!!.uid)
+            .get()
+        var foto: String? = null
+        var nama: String? = null
+
+        ref.addOnSuccessListener {
+            nama = it.data?.get("namaLengkap")?.toString()
+            foto = it.data?.get("fotoOrtu")?.toString()
+        }
+
+        binding.kirim.setOnClickListener {
+            hideKeyboard()
+            val uid = FirebaseAuth.getInstance().currentUser!!.uid
+            val pesan = binding.isiPesan.text.toString()
+
+            val currentTime = LocalTime.now()
+            val formatterTime = DateTimeFormatter.ofPattern("HH:mm")
+
+            val currentDate = LocalDate.now()
+            val formatterDate = DateTimeFormatter.ofPattern("dd MMMM yyyy")
+
+            val forumId = getRandomString()
+
+            if (pesan.isNotEmpty() && !value) {
+                val data = hashMapOf(
+                    "idForum" to forumId,
+                    "isiPesan" to pesan,
+                    "fotoOrtu" to foto,
+                    "namaOrtu" to nama,
+                    "fotoPesan" to null,
+                    "tanggal" to currentDate.format(formatterDate),
+                    "jam" to currentTime.format(formatterTime)
+                )
+                db.collection("Forum").document(forumId).set(data)
+                finish()
+            } else if (pesan.isNotEmpty() && value) {
+                val storage = str.child("Forum/$namaFile")
+                storage.putFile(pUri).addOnCompleteListener {
+                    storage.downloadUrl.addOnCompleteListener { task ->
+                        val data = hashMapOf(
+                            "idForum" to forumId,
+                            "namaOrtu" to nama,
+                            "fotoOrtu" to foto,
+                            "isiPesan" to pesan,
+                            "fotoPesan" to task.result.toString(),
+                            "tanggal" to currentDate.format(formatterDate),
+                            "jam" to currentTime.format(formatterTime)
+                        )
+                        db.collection("Forum").document(forumId).set(data)
+                        finish()
+                    }
+                }
+            } else {
+                binding.isiPesan.error = "Pesan Tidak Boleh Kosong!"
+            }
+        }
+    }
+
+    private val picker =
+        registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
+            if (uri != null) {
+                pUri = uri
+                value = true
+
+                namaFile = uri.let { DocumentFile.fromSingleUri(this, it)?.name }
+
+                binding.fotoPesan.visibility = View.VISIBLE
+                binding.fotoPesan.setImageURI(uri)
+            }
+        }
+
+    private fun theme() {
+        if (intent.extras?.getString("jkAnak") == "Laki-Laki") {
+            binding.main.setBackgroundColor(getColor(R.color.bgCowo))
+
+            binding.back.setCardBackgroundColor(getColor(R.color.darkBlue))
+            binding.kirim.backgroundTintList = ColorStateList.valueOf(getColor(R.color.darkBlue))
+
+            binding.isiPesan.background =
+                AppCompatResources.getDrawable(this, R.drawable.forum_inp_cowo)
+            binding.isiPesan.setTextColor(getColor(R.color.darkBlue))
+            binding.isiPesan.setHintTextColor(getColor(R.color.darkBlue))
+
+            binding.gallery.imageTintList = ColorStateList.valueOf(getColor(R.color.darkBlue))
+            binding.gallery.background =
+                AppCompatResources.getDrawable(this, R.drawable.forum_inp_cowo)
+
+        } else {
+            binding.main.setBackgroundColor(getColor(R.color.bgCewe))
+
+            binding.back.setCardBackgroundColor(getColor(R.color.darkPink))
+            binding.kirim.backgroundTintList = ColorStateList.valueOf(getColor(R.color.darkPink))
+
+            binding.isiPesan.background =
+                AppCompatResources.getDrawable(this, R.drawable.forum_inp_cewe)
+            binding.isiPesan.setTextColor(getColor(R.color.darkPink))
+            binding.isiPesan.setHintTextColor(getColor(R.color.darkPink))
+
+            binding.gallery.imageTintList = ColorStateList.valueOf(getColor(R.color.darkPink))
+            binding.gallery.background =
+                AppCompatResources.getDrawable(this, R.drawable.forum_inp_cewe)
+        }
+    }
+
+    //    Untuk Menyembunyikan Keyboard
+    private fun hideKeyboard() {
+        hideKeyboard(currentFocus ?: View(this))
+    }
+
+    private fun Context.hideKeyboard(view: View) {
+        val imm = getSystemService(Activity.INPUT_METHOD_SERVICE) as InputMethodManager
+        imm.hideSoftInputFromWindow(view.windowToken, 0)
+    }
+
+    //    Bikin Random String
+    private fun getRandomString(): String {
+        val allowedChars = ('A'..'Z') + ('a'..'z') + ('0'..'9')
+        return (1..20)
+            .map { allowedChars.random() }
+            .joinToString("")
+    }
+}

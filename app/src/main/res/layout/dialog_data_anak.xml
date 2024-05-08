@@ -166,7 +166,7 @@
             android:layout_gravity="center"
             android:layout_marginBottom="55dp"
             android:background="@drawable/input_box"
-            android:drawableStart="@drawable/ic_camera"
+            android:drawableStart="@drawable/app_camera"
             android:drawablePadding="5dp"
             android:drawableTint="@color/brown"
             android:elevation="10dp"

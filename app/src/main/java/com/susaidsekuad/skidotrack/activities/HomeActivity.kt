@@ -22,8 +22,9 @@ class HomeActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityHomeBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        theme()
+
         replaceFragment(GrafikFragment())
-        if (intent.extras?.getString("jkAnak") == "Laki-Laki") themeCowo() else themeCewe()
 
         binding.botnav.setOnTabSelectListener(object : AnimatedBottomBar.OnTabSelectListener {
             override fun onTabSelected(
@@ -50,28 +51,21 @@ class HomeActivity : AppCompatActivity() {
         fragmentTransaction.commit()
     }
 
-    private fun themeCowo() {
-        binding.main.setBackgroundColor(getColor(R.color.bgCowo))
+    private fun theme() {
+        if (intent.extras?.getString("jkAnak") == "Laki-Laki") {
+            binding.main.setBackgroundColor(getColor(R.color.bgCowo))
 
-        binding.fab.backgroundTintList = getColorStateList(R.color.blue)
-        binding.fab.imageTintList = getColorStateList(R.color.bgCowo)
+            binding.botnav.setBackgroundColor(getColor(R.color.lightBlue))
+            binding.botnav.indicatorColor = getColor(R.color.bgCowo)
+            binding.botnav.tabColor = getColor(R.color.white)
+            binding.botnav.tabColorSelected = getColor(R.color.darkBlue)
+        } else {
+            binding.main.setBackgroundColor(getColor(R.color.bgCewe))
 
-        binding.botnav.setBackgroundColor(getColor(R.color.lightBlue))
-        binding.botnav.indicatorColor = getColor(R.color.bgCowo)
-        binding.botnav.tabColor = getColor(R.color.white)
-        binding.botnav.tabColorSelected = getColor(R.color.darkBlue)
-    }
-
-    private fun themeCewe() {
-        binding.main.setBackgroundColor(getColor(R.color.bgCewe))
-
-        binding.fab.backgroundTintList = getColorStateList(R.color.pink)
-        binding.fab.imageTintList = getColorStateList(R.color.bgCewe)
-
-        binding.botnav.setBackgroundColor(getColor(R.color.lightPink))
-        binding.botnav.indicatorColor = getColor(R.color.bgCewe)
-        binding.botnav.tabColor = getColor(R.color.white)
-        binding.botnav.tabColorSelected = getColor(R.color.darkPink)
-
+            binding.botnav.setBackgroundColor(getColor(R.color.lightPink))
+            binding.botnav.indicatorColor = getColor(R.color.bgCewe)
+            binding.botnav.tabColor = getColor(R.color.white)
+            binding.botnav.tabColorSelected = getColor(R.color.darkPink)
+        }
     }
 }

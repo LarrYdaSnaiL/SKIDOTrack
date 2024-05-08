@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/card"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:layout_marginBottom="10dp"
     app:cardBackgroundColor="@color/blue"
     app:cardCornerRadius="20dp"
     app:cardElevation="6dp">
@@ -54,7 +56,7 @@
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/poppinsmedium"
                         android:includeFontPadding="false"
-                        android:text="10.24 AM"
+                        android:text="10.24 PM"
                         android:textColor="@color/white"
                         android:textSize="12sp" />
 
@@ -83,26 +85,77 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="1dp"
+            android:layout_marginBottom="5dp"
             android:background="@color/white" />
 
-        <TextView
-            android:id="@+id/isiPesan"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:ems="20"
-            android:fontFamily="@font/poppinsmedium"
-            android:includeFontPadding="false"
-            android:textSize="14sp" />
+            android:layout_marginStart="5dp"
+            android:layout_marginEnd="5dp"
+            android:orientation="vertical">
 
-        <com.google.android.material.imageview.ShapeableImageView
-            android:id="@+id/fotoPesan"
+            <TextView
+                android:id="@+id/idForum"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/isiPesan"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ems="20"
+                android:fontFamily="@font/poppinsregular"
+                android:includeFontPadding="false"
+                android:textColor="@color/white"
+                android:textSize="14sp" />
+
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/fotoPesan"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:adjustViewBounds="true"
+                android:maxHeight="300dp"
+                app:shapeAppearanceOverlay="@style/roundCorner" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="10dp"
+            android:background="@color/white" />
+
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:maxHeight="150dp"
-            android:layout_marginEnd="10dp"
-            android:scaleType="center"
-            app:shapeAppearanceOverlay="@style/circle" />
+            android:layout_marginTop="5dp"
+            android:orientation="horizontal">
 
+            <ImageView
+                android:id="@+id/comment"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_marginEnd="10dp"
+                android:layout_weight="1"
+                android:padding="5dp"
+                android:src="@drawable/forum_comment"
+                app:tint="@color/white" />
+
+            <ImageView
+                android:id="@+id/bookmark"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_marginEnd="10dp"
+                android:layout_weight="1"
+                android:padding="5dp"
+                android:src="@drawable/forum_bookmark_off"
+                app:tint="@color/white" />
+
+        </LinearLayout>
     </LinearLayout>
-
 </androidx.cardview.widget.CardView>
