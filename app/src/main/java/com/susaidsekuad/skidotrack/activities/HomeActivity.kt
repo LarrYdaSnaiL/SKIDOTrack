@@ -52,14 +52,7 @@ class HomeActivity : AppCompatActivity() {
     }
 
     private fun theme() {
-        if (intent.extras?.getString("jkAnak") == "Laki-Laki") {
-            binding.main.setBackgroundColor(getColor(R.color.bgCowo))
-
-            binding.botnav.setBackgroundColor(getColor(R.color.lightBlue))
-            binding.botnav.indicatorColor = getColor(R.color.bgCowo)
-            binding.botnav.tabColor = getColor(R.color.white)
-            binding.botnav.tabColorSelected = getColor(R.color.darkBlue)
-        } else {
+        if (intent.extras?.getString("jkAnak") != "Laki-Laki") {
             binding.main.setBackgroundColor(getColor(R.color.bgCewe))
 
             binding.botnav.setBackgroundColor(getColor(R.color.lightPink))
@@ -67,5 +60,9 @@ class HomeActivity : AppCompatActivity() {
             binding.botnav.tabColor = getColor(R.color.white)
             binding.botnav.tabColorSelected = getColor(R.color.darkPink)
         }
+    }
+
+    override fun onBackPressed() {
+        //        Do Nothing
     }
 }

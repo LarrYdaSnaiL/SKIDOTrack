@@ -50,13 +50,15 @@ class ForumAdapter(
             .load(forum.fotoPesan)
             .into(v.fotoPesan)
 
-        if(jkAnak == "Laki-Laki"){
-            v.card.setCardBackgroundColor(ContextCompat.getColor(context, R.color.blue))
-        } else {
+        if (jkAnak != "Laki-Laki") {
             v.card.setCardBackgroundColor(ContextCompat.getColor(context, R.color.pink))
         }
 
         v.card.setOnClickListener {
+            onItemClickCallback.onItemClicked(forumList[holder.bindingAdapterPosition])
+        }
+
+        v.comment.setOnClickListener {
             onItemClickCallback.onItemClicked(forumList[holder.bindingAdapterPosition])
         }
 

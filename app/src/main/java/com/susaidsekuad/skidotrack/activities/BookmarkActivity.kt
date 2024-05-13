@@ -57,6 +57,7 @@ class BookmarkActivity : AppCompatActivity() {
             override fun onItemClicked(data: Bookmark) {
                 val intent = Intent(this@BookmarkActivity, ForumActivity::class.java)
                 intent.putExtra("idForum", data.idForum!!)
+                intent.putExtra("jkAnak", intent.extras?.getString("jkAnak").toString())
                 startActivity(intent)
             }
         })
@@ -119,14 +120,14 @@ class BookmarkActivity : AppCompatActivity() {
     }
 
     private fun theme() {
-        if (intent.extras?.getString("jkAnak") == "Laki-Laki") {
-            binding.main.background = AppCompatResources.getDrawable(this, R.color.bgCowo)
-            binding.back.backgroundTintList =
-                ColorStateList.valueOf(ContextCompat.getColor(this, R.color.darkBlue))
-        } else {
+        if (intent.extras?.getString("jkAnak") != "Laki-Laki") {
             binding.main.background = AppCompatResources.getDrawable(this, R.color.bgCewe)
             binding.back.backgroundTintList =
                 ColorStateList.valueOf(ContextCompat.getColor(this, R.color.darkPink))
         }
+    }
+
+    override fun onBackPressed() {
+        //        Do Nothing
     }
 }

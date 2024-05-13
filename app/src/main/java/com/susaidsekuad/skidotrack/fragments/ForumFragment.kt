@@ -47,7 +47,11 @@ class ForumFragment : Fragment() {
         binding.recyclerView.layoutManager = LinearLayoutManager(context)
         binding.recyclerView.setHasFixedSize(true)
         dataAnak = ArrayList()
-        adapter = ForumAdapter(requireContext(), dataAnak, requireActivity().intent.extras?.getString("jkAnak")!!)
+        adapter = ForumAdapter(
+            requireContext(),
+            dataAnak,
+            requireActivity().intent.extras?.getString("jkAnak")!!
+        )
         binding.recyclerView.adapter = adapter
         eventChangeListener()
 
@@ -56,6 +60,7 @@ class ForumFragment : Fragment() {
                 activity?.let {
                     val intent = Intent(it, ForumActivity::class.java)
                     intent.putExtra("idForum", data.idForum!!)
+                    intent.putExtra("jkAnak", requireActivity().intent.extras?.getString("jkAnak").toString())
                     it.startActivity(intent)
                 }
             }
@@ -72,7 +77,7 @@ class ForumFragment : Fragment() {
                         saved.delete()
                         adapter.notifyDataSetChanged()
                     } else {
-                        saved.set(hashMapOf("id" to data.idForum))
+                        saved.set("id" to data.idForum)
                         adapter.notifyDataSetChanged()
                     }
                 }
@@ -82,7 +87,7 @@ class ForumFragment : Fragment() {
         binding.fab.setOnClickListener {
             activity?.let {
                 val intent = Intent(it, AddForumActivity::class.java)
-                intent.putExtra("jkAnak", requireActivity().intent.extras?.getString("jkAnak"))
+                intent.putExtra("jkAnak", requireActivity().intent.extras?.getString("jkAnak").toString())
                 it.startActivity(intent)
             }
         }
@@ -90,7 +95,7 @@ class ForumFragment : Fragment() {
         binding.bookmark.setOnClickListener {
             activity?.let {
                 val intent = Intent(it, BookmarkActivity::class.java)
-                intent.putExtra("jkAnak", requireActivity().intent.extras?.getString("jkAnak"))
+                intent.putExtra("jkAnak", requireActivity().intent.extras?.getString("jkAnak").toString())
                 it.startActivity(intent)
             }
         }
@@ -126,14 +131,7 @@ class ForumFragment : Fragment() {
     }
 
     private fun theme() {
-        if (requireActivity().intent.extras?.getString("jkAnak") == "Laki-Laki") {
-            binding.search.background =
-                AppCompatResources.getDrawable(requireContext(), R.drawable.inp_cowo)
-            binding.bookmark.background =
-                AppCompatResources.getDrawable(requireContext(), R.drawable.inp_cowo)
-            binding.fab.backgroundTintList =
-                ColorStateList.valueOf(getColor(requireContext(), R.color.lightBlue))
-        } else {
+        if (requireActivity().intent.extras?.getString("jkAnak") != "Laki-Laki") {
             binding.search.background =
                 AppCompatResources.getDrawable(requireContext(), R.drawable.inp_cewe)
             binding.bookmark.background =

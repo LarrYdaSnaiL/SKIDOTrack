@@ -41,4 +41,8 @@ class MainActivity : AppCompatActivity() {
             startActivity(intent)
         }
     }
+
+    override fun onBackPressed() {
+        //        Do Nothing
+    }
 }

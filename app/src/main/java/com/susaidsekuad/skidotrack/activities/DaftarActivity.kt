@@ -132,4 +132,8 @@ class DaftarActivity : AppCompatActivity() {
             .joinToString(" ") {
                 it.lowercase().replaceFirstChar(Char::titlecase)
             }
+
+    override fun onBackPressed() {
+        //        Do Nothing
+    }
 }

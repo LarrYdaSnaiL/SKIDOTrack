@@ -68,7 +68,7 @@ class AddForumActivity : AppCompatActivity() {
 
         binding.kirim.setOnClickListener {
             hideKeyboard()
-            val uid = FirebaseAuth.getInstance().currentUser!!.uid
+
             val pesan = binding.isiPesan.text.toString()
 
             val currentTime = LocalTime.now()
@@ -92,7 +92,7 @@ class AddForumActivity : AppCompatActivity() {
                 db.collection("Forum").document(forumId).set(data)
                 finish()
             } else if (pesan.isNotEmpty() && value) {
-                val storage = str.child("Forum/$namaFile")
+                val storage = str.child("Forum/${forumId}/$namaFile")
                 storage.putFile(pUri).addOnCompleteListener {
                     storage.downloadUrl.addOnCompleteListener { task ->
                         val data = hashMapOf(
@@ -128,22 +128,7 @@ class AddForumActivity : AppCompatActivity() {
         }
 
     private fun theme() {
-        if (intent.extras?.getString("jkAnak") == "Laki-Laki") {
-            binding.main.setBackgroundColor(getColor(R.color.bgCowo))
-
-            binding.back.setCardBackgroundColor(getColor(R.color.darkBlue))
-            binding.kirim.backgroundTintList = ColorStateList.valueOf(getColor(R.color.darkBlue))
-
-            binding.isiPesan.background =
-                AppCompatResources.getDrawable(this, R.drawable.forum_inp_cowo)
-            binding.isiPesan.setTextColor(getColor(R.color.darkBlue))
-            binding.isiPesan.setHintTextColor(getColor(R.color.darkBlue))
-
-            binding.gallery.imageTintList = ColorStateList.valueOf(getColor(R.color.darkBlue))
-            binding.gallery.background =
-                AppCompatResources.getDrawable(this, R.drawable.forum_inp_cowo)
-
-        } else {
+        if (intent.extras?.getString("jkAnak") != "Laki-Laki") {
             binding.main.setBackgroundColor(getColor(R.color.bgCewe))
 
             binding.back.setCardBackgroundColor(getColor(R.color.darkPink))
@@ -176,5 +161,9 @@ class AddForumActivity : AppCompatActivity() {
         return (1..20)
             .map { allowedChars.random() }
             .joinToString("")
+    }
+
+    override fun onBackPressed() {
+        //        Do Nothing
     }
 }

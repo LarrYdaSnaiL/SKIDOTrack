@@ -159,33 +159,33 @@ class DataAnakActivity : AppCompatActivity() {
                     bind.btnAdd.setTextColor(Color.GRAY)
                     bind.btnAdd.isEnabled = false
 
-                    str.child("Foto/Foto Anak/foto_${namaAnak}").putFile(pUri)
-                        .addOnSuccessListener {
-                            str.child("Foto/Foto Anak/foto_${namaAnak}").downloadUrl
-                                .addOnSuccessListener { uri ->
-                                    val dataAnak = hashMapOf(
-                                        "namaLengkap" to namaAnak,
-                                        "jenisKelamin" to jkAnak,
-                                        "tanggalLahir" to tanggalLahir,
-                                        "fotoAnak" to uri
-                                    )
+                    val storage = str.child("Foto/${FirebaseAuth.getInstance().currentUser!!.uid}/Foto Anak/${namaAnak}")
+                        storage.putFile(pUri).addOnSuccessListener {
+                        storage.downloadUrl
+                            .addOnSuccessListener { uri ->
+                                val dataAnak = hashMapOf(
+                                    "namaLengkap" to namaAnak,
+                                    "jenisKelamin" to jkAnak,
+                                    "tanggalLahir" to tanggalLahir,
+                                    "fotoAnak" to uri
+                                )
 
-                                    db.collection("Users")
-                                        .document(FirebaseAuth.getInstance().currentUser!!.uid)
-                                        .collection("DataAnak")
-                                        .document(namaAnak)
-                                        .set(dataAnak)
-                                        .addOnSuccessListener {
-                                            Toast.makeText(
-                                                this,
-                                                "Data Berhasil Ditambahkan!",
-                                                Toast.LENGTH_SHORT
-                                            ).show()
-                                            dialog.dismiss()
-                                        }
-                                    bind.btnAdd.isEnabled = true
-                                }
-                        }
+                                db.collection("Users")
+                                    .document(FirebaseAuth.getInstance().currentUser!!.uid)
+                                    .collection("DataAnak")
+                                    .document(namaAnak)
+                                    .set(dataAnak)
+                                    .addOnSuccessListener {
+                                        Toast.makeText(
+                                            this,
+                                            "Data Berhasil Ditambahkan!",
+                                            Toast.LENGTH_SHORT
+                                        ).show()
+                                        dialog.dismiss()
+                                    }
+                                bind.btnAdd.isEnabled = true
+                            }
+                    }
                 } else {
                     Toast.makeText(this, "Data Tidak Boleh Kosong!", Toast.LENGTH_SHORT).show()
                     bind.btnAdd.isEnabled = true
@@ -224,4 +224,8 @@ class DataAnakActivity : AppCompatActivity() {
             .joinToString(" ") {
                 it.lowercase().replaceFirstChar(Char::titlecase)
             }
+
+    override fun onBackPressed() {
+        //        Do Nothing
+    }
 }
