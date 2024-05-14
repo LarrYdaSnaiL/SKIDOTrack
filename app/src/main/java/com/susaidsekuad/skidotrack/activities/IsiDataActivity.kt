@@ -1,0 +1,109 @@
+package com.susaidsekuad.skidotrack.activities
+
+import android.app.Activity
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
+import android.os.Bundle
+import android.view.View
+import android.view.inputmethod.InputMethodManager
+import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import com.google.firebase.Firebase
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.SetOptions
+import com.google.firebase.firestore.firestore
+import com.google.firebase.storage.storage
+import com.susaidsekuad.skidotrack.R
+import com.susaidsekuad.skidotrack.databinding.ActivityIsiDataBinding
+
+class IsiDataActivity : AppCompatActivity() {
+    private lateinit var binding: ActivityIsiDataBinding
+
+    private lateinit var pUri: Uri
+    private var value = false
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        binding = ActivityIsiDataBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+
+        Firebase.firestore.collection("Users")
+            .document(FirebaseAuth.getInstance().currentUser?.uid.toString()).get()
+            .addOnSuccessListener {
+                binding.dataNama.setText(it.getString("namaLengkap"))
+            }
+
+        binding.unggahFoto.setOnClickListener {
+            picker.launch("image/*")
+        }
+
+        binding.btnSimpanData.setOnClickListener {
+            hideKeyboard()
+            binding.btnSimpanData.isEnabled = false
+
+            val jk = binding.rgJk.checkedRadioButtonId
+            val jkValue = if (jk == R.id.rbPria) "Laki-laki" else "Perempuan"
+
+            val alamat = binding.dataAlamat.text.toString().capitalizeWord()
+            val pekerjaan = binding.dataPekerjaan.text.toString().capitalizeWord()
+
+            if (jkValue.isNotEmpty() && alamat.isNotEmpty() && pekerjaan.isNotEmpty() && value) {
+                val fileName = "fotoProfil"
+                val storage = Firebase.storage.reference
+                    .child("Foto/${FirebaseAuth.getInstance().currentUser?.uid!!}/$fileName")
+                storage.putFile(pUri)
+                storage.downloadUrl.addOnCompleteListener { task ->
+                    val data = hashMapOf(
+                        "jenisKelamin" to jkValue,
+                        "alamat" to alamat,
+                        "pekerjaan" to pekerjaan,
+                        "isCheck" to true,
+                        "fotoOrtu" to task.result.toString()
+                    )
+                    Firebase.firestore.collection("Users")
+                        .document(FirebaseAuth.getInstance().currentUser?.uid.toString())
+                        .set(data, SetOptions.merge())
+                        .addOnSuccessListener {
+                            val intent = Intent(this, DataAnakActivity::class.java)
+                            startActivity(intent)
+                            finish()
+                        }
+
+                }
+            }
+        }
+    }
+
+    //    Untuk Membuat Huruf Awal di Setiap Kata UpCase
+    private fun String.capitalizeWord(): String =
+        split(" ")
+            .joinToString(" ") {
+                it.lowercase().replaceFirstChar(Char::titlecase)
+            }
+
+    //    Untuk Menyembunyikan Keyboard
+    private fun hideKeyboard() {
+        hideKeyboard(currentFocus ?: View(this))
+    }
+
+    private fun Context.hideKeyboard(view: View) {
+        val imm = getSystemService(Activity.INPUT_METHOD_SERVICE) as InputMethodManager
+        imm.hideSoftInputFromWindow(view.windowToken, 0)
+    }
+
+    private val picker =
+        registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
+            if (uri != null) {
+                pUri = uri
+                value = true
+
+                binding.can.visibility = View.GONE
+                binding.foto.visibility = View.VISIBLE
+                binding.foto.setImageURI(pUri)
+            }
+        }
+}

@@ -452,7 +452,7 @@ class ForumActivity : AppCompatActivity() {
             binding.inpComment.setBackgroundColor(getColor(R.color.bgCewe))
             binding.main.setBackgroundColor(getColor(R.color.bgCewe))
             binding.message.background =
-                AppCompatResources.getDrawable(this, R.drawable.forum_inp_cewe)
+                AppCompatResources.getDrawable(this, R.drawable.comment_inp_cewe)
             binding.message.setTextColor(getColor(R.color.darkPink))
             binding.message.setHintTextColor(getColor(R.color.darkPink))
             binding.tvIdOrtu.setTextColor(getColor(R.color.darkPink))

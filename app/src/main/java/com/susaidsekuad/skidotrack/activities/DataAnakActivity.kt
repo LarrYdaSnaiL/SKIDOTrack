@@ -2,8 +2,10 @@ package com.susaidsekuad.skidotrack.activities
 
 import android.annotation.SuppressLint
 import android.app.ActionBar
+import android.app.Activity
 import android.app.DatePickerDialog
 import android.app.Dialog
+import android.content.Context
 import android.content.Intent
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
@@ -12,6 +14,7 @@ import android.os.Bundle
 import android.util.Log
 import android.view.View
 import android.view.Window
+import android.view.inputmethod.InputMethodManager
 import android.widget.RadioButton
 import android.widget.RadioGroup
 import android.widget.Toast
@@ -57,12 +60,32 @@ class DataAnakActivity : AppCompatActivity() {
         binding = ActivityDataAnakBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        val ref = Firebase.firestore.collection("Users")
+            .document(FirebaseAuth.getInstance().currentUser!!.uid)
+
+        ref.get().addOnSuccessListener {
+            if (!it.data?.get("isCheck").toString().toBoolean()) {
+                val intent = Intent(this, IsiDataActivity::class.java)
+                startActivity(intent)
+            }
+        }
+
         binding.recyclerView.layoutManager = LinearLayoutManager(this)
         binding.recyclerView.setHasFixedSize(true)
         dataAnak = ArrayList()
         adapter = DataAnakAdapter(this, dataAnak)
         binding.recyclerView.adapter = adapter
         eventChangeListener()
+
+        val totalAnak = Firebase.firestore.collection("Users")
+            .document(FirebaseAuth.getInstance().currentUser!!.uid)
+            .collection("DataAnak")
+
+        totalAnak.get().addOnSuccessListener {
+            if (it.size() > 4) {
+                binding.fab.visibility = View.GONE
+            }
+        }
 
         adapter.setOnClickCallback(object : DataAnakAdapter.OnItemClickCallback {
             override fun onItemClicked(data: DataAnak) {
@@ -74,7 +97,7 @@ class DataAnakActivity : AppCompatActivity() {
                     db.collection("Users")
                         .document(FirebaseAuth.getInstance().currentUser!!.uid)
                         .collection("DataAnak")
-                        .document("anak_${data.namaLengkap}")
+                        .document("${data.namaLengkap}")
                         .delete()
                         .addOnSuccessListener {
                             Toast.makeText(
@@ -152,39 +175,49 @@ class DataAnakActivity : AppCompatActivity() {
             )
 
             bind.btnAdd.setOnClickListener {
+                hideKeyboard()
                 val namaAnak = bind.namaAnak.text.toString().capitalizeWord()
                 val tanggalLahir = bind.tanggalLahir.text.toString()
 
                 if (namaAnak.isNotEmpty() && jkAnak!!.isNotEmpty() && tanggalLahir.isNotEmpty() && value) {
-                    bind.btnAdd.setTextColor(Color.GRAY)
-                    bind.btnAdd.isEnabled = false
+                    totalAnak.document(namaAnak).get().addOnSuccessListener {
+                        if (!it.exists()) {
+                            bind.btnAdd.setTextColor(Color.GRAY)
+                            bind.btnAdd.isEnabled = false
+                            val storage =
+                                str.child("Foto/${FirebaseAuth.getInstance().currentUser!!.uid}/Foto Anak/${namaAnak}")
+                            storage.putFile(pUri).addOnSuccessListener {
+                                storage.downloadUrl
+                                    .addOnSuccessListener { uri ->
+                                        val dataAnak = hashMapOf(
+                                            "namaLengkap" to namaAnak,
+                                            "jenisKelamin" to jkAnak,
+                                            "tanggalLahir" to tanggalLahir,
+                                            "fotoAnak" to uri
+                                        )
 
-                    val storage = str.child("Foto/${FirebaseAuth.getInstance().currentUser!!.uid}/Foto Anak/${namaAnak}")
-                        storage.putFile(pUri).addOnSuccessListener {
-                        storage.downloadUrl
-                            .addOnSuccessListener { uri ->
-                                val dataAnak = hashMapOf(
-                                    "namaLengkap" to namaAnak,
-                                    "jenisKelamin" to jkAnak,
-                                    "tanggalLahir" to tanggalLahir,
-                                    "fotoAnak" to uri
-                                )
-
-                                db.collection("Users")
-                                    .document(FirebaseAuth.getInstance().currentUser!!.uid)
-                                    .collection("DataAnak")
-                                    .document(namaAnak)
-                                    .set(dataAnak)
-                                    .addOnSuccessListener {
-                                        Toast.makeText(
-                                            this,
-                                            "Data Berhasil Ditambahkan!",
-                                            Toast.LENGTH_SHORT
-                                        ).show()
-                                        dialog.dismiss()
+                                        db.collection("Users")
+                                            .document(FirebaseAuth.getInstance().currentUser!!.uid)
+                                            .collection("DataAnak")
+                                            .document(namaAnak)
+                                            .set(dataAnak)
+                                            .addOnSuccessListener {
+                                                Toast.makeText(
+                                                    this,
+                                                    "Data Berhasil Ditambahkan!",
+                                                    Toast.LENGTH_SHORT
+                                                ).show()
+                                                dialog.dismiss()
+                                                finish()
+                                                startActivity(intent)
+                                            }
+                                        bind.btnAdd.isEnabled = true
                                     }
-                                bind.btnAdd.isEnabled = true
                             }
+                        } else {
+                            Toast.makeText(this, "Data Sudah Ada!", Toast.LENGTH_SHORT).show()
+                            bind.btnAdd.isEnabled = true
+                        }
                     }
                 } else {
                     Toast.makeText(this, "Data Tidak Boleh Kosong!", Toast.LENGTH_SHORT).show()
@@ -218,12 +251,30 @@ class DataAnakActivity : AppCompatActivity() {
             }
     }
 
+    //    Bikin Random String
+    private fun getRandomString(): String {
+        val allowedChars = ('A'..'Z') + ('a'..'z') + ('0'..'9')
+        return (1..20)
+            .map { allowedChars.random() }
+            .joinToString("")
+    }
+
     //    Untuk Membuat Huruf Awal di Setiap Kata UpCase
     private fun String.capitalizeWord(): String =
         split(" ")
             .joinToString(" ") {
                 it.lowercase().replaceFirstChar(Char::titlecase)
             }
+
+    //    Untuk Menyembunyikan Keyboard
+    private fun hideKeyboard() {
+        hideKeyboard(currentFocus ?: View(this))
+    }
+
+    private fun Context.hideKeyboard(view: View) {
+        val imm = getSystemService(Activity.INPUT_METHOD_SERVICE) as InputMethodManager
+        imm.hideSoftInputFromWindow(view.windowToken, 0)
+    }
 
     override fun onBackPressed() {
         //        Do Nothing

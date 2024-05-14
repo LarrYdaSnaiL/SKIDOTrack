@@ -60,7 +60,10 @@ class ForumFragment : Fragment() {
                 activity?.let {
                     val intent = Intent(it, ForumActivity::class.java)
                     intent.putExtra("idForum", data.idForum!!)
-                    intent.putExtra("jkAnak", requireActivity().intent.extras?.getString("jkAnak").toString())
+                    intent.putExtra(
+                        "jkAnak",
+                        requireActivity().intent.extras?.getString("jkAnak").toString()
+                    )
                     it.startActivity(intent)
                 }
             }
@@ -87,7 +90,10 @@ class ForumFragment : Fragment() {
         binding.fab.setOnClickListener {
             activity?.let {
                 val intent = Intent(it, AddForumActivity::class.java)
-                intent.putExtra("jkAnak", requireActivity().intent.extras?.getString("jkAnak").toString())
+                intent.putExtra(
+                    "jkAnak",
+                    requireActivity().intent.extras?.getString("jkAnak").toString()
+                )
                 it.startActivity(intent)
             }
         }
@@ -95,7 +101,10 @@ class ForumFragment : Fragment() {
         binding.bookmark.setOnClickListener {
             activity?.let {
                 val intent = Intent(it, BookmarkActivity::class.java)
-                intent.putExtra("jkAnak", requireActivity().intent.extras?.getString("jkAnak").toString())
+                intent.putExtra(
+                    "jkAnak",
+                    requireActivity().intent.extras?.getString("jkAnak").toString()
+                )
                 it.startActivity(intent)
             }
         }
@@ -132,6 +141,9 @@ class ForumFragment : Fragment() {
 
     private fun theme() {
         if (requireActivity().intent.extras?.getString("jkAnak") != "Laki-Laki") {
+            binding.main.background =
+                AppCompatResources.getDrawable(requireContext(), R.color.bgCewe)
+
             binding.search.background =
                 AppCompatResources.getDrawable(requireContext(), R.drawable.inp_cewe)
             binding.bookmark.background =

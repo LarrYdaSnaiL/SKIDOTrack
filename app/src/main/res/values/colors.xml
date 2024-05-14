@@ -13,9 +13,13 @@
     <color name="gray">#808080</color>
     <color name="darkGray">#515151</color>
 
+    <color name="yellow">#FEC600</color>
     <color name="orange">#FF9A00</color>
+    <color name="red">#E30900</color>
 
-    <color name="clay">#EEEBE3</color>
+    <color name="lightGreen">#B9D800</color>
+    <color name="green">#85B700</color>
+    <color name="darkGreen">#00826C</color>
 
     <color name="bgDefault">#FFFEF2</color>
     <!--    Default Palette  -->

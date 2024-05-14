@@ -1,8 +1,13 @@
 package com.susaidsekuad.skidotrack.activities
 
 import android.os.Bundle
+import android.util.Log
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
+import com.bumptech.glide.Glide
+import com.google.firebase.Firebase
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.firestore
 import com.susaidsekuad.skidotrack.R
 import com.susaidsekuad.skidotrack.databinding.ActivityHomeBinding
 import com.susaidsekuad.skidotrack.fragments.EduFragment
@@ -10,6 +15,7 @@ import com.susaidsekuad.skidotrack.fragments.ForumFragment
 import com.susaidsekuad.skidotrack.fragments.GrafikFragment
 import com.susaidsekuad.skidotrack.fragments.ProfilFragment
 import nl.joery.animatedbottombar.AnimatedBottomBar
+import java.util.Calendar
 
 class HomeActivity : AppCompatActivity() {
     private lateinit var binding: ActivityHomeBinding
@@ -25,6 +31,28 @@ class HomeActivity : AppCompatActivity() {
         theme()
 
         replaceFragment(GrafikFragment())
+
+        Firebase.firestore.collection("Users")
+            .document(FirebaseAuth.getInstance().currentUser?.uid!!)
+            .collection("DataAnak")
+            .document(intent.extras?.getString("namaAnak").toString())
+            .get().addOnSuccessListener {
+
+                Glide.with(this)
+                    .load(it.data?.get("fotoAnak").toString())
+                    .into(binding.foto)
+
+                binding.namaAnak.text = it.data?.get("namaLengkap").toString()
+
+                val umur = it.data?.get("tanggalLahir").toString().split("/")
+                val tahun = Calendar.getInstance().get(Calendar.YEAR) - umur[2].toInt()
+                val bulan = (Calendar.getInstance().get(Calendar.MONTH) + 1) - umur[1].toInt()
+                val hari = Calendar.getInstance().get(Calendar.DATE) - umur[0].toInt()
+
+                binding.tahunAnak.text = "${tahun} Tahun"
+                binding.bulanAnak.text = "${bulan} Bulan"
+                binding.hariAnak.text = "${hari} Hari"
+            }
 
         binding.botnav.setOnTabSelectListener(object : AnimatedBottomBar.OnTabSelectListener {
             override fun onTabSelected(
@@ -59,6 +87,14 @@ class HomeActivity : AppCompatActivity() {
             binding.botnav.indicatorColor = getColor(R.color.bgCewe)
             binding.botnav.tabColor = getColor(R.color.white)
             binding.botnav.tabColorSelected = getColor(R.color.darkPink)
+
+            binding.atas.setBackgroundColor(getColor(R.color.lightPink))
+            binding.namaAnak.setTextColor(getColor(R.color.darkPink))
+            binding.tahunAnak.setTextColor(getColor(R.color.darkPink))
+            binding.garis1.setTextColor(getColor(R.color.darkPink))
+            binding.bulanAnak.setTextColor(getColor(R.color.darkPink))
+            binding.garis2.setTextColor(getColor(R.color.darkPink))
+            binding.hariAnak.setTextColor(getColor(R.color.darkPink))
         }
     }
 

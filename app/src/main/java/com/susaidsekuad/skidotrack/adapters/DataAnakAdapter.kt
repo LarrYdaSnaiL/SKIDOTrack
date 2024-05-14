@@ -1,7 +1,7 @@
 package com.susaidsekuad.skidotrack.adapters
 
-import android.app.DatePickerDialog
 import android.content.Context
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -31,17 +31,17 @@ class DataAnakAdapter(private val context: Context, private val dataAnakList: Ar
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
         val anak = dataAnakList[position]
 
-        anak.umur?.split("/")
         val viewHolder = holder as DataAnakAdapter.ViewHolder
 
+        val umur = anak.tanggalLahir.toString().split("/")
+        val year = Calendar.getInstance().get(Calendar.YEAR) - umur[2].toInt()
+
         holder.namaLengkap.text = anak.namaLengkap
-        holder.umur.text = anak.umur
+        holder.umur.text = "${year} Tahun"
         holder.jenisKelamin.text = anak.jenisKelamin
         Glide.with(context).load(anak.fotoAnak).into(holder.fotoAnak)
 
-        if (holder.jenisKelamin.text == "Laki-Laki") {
-            holder.card.setCardBackgroundColor(ContextCompat.getColor(context, R.color.blue))
-        } else {
+        if (holder.jenisKelamin.text != "Laki-Laki") {
             holder.card.setCardBackgroundColor(ContextCompat.getColor(context, R.color.pink))
         }
 
