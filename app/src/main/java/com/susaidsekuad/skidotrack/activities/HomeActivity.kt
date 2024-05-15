@@ -1,7 +1,9 @@
 package com.susaidsekuad.skidotrack.activities
 
+import android.os.Build
 import android.os.Bundle
 import android.util.Log
+import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import com.bumptech.glide.Glide
@@ -14,11 +16,14 @@ import com.susaidsekuad.skidotrack.fragments.EduFragment
 import com.susaidsekuad.skidotrack.fragments.ForumFragment
 import com.susaidsekuad.skidotrack.fragments.GrafikFragment
 import com.susaidsekuad.skidotrack.fragments.ProfilFragment
+import com.susaidsekuad.skidotrack.functions.calculateAge
 import nl.joery.animatedbottombar.AnimatedBottomBar
 import java.util.Calendar
 
 class HomeActivity : AppCompatActivity() {
     private lateinit var binding: ActivityHomeBinding
+
+    @RequiresApi(Build.VERSION_CODES.O)
     override fun onCreate(savedInstanceState: Bundle?) {
         if (intent.extras?.getString("jkAnak") == "Laki-Laki") {
             setTheme(R.style.Boy)
@@ -44,14 +49,12 @@ class HomeActivity : AppCompatActivity() {
 
                 binding.namaAnak.text = it.data?.get("namaLengkap").toString()
 
-                val umur = it.data?.get("tanggalLahir").toString().split("/")
-                val tahun = Calendar.getInstance().get(Calendar.YEAR) - umur[2].toInt()
-                val bulan = (Calendar.getInstance().get(Calendar.MONTH) + 1) - umur[1].toInt()
-                val hari = Calendar.getInstance().get(Calendar.DATE) - umur[0].toInt()
+                val tanggalLahir = it.data?.get("tanggalLahir").toString()
+                val umur = calculateAge(tanggalLahir)
 
-                binding.tahunAnak.text = "${tahun} Tahun"
-                binding.bulanAnak.text = "${bulan} Bulan"
-                binding.hariAnak.text = "${hari} Hari"
+                binding.tahunAnak.text = "${umur[0]} Tahun"
+                binding.bulanAnak.text = "${umur[1]} Bulan"
+                binding.hariAnak.text = "${umur[2]} Hari"
             }
 
         binding.botnav.setOnTabSelectListener(object : AnimatedBottomBar.OnTabSelectListener {
@@ -88,7 +91,7 @@ class HomeActivity : AppCompatActivity() {
             binding.botnav.tabColor = getColor(R.color.white)
             binding.botnav.tabColorSelected = getColor(R.color.darkPink)
 
-            binding.atas.setBackgroundColor(getColor(R.color.lightPink))
+            binding.atas.setBackgroundResource(R.drawable.home_user_cewe)
             binding.namaAnak.setTextColor(getColor(R.color.darkPink))
             binding.tahunAnak.setTextColor(getColor(R.color.darkPink))
             binding.garis1.setTextColor(getColor(R.color.darkPink))

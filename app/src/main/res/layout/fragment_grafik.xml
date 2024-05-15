@@ -73,7 +73,7 @@
                     <com.github.mikephil.charting.charts.LineChart
                         android:id="@+id/chartTMU"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
+                        android:layout_height="150dp"
                         android:layout_alignParentStart="true"
                         android:layout_alignParentTop="true"
                         android:layout_alignParentBottom="true"
@@ -138,7 +138,7 @@
                     <com.github.mikephil.charting.charts.LineChart
                         android:id="@+id/chartBBMU"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
+                        android:layout_height="150dp"
                         android:layout_alignParentStart="true"
                         android:layout_alignParentTop="true"
                         android:layout_alignParentBottom="true"
@@ -204,7 +204,7 @@
                     <com.github.mikephil.charting.charts.LineChart
                         android:id="@+id/chartBBMT"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
+                        android:layout_height="150dp"
                         android:layout_alignParentStart="true"
                         android:layout_alignParentTop="true"
                         android:layout_alignParentBottom="true"
@@ -269,7 +269,7 @@
                     <com.github.mikephil.charting.charts.LineChart
                         android:id="@+id/chartIMTMU"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
+                        android:layout_height="150dp"
                         android:layout_alignParentStart="true"
                         android:layout_alignParentTop="true"
                         android:layout_alignParentBottom="true"
@@ -305,4 +305,20 @@
 
         </LinearLayout>
     </ScrollView>
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fab"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:layout_alignParentEnd="true"
+        android:layout_alignParentBottom="true"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="20dp"
+        android:elevation="6dp"
+        android:src="@drawable/forum_add"
+        android:tint="@color/white"
+        app:backgroundTint="@color/lightBlue"
+        app:maxImageSize="25dp"
+        tools:ignore="ContentDescription" />
+
 </RelativeLayout>

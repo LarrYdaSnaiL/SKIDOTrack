@@ -1,19 +1,21 @@
 package com.susaidsekuad.skidotrack.adapters
 
 import android.content.Context
-import android.util.Log
+import android.os.Build
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.annotation.RequiresApi
 import androidx.cardview.widget.CardView
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.susaidsekuad.skidotrack.R
 import com.susaidsekuad.skidotrack.datas.DataAnak
+import com.susaidsekuad.skidotrack.functions.calculateAge
 import java.util.Calendar
 
 class DataAnakAdapter(private val context: Context, private val dataAnakList: ArrayList<DataAnak>) :
@@ -28,16 +30,18 @@ class DataAnakAdapter(private val context: Context, private val dataAnakList: Ar
         return ViewHolder(itemView)
     }
 
+    @RequiresApi(Build.VERSION_CODES.O)
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
         val anak = dataAnakList[position]
 
         val viewHolder = holder as DataAnakAdapter.ViewHolder
 
-        val umur = anak.tanggalLahir.toString().split("/")
-        val year = Calendar.getInstance().get(Calendar.YEAR) - umur[2].toInt()
+        val tanggalLahir = anak.tanggalLahir.toString()
+        val arrayUmur = calculateAge(tanggalLahir)
+        val year = arrayUmur[0].toString() + " Tahun"
 
         holder.namaLengkap.text = anak.namaLengkap
-        holder.umur.text = "${year} Tahun"
+        holder.umur.text = year
         holder.jenisKelamin.text = anak.jenisKelamin
         Glide.with(context).load(anak.fotoAnak).into(holder.fotoAnak)
 

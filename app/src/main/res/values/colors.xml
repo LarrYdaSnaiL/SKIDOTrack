@@ -28,6 +28,7 @@
     <color name="lightBlue">#00A6DA</color>
     <color name="blue">#006BB9</color>
     <color name="darkBlue">#3B289C</color>
+    <color name="darkBlue70">#B33B289C</color>
     <color name="bgCowo">#E4F8FF</color>
     <!--    Boy Palette    -->
 
@@ -35,6 +36,7 @@
     <color name="lightPink">#EC84BC</color>
     <color name="pink">#DC458C</color>
     <color name="darkPink">#B72B82</color>
+    <color name="darkPink70">#B3B72B82</color>
     <color name="bgCewe">#FBE9F3</color>
     <!--    Girl Palette    -->
 
