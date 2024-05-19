@@ -87,4 +87,7 @@ dependencies {
     implementation(libs.core)
     implementation(libs.views)
     implementation(libs.mpandroidchart)
+    implementation (libs.androidx.credentials)
+    implementation (libs.androidx.credentials.play.services.auth)
+    implementation (libs.googleid)
 }

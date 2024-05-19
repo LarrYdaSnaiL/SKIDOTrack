@@ -241,6 +241,321 @@ fun calculateTPU(height: Float, birthDate: String): Float {
             }
         }
 
+        26 -> {
+            val median = 88.8f
+            if (height < median) {
+                (height - median) / (height - 85.6f)
+            } else {
+                (height - median) / (height - 92.0f)
+            }
+        }
+
+        27 -> {
+            val median = 89.6f
+            if (height < median) {
+                (height - median) / (height - 86.4f)
+            } else {
+                (height - median) / (height - 92.9f)
+            }
+        }
+
+        28 -> {
+            val median = 90.4f
+            if (height < median) {
+                (height - median) / (height - 87.1f)
+            } else {
+                (height - median) / (height - 93.7f)
+            }
+        }
+
+        29 -> {
+            val median = 91.2f
+            if (height < median) {
+                (height - median) / (height - 87.8f)
+            } else {
+                (height - median) / (height - 94.5f)
+            }
+        }
+
+        30 -> {
+            val median = 91.9f
+            if (height < median) {
+                (height - median) / (height - 88.5f)
+            } else {
+                (height - median) / (height - 95.3f)
+            }
+        }
+
+        31 -> {
+            val median = 92.7f
+            if (height < median) {
+                (height - median) / (height - 89.2f)
+            } else {
+                (height - median) / (height - 96.1f)
+            }
+        }
+
+        32 -> {
+            val median = 93.4f
+            if (height < median) {
+                (height - median) / (height - 89.9f)
+            } else {
+                (height - median) / (height - 96.9f)
+            }
+        }
+
+        33 -> {
+            val median = 94.1f
+            if (height < median) {
+                (height - median) / (height - 90.5f)
+            } else {
+                (height - median) / (height - 97.6f)
+            }
+        }
+
+        34 -> {
+            val median = 94.8f
+            if (height < median) {
+                (height - median) / (height - 91.1f)
+            } else {
+                (height - median) / (height - 98.4f)
+            }
+        }
+
+        35 -> {
+            val median = 95.4f
+            if (height < median) {
+                (height - median) / (height - 91.8f)
+            } else {
+                (height - median) / (height - 99.1f)
+            }
+        }
+
+        36 -> {
+            val median = 96.1f
+            if (height < median) {
+                (height - median) / (height - 92.4f)
+            } else {
+                (height - median) / (height - 99.8f)
+            }
+        }
+
+        37 -> {
+            val median = 96.7f
+            if (height < median) {
+                (height - median) / (height - 93.0f)
+            } else {
+                (height - median) / (height - 100.5f)
+            }
+        }
+
+        38 -> {
+            val median = 97.4f
+            if (height < median) {
+                (height - median) / (height - 93.6f)
+            } else {
+                (height - median) / (height - 101.2f)
+            }
+        }
+
+        39 -> {
+            val median = 98.0f
+            if (height < median) {
+                (height - median) / (height - 94.2f)
+            } else {
+                (height - median) / (height - 101.8f)
+            }
+        }
+
+        40 -> {
+            val median = 98.6f
+            if (height < median) {
+                (height - median) / (height - 94.7f)
+            } else {
+                (height - median) / (height - 102.5f)
+            }
+        }
+
+        41 -> {
+            val median = 99.2f
+            if (height < median) {
+                (height - median) / (height - 95.3f)
+            } else {
+                (height - median) / (height - 103.2f)
+            }
+        }
+
+        42 -> {
+            val median = 99.9f
+            if (height < median) {
+                (height - median) / (height - 95.9f)
+            } else {
+                (height - median) / (height - 103.8f)
+            }
+        }
+
+        43 -> {
+            val median = 100.4f
+            if (height < median) {
+                (height - median) / (height - 96.4f)
+            } else {
+                (height - median) / (height - 104.5f)
+            }
+        }
+
+        44 -> {
+            val median = 101.0f
+            if (height < median) {
+                (height - median) / (height - 97.0f)
+            } else {
+                (height - median) / (height - 105.1f)
+            }
+        }
+
+        45 -> {
+            val median = 101.6f
+            if (height < median) {
+                (height - median) / (height - 97.5f)
+            } else {
+                (height - median) / (height - 105.7f)
+            }
+        }
+
+        46 -> {
+            val median = 102.2f
+            if (height < median) {
+                (height - median) / (height - 98.1f)
+            } else {
+                (height - median) / (height - 106.3f)
+            }
+        }
+
+        47 -> {
+            val median = 102.8f
+            if (height < median) {
+                (height - median) / (height - 98.6f)
+            } else {
+                (height - median) / (height - 106.9f)
+            }
+        }
+
+        48 -> {
+            val median = 103.3f
+            if (height < median) {
+                (height - median) / (height - 99.1f)
+            } else {
+                (height - median) / (height - 107.5f)
+            }
+        }
+
+        49 -> {
+            val median = 103.9f
+            if (height < median) {
+                (height - median) / (height - 99.7f)
+            } else {
+                (height - median) / (height - 108.1f)
+            }
+        }
+
+        50 -> {
+            val median = 104.4f
+            if (height < median) {
+                (height - median) / (height - 100.2f)
+            } else {
+                (height - median) / (height - 108.7f)
+            }
+        }
+
+        51 -> {
+            val median = 105.0f
+            if (height < median) {
+                (height - median) / (height - 100.7f)
+            } else {
+                (height - median) / (height - 109.3f)
+            }
+        }
+
+        52 -> {
+            val median = 105.6f
+            if (height < median) {
+                (height - median) / (height - 101.2f)
+            } else {
+                (height - median) / (height - 109.9f)
+            }
+        }
+
+        53 -> {
+            val median = 106.1f
+            if (height < median) {
+                (height - median) / (height - 101.7f)
+            } else {
+                (height - median) / (height - 110.5f)
+            }
+        }
+
+        54 -> {
+            val median = 106.7f
+            if (height < median) {
+                (height - median) / (height - 102.3f)
+            } else {
+                (height - median) / (height - 111.1f)
+            }
+        }
+
+        55 -> {
+            val median = 107.2f
+            if (height < median) {
+                (height - median) / (height - 102.8f)
+            } else {
+                (height - median) / (height - 111.7f)
+            }
+        }
+
+        56 -> {
+            val median = 107.8f
+            if (height < median) {
+                (height - median) / (height - 103.3f)
+            } else {
+                (height - median) / (height - 112.3f)
+            }
+        }
+
+        57 -> {
+            val median = 108.3f
+            if (height < median) {
+                (height - median) / (height - 103.8f)
+            } else {
+                (height - median) / (height - 112.8f)
+            }
+        }
+
+        58 -> {
+            val median = 108.9f
+            if (height < median) {
+                (height - median) / (height - 104.3f)
+            } else {
+                (height - median) / (height - 113.4f)
+            }
+        }
+
+        59 -> {
+            val median = 109.4f
+            if (height < median) {
+                (height - median) / (height - 104.8f)
+            } else {
+                (height - median) / (height - 114.0f)
+            }
+        }
+
+        60 -> {
+            val median = 110.0f
+            if (height < median) {
+                (height - median) / (height - 105.3f)
+            } else {
+                (height - median) / (height - 114.6f)
+            }
+        }
+
         else -> {
             0f
         }

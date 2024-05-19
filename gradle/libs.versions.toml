@@ -3,10 +3,13 @@ agp = "8.4.0"
 chipNavigationBar = "1.4.0"
 compose = "2.0.0-alpha.19"
 credentials = "1.2.2"
+credentialsPlayServicesAuth = "1.2.2"
+credentialsVersion = "1.2.2"
 firebaseBom = "33.0.0"
 glide = "4.16.0"
 googleApiClient = "2.3.0"
 googleid = "1.1.0"
+googleidVersion = "1.1.0"
 jodaTime = "2.10.14"
 kotlin = "1.9.0"
 coreKtx = "1.13.1"
@@ -31,12 +34,15 @@ playServicesAuth = "21.1.1"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
+androidx-credentials = { module = "androidx.credentials:credentials", version.ref = "credentialsVersion" }
+androidx-credentials-play-services-auth = { module = "androidx.credentials:credentials-play-services-auth", version.ref = "credentialsPlayServicesAuth" }
 compose = { module = "com.patrykandpatrick.vico:compose", version.ref = "compose" }
 compose-m2 = { module = "com.patrykandpatrick.vico:compose-m2", version.ref = "compose" }
 compose-m3 = { module = "com.patrykandpatrick.vico:compose-m3", version.ref = "compose" }
 core = { module = "com.patrykandpatrick.vico:core", version.ref = "compose" }
 firebase-bom = { module = "com.google.firebase:firebase-bom", version.ref = "firebaseBom" }
 glide = { module = "com.github.bumptech.glide:glide", version.ref = "glide" }
+googleid = { module = "com.google.android.libraries.identity.googleid:googleid", version.ref = "googleidVersion" }
 joda-time = { module = "joda-time:joda-time", version.ref = "jodaTime" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }
