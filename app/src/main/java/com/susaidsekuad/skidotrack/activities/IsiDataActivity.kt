@@ -50,8 +50,9 @@ class IsiDataActivity : AppCompatActivity() {
 
             val alamat = binding.dataAlamat.text.toString().capitalizeWord()
             val pekerjaan = binding.dataPekerjaan.text.toString().capitalizeWord()
+            val nomor = binding.noHp.text.toString()
 
-            if (jkValue.isNotEmpty() && alamat.isNotEmpty() && pekerjaan.isNotEmpty() && value) {
+            if (jkValue.isNotEmpty() && alamat.isNotEmpty() && pekerjaan.isNotEmpty() && nomor.isNotEmpty() && value) {
                 val fileName = "fotoProfil"
                 val storage = Firebase.storage.reference
                     .child("Foto/${FirebaseAuth.getInstance().currentUser?.uid!!}/$fileName")
@@ -61,6 +62,7 @@ class IsiDataActivity : AppCompatActivity() {
                         "jenisKelamin" to jkValue,
                         "alamat" to alamat,
                         "pekerjaan" to pekerjaan,
+                        "nomorTelepon" to nomor.toInt(),
                         "isCheck" to true,
                         "fotoOrtu" to task.result.toString()
                     )

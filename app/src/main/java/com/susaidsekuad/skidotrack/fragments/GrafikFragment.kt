@@ -1,21 +1,47 @@
 package com.susaidsekuad.skidotrack.fragments
 
+import android.app.ActionBar
+import android.app.Dialog
+import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
+import android.net.Uri
+import android.os.Build
 import android.os.Bundle
+import android.util.Log
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.Window
+import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.RequiresApi
 import androidx.appcompat.content.res.AppCompatResources
 import com.github.mikephil.charting.components.XAxis
 import com.github.mikephil.charting.components.YAxis
 import com.github.mikephil.charting.data.Entry
 import com.github.mikephil.charting.data.LineData
 import com.github.mikephil.charting.data.LineDataSet
+import com.google.firebase.Firebase
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.firestore
+import com.google.firebase.storage.storage
 import com.susaidsekuad.skidotrack.R
+import com.susaidsekuad.skidotrack.databinding.DialogDataAnakBinding
+import com.susaidsekuad.skidotrack.databinding.DialogGrafikBinding
 import com.susaidsekuad.skidotrack.databinding.FragmentGrafikBinding
+import com.susaidsekuad.skidotrack.functions.calculateBPU
+import com.susaidsekuad.skidotrack.functions.calculateTPU
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
 
 class GrafikFragment : Fragment() {
     private lateinit var binding: FragmentGrafikBinding
+
+    private lateinit var pUri: Uri
+    private var value = false
+
+    @RequiresApi(Build.VERSION_CODES.O)
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -24,49 +50,183 @@ class GrafikFragment : Fragment() {
         theme()
 
         binding.fab.setOnClickListener {
+            val view: View = layoutInflater.inflate(R.layout.dialog_grafik, null)
+            val bind: DialogGrafikBinding = DialogGrafikBinding.bind(view)
+            val dialog = Dialog(requireContext())
+            dialog.create()
+            dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+            dialog.setCancelable(false)
+            dialog.setContentView(view)
+            dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+            dialog.window?.setLayout(
+                ActionBar.LayoutParams.MATCH_PARENT,
+                ActionBar.LayoutParams.WRAP_CONTENT
+            )
+            dialog.show()
 
+            bind.tanggal.setText(
+                LocalDate.now()
+                    .format(
+                        DateTimeFormatter.ofPattern("dd-MM-yyyy")
+                    )
+                    .toString()
+            )
+
+            bind.back.setOnClickListener {
+                dialog.dismiss()
+            }
+
+            bind.foto.setOnClickListener {
+                picker.launch("image/*")
+            }
+
+            bind.btnAdd.setOnClickListener {
+                Firebase.firestore.collection("Users")
+                    .document(FirebaseAuth.getInstance().currentUser?.uid.toString())
+                    .collection("DataAnak")
+                    .document(requireActivity().intent.extras?.getString("namaAnak").toString())
+                    .collection("DataMingguan").get().addOnSuccessListener { task ->
+                        Firebase.firestore.collection("Users")
+                            .document(FirebaseAuth.getInstance().currentUser?.uid.toString())
+                            .collection("DataAnak")
+                            .document(
+                                requireActivity().intent.extras?.getString("namaAnak").toString()
+                            )
+                            .get().addOnSuccessListener {
+                                val tanggalLahir = it.data?.get("tanggalLahir").toString()
+                                val id = task.size()
+                                val tanggal = bind.tanggal.text.toString()
+                                val berat = bind.beratBadan.text.toString()
+                                val tinggi = bind.tinggiBadan.text.toString()
+
+                                if (tanggal.isNotEmpty() && berat.isNotEmpty() && tinggi.isNotEmpty() && value) {
+                                    val storage =
+                                        Firebase.storage.reference.child("Data Anak/${FirebaseAuth.getInstance().currentUser?.uid}/$tanggal")
+                                    storage.putFile(pUri)
+                                    storage.downloadUrl.addOnSuccessListener { task ->
+                                        val data = hashMapOf(
+                                            "id" to id,
+                                            "tanggal" to tanggal,
+                                            "beratBadan" to berat,
+                                            "tinggiBadan" to tinggi,
+                                            "fotoAnak" to task,
+                                            "tanggalLahir" to tanggalLahir,
+                                        )
+
+                                        Firebase.firestore.collection("Users")
+                                            .document(FirebaseAuth.getInstance().currentUser?.uid.toString())
+                                            .collection("DataAnak").document(
+                                                requireActivity().intent.extras?.getString("namaAnak")
+                                                    .toString()
+                                            ).collection("DataMingguan").document(tanggal).set(data)
+                                            .addOnCompleteListener {
+                                                Toast.makeText(
+                                                    context,
+                                                    "Data Minggu ini Berhasil di Input!",
+                                                    Toast.LENGTH_SHORT
+                                                ).show()
+                                                dialog.dismiss()
+                                            }
+                                    }
+                                }
+                            }
+                    }
+            }
         }
-        val entries = ArrayList<Entry>()
 
-        entries.add(Entry(0f, 0f))
-        entries.add(Entry(1f, 0f))
-        entries.add(Entry(2f, 2f))
-        entries.add(Entry(3f, 1f))
-        entries.add(Entry(4f, 3f))
-        entries.add(Entry(6f, -2f))
+        Firebase.firestore.collection("Users")
+            .document(FirebaseAuth.getInstance().currentUser?.uid.toString())
+            .collection("DataAnak")
+            .document(requireActivity().intent.extras?.getString("namaAnak").toString())
+            .collection("DataMingguan").get().addOnSuccessListener {
+                if (!it.isEmpty) {
+                    val entriesTMU = ArrayList<Entry>()
+                    val entriesBBMU = ArrayList<Entry>()
+                    val entriesBBMT = ArrayList<Entry>()
+                    val entriesIMTMU = ArrayList<Entry>()
 
-        val dataset = LineDataSet(entries, "Berat Badan")
-        dataset.color = requireContext().getColor(R.color.darkBlue)
-        dataset.valueTextColor = requireContext().getColor(R.color.lightBlue)
+                    for (i in 0..<it.size()) {
+                        entriesTMU.add(
+                            Entry(
+                                i.toFloat(),
+                                calculateTPU(
+                                    it.documents[i]["tinggiBadan"].toString().toFloat(),
+                                    it.documents[i]["tanggalLahir"].toString()
+                                )
+                            )
+                        )
 
-        val lineData = LineData(dataset)
-        lineData.setValueTextColor(requireContext().getColor(R.color.darkBlue))
-        lineData.setValueTextSize(12f)
-        lineData.setDrawValues(false)
-        lineData.setValueTextColor(requireContext().getColor(R.color.darkBlue))
+                        entriesBBMU.add(
+                            Entry(
+                                i.toFloat(),
+                                calculateBPU(
+                                    it.documents[i]["beratBadan"].toString().toFloat(),
+                                    it.documents[i]["tanggalLahir"].toString()
+                                )
+                            )
+                        )
 
-        binding.chartTMU.isDoubleTapToZoomEnabled = false
-        binding.chartTMU.description.isEnabled = false
-        binding.chartTMU.xAxis.isEnabled = false
+                        Log.d(
+                            "Asw", calculateBPU(
+                                it.documents[i]["beratBadan"].toString().toFloat(),
+                                it.documents[i]["tanggalLahir"].toString()
+                            ).toString()
+                        )
+                    }
+                    val dataset = LineDataSet(entriesTMU, "Tinggi Badan menurut Umur")
+                    dataset.color = requireContext().getColor(R.color.darkBlue)
+                    dataset.valueTextColor = requireContext().getColor(R.color.lightBlue)
 
-        binding.chartTMU.data = lineData
-        binding.chartTMU.xAxis.position = XAxis.XAxisPosition.BOTTOM
-        binding.chartTMU.axisRight.isEnabled = false
-        binding.chartTMU.setTouchEnabled(true)
-        binding.chartTMU.setPinchZoom(true)
+                    val lineData = LineData(dataset)
+                    lineData.setValueTextColor(requireContext().getColor(R.color.darkBlue))
+                    lineData.setValueTextSize(12f)
+                    lineData.setDrawValues(false)
+                    lineData.setValueTextColor(requireContext().getColor(R.color.darkBlue))
 
-        val yAxis: YAxis = binding.chartTMU.axisLeft
-        yAxis.textColor = requireContext().getColor(R.color.darkBlue)
-        yAxis.gridColor = requireContext().getColor(R.color.white)
-        yAxis.axisLineColor = requireContext().getColor(R.color.darkBlue)
-        yAxis.axisLineWidth = 1f
-        yAxis.axisMinimum = -3f
-        yAxis.axisMaximum = 3f
+                    //        Disable All Zoom
+                    binding.chartTMU.isDoubleTapToZoomEnabled = false
+                    binding.chartBBMU.isDoubleTapToZoomEnabled = false
+                    binding.chartBBMT.isDoubleTapToZoomEnabled = false
+                    binding.chartIMTMU.isDoubleTapToZoomEnabled = false
+                    //        Disable All Zoom
 
-        binding.chartTMU.invalidate()
+                    //        Disable All Descriptions
+                    binding.chartTMU.description.isEnabled = false
+                    binding.chartBBMU.description.isEnabled = false
+                    binding.chartBBMT.description.isEnabled = false
+                    binding.chartIMTMU.description.isEnabled = false
+                    //        Disable All Descriptions
 
+                    //        Disable All X-Axis
+                    binding.chartTMU.xAxis.isEnabled = false
+                    binding.chartBBMU.xAxis.isEnabled = false
+                    binding.chartBBMT.xAxis.isEnabled = false
+                    binding.chartIMTMU.xAxis.isEnabled = false
+                    //        Disable All X-Axis
+
+                    //        Set Data on Chart
+                    binding.chartTMU.data = lineData
+                    binding.chartBBMU.data = lineData
+                    binding.chartBBMT.data = lineData
+                    binding.chartIMTMU.data = lineData
+                    //        Set Data on Chart
+
+                    binding.chartTMU.invalidate()
+                    binding.chartBBMU.invalidate()
+                    binding.chartBBMT.invalidate()
+                    binding.chartIMTMU.invalidate()
+                }
+            }
         return binding.root
     }
+
+    private val picker =
+        registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
+            if (uri != null) {
+                pUri = uri
+                value = true
+            }
+        }
 
     private fun theme() {
         if (requireActivity().intent.extras?.getString("jkAnak").toString() != "Laki-Laki") {
@@ -102,6 +262,66 @@ class GrafikFragment : Fragment() {
                 AppCompatResources.getColorStateList(requireContext(), R.color.lightPink)
             binding.infoIMTMU.imageTintList =
                 AppCompatResources.getColorStateList(requireContext(), R.color.lightPink)
+
+            //        Set Chart Y-Axis
+            binding.chartTMU.axisLeft.textColor = requireContext().getColor(R.color.darkPink)
+            binding.chartTMU.axisLeft.gridColor = requireContext().getColor(R.color.darkPink)
+            binding.chartTMU.axisLeft.axisLineColor = requireContext().getColor(R.color.darkPink)
+            binding.chartTMU.axisLeft.axisLineWidth = 1f
+            binding.chartTMU.axisLeft.axisMinimum = -3f
+            binding.chartTMU.axisLeft.axisMaximum = 3f
+
+            binding.chartBBMU.axisLeft.textColor = requireContext().getColor(R.color.darkPink)
+            binding.chartBBMU.axisLeft.gridColor = requireContext().getColor(R.color.darkPink)
+            binding.chartBBMU.axisLeft.axisLineColor = requireContext().getColor(R.color.darkPink)
+            binding.chartBBMU.axisLeft.axisLineWidth = 1f
+            binding.chartBBMU.axisLeft.axisMinimum = -3f
+            binding.chartBBMU.axisLeft.axisMaximum = 3f
+
+            binding.chartBBMT.axisLeft.textColor = requireContext().getColor(R.color.darkPink)
+            binding.chartBBMT.axisLeft.gridColor = requireContext().getColor(R.color.darkPink)
+            binding.chartBBMT.axisLeft.axisLineColor = requireContext().getColor(R.color.darkPink)
+            binding.chartBBMT.axisLeft.axisLineWidth = 1f
+            binding.chartBBMT.axisLeft.axisMinimum = -3f
+            binding.chartBBMT.axisLeft.axisMaximum = 3f
+
+            binding.chartIMTMU.axisLeft.textColor = requireContext().getColor(R.color.darkPink)
+            binding.chartIMTMU.axisLeft.gridColor = requireContext().getColor(R.color.darkPink)
+            binding.chartIMTMU.axisLeft.axisLineColor = requireContext().getColor(R.color.darkPink)
+            binding.chartIMTMU.axisLeft.axisLineWidth = 1f
+            binding.chartIMTMU.axisLeft.axisMinimum = -3f
+            binding.chartIMTMU.axisLeft.axisMaximum = 3f
+            //        Set Chart Y-Axis
+        } else {
+            //        Set Chart Y-Axis
+            binding.chartTMU.axisLeft.textColor = requireContext().getColor(R.color.darkBlue)
+            binding.chartTMU.axisLeft.gridColor = requireContext().getColor(R.color.darkBlue)
+            binding.chartTMU.axisLeft.axisLineColor = requireContext().getColor(R.color.darkBlue)
+            binding.chartTMU.axisLeft.axisLineWidth = 1f
+            binding.chartTMU.axisLeft.axisMinimum = -3f
+            binding.chartTMU.axisLeft.axisMaximum = 3f
+
+            binding.chartBBMU.axisLeft.textColor = requireContext().getColor(R.color.darkBlue)
+            binding.chartBBMU.axisLeft.gridColor = requireContext().getColor(R.color.darkBlue)
+            binding.chartBBMU.axisLeft.axisLineColor = requireContext().getColor(R.color.darkBlue)
+            binding.chartBBMU.axisLeft.axisLineWidth = 1f
+            binding.chartBBMU.axisLeft.axisMinimum = -3f
+            binding.chartBBMU.axisLeft.axisMaximum = 3f
+
+            binding.chartBBMT.axisLeft.textColor = requireContext().getColor(R.color.darkBlue)
+            binding.chartBBMT.axisLeft.gridColor = requireContext().getColor(R.color.darkBlue)
+            binding.chartBBMT.axisLeft.axisLineColor = requireContext().getColor(R.color.darkBlue)
+            binding.chartBBMT.axisLeft.axisLineWidth = 1f
+            binding.chartBBMT.axisLeft.axisMinimum = -3f
+            binding.chartBBMT.axisLeft.axisMaximum = 3f
+
+            binding.chartIMTMU.axisLeft.textColor = requireContext().getColor(R.color.darkBlue)
+            binding.chartIMTMU.axisLeft.gridColor = requireContext().getColor(R.color.darkBlue)
+            binding.chartIMTMU.axisLeft.axisLineColor = requireContext().getColor(R.color.darkBlue)
+            binding.chartIMTMU.axisLeft.axisLineWidth = 1f
+            binding.chartIMTMU.axisLeft.axisMinimum = -3f
+            binding.chartIMTMU.axisLeft.axisMaximum = 3f
+            //        Set Chart Y-Axis
         }
     }
 }

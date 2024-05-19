@@ -127,6 +127,24 @@
         </RadioGroup>
 
         <EditText
+            android:id="@+id/noHp"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="20dp"
+            android:background="@drawable/isi_data_input"
+            android:drawableStart="@drawable/profil_nomor"
+            android:drawablePadding="5dp"
+            android:drawableTint="@color/brown"
+            android:fontFamily="@font/poppinssemibold"
+            android:hint="Nomor Telepon"
+            android:includeFontPadding="false"
+            android:inputType="number"
+            android:paddingStart="5dp"
+            android:textColor="@color/black"
+            android:textCursorDrawable="@null"
+            android:textSize="14sp" />
+
+        <EditText
             android:id="@+id/dataAlamat"
             android:layout_width="match_parent"
             android:layout_height="50dp"

@@ -17,6 +17,7 @@ import com.google.firebase.firestore.Query
 import com.google.firebase.firestore.firestore
 import com.susaidsekuad.skidotrack.R
 import com.susaidsekuad.skidotrack.activities.HomeActivity
+import com.susaidsekuad.skidotrack.activities.MainActivity
 import com.susaidsekuad.skidotrack.activities.PengaturanAkunActivity
 import com.susaidsekuad.skidotrack.adapters.ProfilAnakAdapter
 import com.susaidsekuad.skidotrack.databinding.FragmentProfilBinding
@@ -76,16 +77,16 @@ class ProfilFragment : Fragment() {
                 val intent = Intent(Intent.ACTION_SENDTO).apply {
                     data = Uri.parse("mailto:")
                     putExtra(Intent.EXTRA_EMAIL, arrayOf("skidotrack@gmail.com"))
-                    putExtra(Intent.EXTRA_SUBJECT, "Bantuan Aplikasi SkidoTrack")
+                    putExtra(Intent.EXTRA_SUBJECT, "Bantuan Aplikasi SKiDOTrack")
                 }
                 startActivity(intent)
             }
         }
 
         binding.keluar.setOnClickListener {
-            FirebaseAuth.getInstance().signOut()
             activity?.let {
-                val intent = Intent(it, HomeActivity::class.java)
+                FirebaseAuth.getInstance().signOut()
+                val intent = Intent(it, MainActivity::class.java)
                 startActivity(intent)
                 it.finish()
             }

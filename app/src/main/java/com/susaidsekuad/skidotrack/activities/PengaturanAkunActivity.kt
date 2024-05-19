@@ -62,6 +62,7 @@ class PengaturanAkunActivity : AppCompatActivity() {
             val alamat = binding.alamat.text.toString().capitalizeWord()
             val pekerjaan = binding.pekerjaan.text.toString().capitalizeWord()
             val email = binding.email.text.toString()
+            val nomor = binding.noHp.text.toString().toInt()
 
             val fileName = "fotoProfil"
             val storage = Firebase.storage.reference
@@ -73,6 +74,7 @@ class PengaturanAkunActivity : AppCompatActivity() {
                     "alamat" to alamat,
                     "pekerjaan" to pekerjaan,
                     "email" to email,
+                    "nomorTelepon" to nomor,
                     "fotoOrtu" to task.result.toString()
                 )
 
