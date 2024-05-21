@@ -55,10 +55,10 @@
             android:layout_marginEnd="20dp"
             android:layout_marginBottom="10dp"
             android:background="@drawable/input_button_cowo"
-            android:enabled="false"
             android:drawableStart="@drawable/app_calendar"
             android:drawablePadding="5dp"
             android:drawableTint="@color/white"
+            android:enabled="false"
             android:focusable="false"
             android:fontFamily="@font/poppinssemibold"
             android:hint="Tanggal"
@@ -111,11 +111,61 @@
             android:textColorHint="@color/white"
             android:textSize="14sp" />
 
+        <TextView
+            android:id="@+id/tvUkur"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/tinggiBadan"
+            android:layout_marginStart="20dp"
+            android:layout_marginEnd="20dp"
+            android:layout_marginBottom="10dp"
+            android:fontFamily="@font/poppinssemibold"
+            android:includeFontPadding="false"
+            android:text="Jenis Kelamin"
+            android:textColor="@color/darkBlue"
+            android:textSize="14sp" />
+
+        <RadioGroup
+            android:id="@+id/rgUkur"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/tvUkur"
+            android:layout_marginStart="20dp"
+            android:layout_marginEnd="20dp"
+            android:layout_marginBottom="10dp"
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/rbPria"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:buttonTint="@color/darkBlue"
+                android:fontFamily="@font/poppinssemibold"
+                android:includeFontPadding="false"
+                android:text="Telentang"
+                android:textColor="@color/darkBlue"
+                android:textSize="14sp" />
+
+            <RadioButton
+                android:id="@+id/rbWanita"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:buttonTint="@color/darkBlue"
+                android:fontFamily="@font/poppinssemibold"
+                android:includeFontPadding="false"
+                android:text="Berdiri"
+                android:textColor="@color/darkBlue"
+                android:textSize="14sp" />
+
+        </RadioGroup>
+
         <Button
             android:id="@+id/foto"
             android:layout_width="wrap_content"
             android:layout_height="40dp"
-            android:layout_below="@id/tinggiBadan"
+            android:layout_below="@id/rgUkur"
             android:layout_gravity="center"
             android:layout_marginStart="20dp"
             android:layout_marginBottom="50dp"
