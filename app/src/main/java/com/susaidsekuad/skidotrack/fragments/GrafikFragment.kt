@@ -13,10 +13,13 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.Window
+import android.widget.RadioButton
+import android.widget.RadioGroup
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.RequiresApi
 import androidx.appcompat.content.res.AppCompatResources
+import androidx.core.view.isVisible
 import com.github.mikephil.charting.components.XAxis
 import com.github.mikephil.charting.components.YAxis
 import com.github.mikephil.charting.data.Entry
@@ -32,6 +35,7 @@ import com.susaidsekuad.skidotrack.databinding.DialogGrafikBinding
 import com.susaidsekuad.skidotrack.databinding.FragmentGrafikBinding
 import com.susaidsekuad.skidotrack.functions.calculateBPU
 import com.susaidsekuad.skidotrack.functions.calculateTPU
+import com.susaidsekuad.skidotrack.functions.totalMonths
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 
@@ -40,6 +44,7 @@ class GrafikFragment : Fragment() {
 
     private lateinit var pUri: Uri
     private var value = false
+    private var rbItem: String? = null
 
     @RequiresApi(Build.VERSION_CODES.O)
     override fun onCreateView(
@@ -48,6 +53,16 @@ class GrafikFragment : Fragment() {
     ): View {
         binding = FragmentGrafikBinding.inflate(inflater, container, false)
         theme()
+
+        Firebase.firestore.collection("Users")
+            .document(FirebaseAuth.getInstance().currentUser?.uid.toString())
+            .collection("DataAnak")
+            .document(requireActivity().intent.extras?.getString("namaAnak").toString())
+            .get().addOnSuccessListener {
+                if (totalMonths(it.data?.get("tanggalLahir").toString()) > 60) {
+                    binding.fab.visibility = View.GONE
+                }
+            }
 
         binding.fab.setOnClickListener {
             val view: View = layoutInflater.inflate(R.layout.dialog_grafik, null)
@@ -64,6 +79,23 @@ class GrafikFragment : Fragment() {
             )
             dialog.show()
 
+            if (requireActivity().intent.extras?.getString("jkAnak").toString() != "Laki-Laki") {
+                bind.back.setCardBackgroundColor(requireContext().getColor(R.color.darkPink))
+                bind.tvDialog.setTextColor(requireContext().getColor(R.color.darkPink))
+                bind.tanggal.setBackgroundResource(R.drawable.input_button_cewe)
+                bind.beratBadan.setBackgroundResource(R.drawable.input_button_cewe)
+                bind.tinggiBadan.setBackgroundResource(R.drawable.input_button_cewe)
+                bind.tvUkur.setTextColor(requireContext().getColor(R.color.darkPink))
+                bind.rbTelentang.buttonTintList =
+                    AppCompatResources.getColorStateList(requireContext(), R.color.darkPink)
+                bind.rbTelentang.setTextColor(requireContext().getColor(R.color.darkPink))
+                bind.rbBerdiri.buttonTintList =
+                    AppCompatResources.getColorStateList(requireContext(), R.color.darkPink)
+                bind.rbBerdiri.setTextColor(requireContext().getColor(R.color.darkPink))
+                bind.foto.setBackgroundResource(R.drawable.input_box_cewe)
+                bind.btnAdd.setBackgroundResource(R.drawable.forum_btn_cewe)
+            }
+
             bind.tanggal.setText(
                 LocalDate.now()
                     .format(
@@ -79,6 +111,24 @@ class GrafikFragment : Fragment() {
             bind.foto.setOnClickListener {
                 picker.launch("image/*")
             }
+
+            Firebase.firestore.collection("Users")
+                .document(FirebaseAuth.getInstance().currentUser?.uid.toString())
+                .collection("DataAnak")
+                .document(requireActivity().intent.extras?.getString("namaAnak").toString())
+                .get().addOnSuccessListener {
+                    if (totalMonths(it.data?.get("tanggalLahir").toString()) > 24) {
+                        bind.rgUkur.visibility = View.GONE
+                        rbItem = "Berdiri"
+                    } else {
+                        bind.rgUkur.setOnCheckedChangeListener(
+                            RadioGroup.OnCheckedChangeListener { _, checkedId ->
+                                val radio: RadioButton = dialog.findViewById(checkedId)
+                                rbItem = radio.text.toString()
+                            }
+                        )
+                    }
+                }
 
             bind.btnAdd.setOnClickListener {
                 Firebase.firestore.collection("Users")
@@ -111,6 +161,7 @@ class GrafikFragment : Fragment() {
                                             "tinggiBadan" to tinggi,
                                             "fotoAnak" to task,
                                             "tanggalLahir" to tanggalLahir,
+                                            "jenisUkur" to rbItem,
                                         )
 
                                         Firebase.firestore.collection("Users")
@@ -122,7 +173,7 @@ class GrafikFragment : Fragment() {
                                             .addOnCompleteListener {
                                                 Toast.makeText(
                                                     context,
-                                                    "Data Minggu ini Berhasil di Input!",
+                                                    "Data Berhasil Diinput!",
                                                     Toast.LENGTH_SHORT
                                                 ).show()
                                                 dialog.dismiss()

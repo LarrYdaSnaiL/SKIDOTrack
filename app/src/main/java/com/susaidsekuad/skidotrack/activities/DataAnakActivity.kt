@@ -10,6 +10,7 @@ import android.content.Intent
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.util.Log
 import android.view.View
@@ -20,6 +21,7 @@ import android.widget.RadioGroup
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -37,6 +39,7 @@ import com.susaidsekuad.skidotrack.adapters.DataAnakAdapter
 import com.susaidsekuad.skidotrack.databinding.ActivityDataAnakBinding
 import com.susaidsekuad.skidotrack.databinding.DialogDataAnakBinding
 import com.susaidsekuad.skidotrack.datas.DataAnak
+import com.susaidsekuad.skidotrack.functions.totalMonths
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
@@ -55,6 +58,7 @@ class DataAnakActivity : AppCompatActivity() {
 
     private var jkAnak: String? = null
 
+    @RequiresApi(Build.VERSION_CODES.O)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityDataAnakBinding.inflate(layoutInflater)
@@ -105,9 +109,12 @@ class DataAnakActivity : AppCompatActivity() {
                                 "Data Berhasil Dihapus!",
                                 Toast.LENGTH_SHORT
                             ).show()
-                            str.child("Foto/Foto Anak/foto_${data.namaLengkap}").delete()
-                            finish()
-                            startActivity(intent)
+                            str.child(
+                                "Foto/${FirebaseAuth.getInstance().currentUser!!.uid}/Foto Anak/${data.namaLengkap}/${data.namaLengkap}"
+                            ).delete().addOnSuccessListener {
+                                finish()
+                                startActivity(intent)
+                            }
                         }
                 }
 
@@ -182,37 +189,45 @@ class DataAnakActivity : AppCompatActivity() {
                 if (namaAnak.isNotEmpty() && jkAnak!!.isNotEmpty() && tanggalLahir.isNotEmpty() && value) {
                     totalAnak.document(namaAnak).get().addOnSuccessListener {
                         if (!it.exists()) {
-                            bind.btnAdd.setTextColor(Color.GRAY)
-                            bind.btnAdd.isEnabled = false
-                            val storage =
-                                str.child("Foto/${FirebaseAuth.getInstance().currentUser!!.uid}/Foto Anak/${namaAnak}")
-                            storage.putFile(pUri).addOnSuccessListener {
-                                storage.downloadUrl
-                                    .addOnSuccessListener { uri ->
-                                        val dataAnak = hashMapOf(
-                                            "namaLengkap" to namaAnak,
-                                            "jenisKelamin" to jkAnak,
-                                            "tanggalLahir" to tanggalLahir,
-                                            "fotoAnak" to uri
-                                        )
+                            if (totalMonths(tanggalLahir) <= 60) {
+                                bind.btnAdd.setTextColor(Color.GRAY)
+                                bind.btnAdd.isEnabled = false
+                                val storage =
+                                    str.child("Foto/${FirebaseAuth.getInstance().currentUser!!.uid}/Foto Anak/${namaAnak}/${namaAnak}")
+                                storage.putFile(pUri).addOnSuccessListener {
+                                    storage.downloadUrl
+                                        .addOnSuccessListener { uri ->
+                                            val dataAnak = hashMapOf(
+                                                "namaLengkap" to namaAnak,
+                                                "jenisKelamin" to jkAnak,
+                                                "tanggalLahir" to tanggalLahir,
+                                                "fotoAnak" to uri
+                                            )
 
-                                        db.collection("Users")
-                                            .document(FirebaseAuth.getInstance().currentUser!!.uid)
-                                            .collection("DataAnak")
-                                            .document(namaAnak)
-                                            .set(dataAnak)
-                                            .addOnSuccessListener {
-                                                Toast.makeText(
-                                                    this,
-                                                    "Data Berhasil Ditambahkan!",
-                                                    Toast.LENGTH_SHORT
-                                                ).show()
-                                                dialog.dismiss()
-                                                finish()
-                                                startActivity(intent)
-                                            }
-                                        bind.btnAdd.isEnabled = true
-                                    }
+                                            db.collection("Users")
+                                                .document(FirebaseAuth.getInstance().currentUser!!.uid)
+                                                .collection("DataAnak")
+                                                .document(namaAnak)
+                                                .set(dataAnak)
+                                                .addOnSuccessListener {
+                                                    Toast.makeText(
+                                                        this,
+                                                        "Data Berhasil Ditambahkan!",
+                                                        Toast.LENGTH_SHORT
+                                                    ).show()
+                                                    dialog.dismiss()
+                                                    finish()
+                                                    startActivity(intent)
+                                                }
+                                            bind.btnAdd.isEnabled = true
+                                        }
+                                }
+                            } else {
+                                Toast.makeText(
+                                    this,
+                                    "Usia Anak Tidak Boleh Lebih Dari 5 Tahun!",
+                                    Toast.LENGTH_SHORT
+                                ).show()
                             }
                         } else {
                             Toast.makeText(this, "Data Sudah Ada!", Toast.LENGTH_SHORT).show()
