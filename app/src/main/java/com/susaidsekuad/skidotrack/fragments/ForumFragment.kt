@@ -43,6 +43,7 @@ class ForumFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View {
         binding = FragmentForumBinding.inflate(inflater, container, false)
+        theme()
 
         binding.recyclerView.layoutManager = LinearLayoutManager(context)
         binding.recyclerView.setHasFixedSize(true)
@@ -59,7 +60,8 @@ class ForumFragment : Fragment() {
             override fun onItemClicked(data: Forum) {
                 activity?.let {
                     val intent = Intent(it, ForumActivity::class.java)
-                    intent.putExtra("idForum", data.idForum!!)
+                    intent.putExtra("id", data.id.toString())
+                    intent.putExtra("idForum", data.idForum.toString())
                     intent.putExtra(
                         "jkAnak",
                         requireActivity().intent.extras?.getString("jkAnak").toString()
@@ -74,13 +76,17 @@ class ForumFragment : Fragment() {
             override fun onBookmarkClicked(data: Forum) {
                 val saved = Firebase.firestore.collection("Users")
                     .document(FirebaseAuth.getInstance().currentUser!!.uid)
-                    .collection("Bookmark").document(data.idForum!!)
+                    .collection("Bookmark").document(data.id.toString())
                 saved.get().addOnSuccessListener {
                     if (it.exists()) {
                         saved.delete()
                         adapter.notifyDataSetChanged()
                     } else {
-                        saved.set("id" to data.idForum)
+                        saved.set(
+                            hashMapOf(
+                                "id" to data.id
+                            )
+                        )
                         adapter.notifyDataSetChanged()
                     }
                 }
@@ -112,31 +118,31 @@ class ForumFragment : Fragment() {
         return binding.root
     }
 
+    override fun onResume() {
+        super.onResume()
+        adapter.notifyDataSetChanged()
+    }
+
     @SuppressLint("NotifyDataSetChanged")
     private fun eventChangeListener() {
+        dataAnak.clear()
+
         db.collection("Forum")
-            .orderBy("jam", Query.Direction.DESCENDING)
-            .orderBy("tanggal", Query.Direction.DESCENDING)
+            .orderBy("id", Query.Direction.DESCENDING)
             .addSnapshotListener { value, error ->
                 if (error != null) {
                     Log.e("Error", error.message.toString())
                     return@addSnapshotListener
                 }
 
-                for (dc in value!!.documentChanges) {
+                for (i in 0 until value!!.documentChanges.size) {
+                    val dc = value.documentChanges[i]
                     if (dc.type == DocumentChange.Type.ADDED) {
                         dataAnak.add(dc.document.toObject(Forum::class.java))
                     }
                 }
                 adapter.notifyDataSetChanged()
             }
-    }
-
-    @SuppressLint("NotifyDataSetChanged")
-    override fun onStart() {
-        super.onStart()
-        theme()
-        adapter.notifyDataSetChanged()
     }
 
     private fun theme() {

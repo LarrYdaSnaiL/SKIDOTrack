@@ -10,1182 +10,1182 @@ fun calculateBPT(weight: Float, height: Float, birthDate: String, jkAnak: String
             when (totalMonths(birthDate)) {
                 in 0..24 -> {
                     when (height) {
-                        45.0f -> {
+                        in 0f..45.0f -> {
                             val median = 2.4f
                             if (weight < median) {
-                                (weight - median) / (weight - 2.2f)
+                                (weight - median) / (2.2f - weight)
                             } else {
-                                (weight - median) / (weight - 2.7f)
+                                (weight - median) / (2.7f - weight)
                             }
                         }
 
-                        45.5f -> {
+                        in 45.1f..45.5f -> {
                             val median = 2.5f
                             if (weight < median) {
-                                (weight - median) / (weight - 2.3f)
+                                (weight - median) / (2.3f - weight)
                             } else {
-                                (weight - median) / (weight - 2.8f)
+                                (weight - median) / (2.8f - weight)
                             }
                         }
 
-                        46.0f -> {
+                        in 45.6f..46.0f -> {
                             val median = 2.6f
                             if (weight < median) {
-                                (weight - median) / (weight - 2.4f)
+                                (weight - median) / (2.4f - weight)
                             } else {
-                                (weight - median) / (weight - 2.9f)
+                                (weight - median) / (2.9f - weight)
                             }
                         }
 
-                        46.5f -> {
+                        in 46.0f..46.5f -> {
                             val median = 2.7f
                             if (weight < median) {
-                                (weight - median) / (weight - 2.5f)
+                                (weight - median) / (2.5f - weight)
                             } else {
-                                (weight - median) / (weight - 3.0f)
+                                (weight - median) / (3.0f - weight)
                             }
                         }
 
-                        47.0f -> {
+                        in 46.6f..47.0f -> {
                             val median = 2.8f
                             if (weight < median) {
-                                (weight - median) / (weight - 2.5f)
+                                (weight - median) / (2.5f - weight)
                             } else {
-                                (weight - median) / (weight - 3.0f)
+                                (weight - median) / (3.0f - weight)
                             }
                         }
 
-                        47.5f -> {
+                        in 47.1f..47.5f -> {
                             val median = 2.9f
                             if (weight < median) {
-                                (weight - median) / (weight - 2.6f)
+                                (weight - median) / (2.6f - weight)
                             } else {
-                                (weight - median) / (weight - 3.1f)
+                                (weight - median) / (3.1f - weight)
                             }
                         }
 
-                        48.0f -> {
+                        in 47.6f..48.0f -> {
                             val median = 2.9f
                             if (weight < median) {
-                                (weight - median) / (weight - 2.7f)
+                                (weight - median) / (2.7f - weight)
                             } else {
-                                (weight - median) / (weight - 3.2f)
+                                (weight - median) / (3.2f - weight)
                             }
                         }
 
-                        48.5f -> {
+                        in 48.1f..48.5f -> {
                             val median = 3.0f
                             if (weight < median) {
-                                (weight - median) / (weight - 2.8f)
+                                (weight - median) / (2.8f - weight)
                             } else {
-                                (weight - median) / (weight - 3.3f)
+                                (weight - median) / (3.3f - weight)
                             }
                         }
 
-                        49.0f -> {
+                        in 48.6f..49.0f -> {
                             val median = 3.1f
                             if (weight < median) {
-                                (weight - median) / (weight - 2.9f)
+                                (weight - median) / (2.9f - weight)
                             } else {
-                                (weight - median) / (weight - 3.4f)
+                                (weight - median) / (3.4f - weight)
                             }
                         }
 
-                        49.5f -> {
+                        in 49.1f..49.5f -> {
                             val median = 3.2f
                             if (weight < median) {
-                                (weight - median) / (weight - 3.0f)
+                                (weight - median) / (3.0f - weight)
                             } else {
-                                (weight - median) / (weight - 3.5f)
+                                (weight - median) / (3.5f - weight)
                             }
                         }
 
-                        50.0f -> {
+                        in 49.6f..50.0f -> {
                             val median = 3.3f
                             if (weight < median) {
-                                (weight - median) / (weight - 3.0f)
+                                (weight - median) / (3.0f - weight)
                             } else {
-                                (weight - median) / (weight - 3.6f)
+                                (weight - median) / (3.6f - weight)
                             }
                         }
 
-                        50.5f -> {
+                        in 50.1f..50.5f -> {
                             val median = 3.4f
                             if (weight < median) {
-                                (weight - median) / (weight - 3.1f)
+                                (weight - median) / (3.1f - weight)
                             } else {
-                                (weight - median) / (weight - 3.8f)
+                                (weight - median) / (3.8f - weight)
                             }
                         }
 
-                        51.0f -> {
+                        in 50.6f..51.0f -> {
                             val median = 3.5f
                             if (weight < median) {
-                                (weight - median) / (weight - 3.2f)
+                                (weight - median) / (3.2f - weight)
                             } else {
-                                (weight - median) / (weight - 3.9f)
+                                (weight - median) / (3.9f - weight)
                             }
                         }
 
-                        51.5f -> {
+                        in 51.1f..51.5f -> {
                             val median = 3.6f
                             if (weight < median) {
-                                (weight - median) / (weight - 3.3f)
+                                (weight - median) / (3.3f - weight)
                             } else {
-                                (weight - median) / (weight - 4.0f)
+                                (weight - median) / (4.0f - weight)
                             }
                         }
 
-                        52.0f -> {
+                        in 51.6f..52.0f -> {
                             val median = 3.8f
                             if (weight < median) {
-                                (weight - median) / (weight - 3.5f)
+                                (weight - median) / (3.5f - weight)
                             } else {
-                                (weight - median) / (weight - 4.1f)
+                                (weight - median) / (4.1f - weight)
                             }
                         }
 
-                        52.5f -> {
+                        in 52.1f..52.5f -> {
                             val median = 3.9f
                             if (weight < median) {
-                                (weight - median) / (weight - 3.6f)
+                                (weight - median) / (3.6f - weight)
                             } else {
-                                (weight - median) / (weight - 4.2f)
+                                (weight - median) / (4.2f - weight)
                             }
                         }
 
-                        53.0f -> {
+                        in 52.6f..53.0f -> {
                             val median = 4.0f
                             if (weight < median) {
-                                (weight - median) / (weight - 3.7f)
+                                (weight - median) / (3.7f - weight)
                             } else {
-                                (weight - median) / (weight - 4.4f)
+                                (weight - median) / (4.4f - weight)
                             }
                         }
 
-                        53.5f -> {
+                        in 53.1f..53.5f -> {
                             val median = 4.1f
                             if (weight < median) {
-                                (weight - median) / (weight - 3.8f)
+                                (weight - median) / (3.8f - weight)
                             } else {
-                                (weight - median) / (weight - 4.5f)
+                                (weight - median) / (4.5f - weight)
                             }
                         }
 
-                        54.0f -> {
+                        in 53.6f..54.0f -> {
                             val median = 4.3f
                             if (weight < median) {
-                                (weight - median) / (weight - 3.9f)
+                                (weight - median) / (3.9f - weight)
                             } else {
-                                (weight - median) / (weight - 4.7f)
+                                (weight - median) / (4.7f - weight)
                             }
                         }
 
-                        54.5f -> {
+                        in 54.1f..54.5f -> {
                             val median = 4.4f
                             if (weight < median) {
-                                (weight - median) / (weight - 4.0f)
+                                (weight - median) / (4.0f - weight)
                             } else {
-                                (weight - median) / (weight - 4.8f)
+                                (weight - median) / (4.8f - weight)
                             }
                         }
 
-                        55.0f -> {
+                        in 53.6f..55.0f -> {
                             val median = 4.5f
                             if (weight < median) {
-                                (weight - median) / (weight - 4.2f)
+                                (weight - median) / (4.2f - weight)
                             } else {
-                                (weight - median) / (weight - 5.0f)
+                                (weight - median) / (5.0f - weight)
                             }
                         }
 
-                        55.5f -> {
+                        in 55.1f..55.5f -> {
                             val median = 4.7f
                             if (weight < median) {
-                                (weight - median) / (weight - 4.3f)
+                                (weight - median) / (4.3f - weight)
                             } else {
-                                (weight - median) / (weight - 5.1f)
+                                (weight - median) / (5.1f - weight)
                             }
                         }
 
-                        56.0f -> {
+                        in 55.6f..56.0f -> {
                             val median = 4.8f
                             if (weight < median) {
-                                (weight - median) / (weight - 4.4f)
+                                (weight - median) / (4.4f - weight)
                             } else {
-                                (weight - median) / (weight - 5.3f)
+                                (weight - median) / (5.3f - weight)
                             }
                         }
 
-                        56.5f -> {
+                        in 56.1f..56.5f -> {
                             val median = 5.0f
                             if (weight < median) {
-                                (weight - median) / (weight - 4.6f)
+                                (weight - median) / (4.6f - weight)
                             } else {
-                                (weight - median) / (weight - 5.4f)
+                                (weight - median) / (5.4f - weight)
                             }
                         }
 
-                        57.0f -> {
+                        in 56.6f..57.0f -> {
                             val median = 5.1f
                             if (weight < median) {
-                                (weight - median) / (weight - 4.7f)
+                                (weight - median) / (4.7f - weight)
                             } else {
-                                (weight - median) / (weight - 5.6f)
+                                (weight - median) / (5.6f - weight)
                             }
                         }
 
-                        57.5f -> {
+                        in 57.1f..57.5f -> {
                             val median = 5.3f
                             if (weight < median) {
-                                (weight - median) / (weight - 4.9f)
+                                (weight - median) / (4.9f - weight)
                             } else {
-                                (weight - median) / (weight - 5.7f)
+                                (weight - median) / (5.7f - weight)
                             }
                         }
 
-                        58.0f -> {
+                        in 57.6f..58.0f -> {
                             val median = 5.4f
                             if (weight < median) {
-                                (weight - median) / (weight - 5.0f)
+                                (weight - median) / (5.0f - weight)
                             } else {
-                                (weight - median) / (weight - 5.9f)
+                                (weight - median) / (5.9f - weight)
                             }
                         }
 
-                        58.5f -> {
+                        in 58.1f..58.5f -> {
                             val median = 5.6f
                             if (weight < median) {
-                                (weight - median) / (weight - 5.1f)
+                                (weight - median) / (5.1f - weight)
                             } else {
-                                (weight - median) / (weight - 6.1f)
+                                (weight - median) / (6.1f - weight)
                             }
                         }
 
-                        59.0f -> {
+                        in 58.6f..59.0f -> {
                             val median = 5.7f
                             if (weight < median) {
-                                (weight - median) / (weight - 5.3f)
+                                (weight - median) / (5.3f - weight)
                             } else {
-                                (weight - median) / (weight - 6.2f)
+                                (weight - median) / (6.2f - weight)
                             }
                         }
 
-                        59.5f -> {
+                        in 59.1f..59.5f -> {
                             val median = 5.9f
                             if (weight < median) {
-                                (weight - median) / (weight - 5.4f)
+                                (weight - median) / (5.4f - weight)
                             } else {
-                                (weight - median) / (weight - 6.4f)
+                                (weight - median) / (6.4f - weight)
                             }
                         }
 
-                        60.0f -> {
+                        in 59.6f..60.0f -> {
                             val median = 6.0f
                             if (weight < median) {
-                                (weight - median) / (weight - 5.5f)
+                                (weight - median) / (5.5f - weight)
                             } else {
-                                (weight - median) / (weight - 6.5f)
+                                (weight - median) / (6.5f - weight)
                             }
                         }
 
-                        60.5f -> {
+                        in 60.1f..60.5f -> {
                             val median = 6.1f
                             if (weight < median) {
-                                (weight - median) / (weight - 5.6f)
+                                (weight - median) / (5.6f - weight)
                             } else {
-                                (weight - median) / (weight - 6.7f)
+                                (weight - median) / (6.7f - weight)
                             }
                         }
 
-                        61.0f -> {
+                        in 60.6f..61.0f -> {
                             val median = 6.3f
                             if (weight < median) {
-                                (weight - median) / (weight - 5.8f)
+                                (weight - median) / (5.8f - weight)
                             } else {
-                                (weight - median) / (weight - 6.8f)
+                                (weight - median) / (6.8f - weight)
                             }
                         }
 
-                        61.5f -> {
+                        in 61.1f..61.5f -> {
                             val median = 6.4f
                             if (weight < median) {
-                                (weight - median) / (weight - 5.9f)
+                                (weight - median) / (5.9f - weight)
                             } else {
-                                (weight - median) / (weight - 7.0f)
+                                (weight - median) / (7.0f - weight)
                             }
                         }
 
-                        62.0f -> {
+                        in 61.6f..62.0f -> {
+                            val median = 6.5f
+                            if (weight < median) {
+                                (weight - median) / (6.0f - weight)
+                            } else {
+                                (weight - median) / (7.1f - weight)
+                            }
+                        }
+
+                        in 62.1f..62.5f -> {
                             val median = 6.7f
                             if (weight < median) {
-                                (weight - median) / (weight - 6.1f)
+                                (weight - median) / (6.1f - weight)
                             } else {
-                                (weight - median) / (weight - 7.2f)
+                                (weight - median) / (7.2f - weight)
                             }
                         }
 
-                        62.5f -> {
-                            val median = 6.7f
-                            if (weight < median) {
-                                (weight - median) / (weight - 6.1f)
-                            } else {
-                                (weight - median) / (weight - 7.2f)
-                            }
-                        }
-
-                        63.0f -> {
+                        in 62.6f..63.0f -> {
                             val median = 6.8f
                             if (weight < median) {
-                                (weight - median) / (weight - 6.2f)
+                                (weight - median) / (6.2f - weight)
                             } else {
-                                (weight - median) / (weight - 7.4f)
+                                (weight - median) / (7.4f - weight)
                             }
                         }
 
-                        63.5f -> {
+                        in 63.1f..63.5f -> {
                             val median = 6.9f
                             if (weight < median) {
-                                (weight - median) / (weight - 6.4f)
+                                (weight - median) / (6.4f - weight)
                             } else {
-                                (weight - median) / (weight - 7.5f)
+                                (weight - median) / (7.5f - weight)
                             }
                         }
 
-                        64.0f -> {
+                        in 63.6f..64.0f -> {
                             val median = 7.1f
                             if (weight < median) {
-                                (weight - median) / (weight - 6.6f)
+                                (weight - median) / (6.6f - weight)
                             } else {
-                                (weight - median) / (weight - 7.8f)
+                                (weight - median) / (7.8f - weight)
                             }
                         }
 
-                        64.5f -> {
+                        in 64.1f..64.5f -> {
                             val median = 7.3f
                             if (weight < median) {
-                                (weight - median) / (weight - 6.7f)
+                                (weight - median) / (6.7f - weight)
                             } else {
-                                (weight - median) / (weight - 8.9f)
+                                (weight - median) / (8.9f - weight)
                             }
                         }
 
-                        65.0f -> {
+                        in 64.6f..65.0f -> {
                             val median = 7.3f
                             if (weight < median) {
-                                (weight - median) / (weight - 6.7f)
+                                (weight - median) / (6.7f - weight)
                             } else {
-                                (weight - median) / (weight - 7.9f)
+                                (weight - median) / (7.9f - weight)
                             }
                         }
 
-                        65.5f -> {
+                        in 65.1f..65.5f -> {
                             val median = 7.4f
                             if (weight < median) {
-                                (weight - median) / (weight - 6.8f)
+                                (weight - median) / (6.8f - weight)
                             } else {
-                                (weight - median) / (weight - 8.0f)
+                                (weight - median) / (8.0f - weight)
                             }
                         }
 
-                        66.0f -> {
+                        in 65.6f..66.0f -> {
                             val median = 7.5f
                             if (weight < median) {
-                                (weight - median) / (weight - 6.9f)
+                                (weight - median) / (6.9f - weight)
                             } else {
-                                (weight - median) / (weight - 8.2f)
+                                (weight - median) / (8.2f - weight)
                             }
                         }
 
-                        66.5f -> {
+                        in 66.1f..66.5f -> {
                             val median = 7.6f
                             if (weight < median) {
-                                (weight - median) / (weight - 7.0f)
+                                (weight - median) / (7.0f - weight)
                             } else {
-                                (weight - median) / (weight - 8.3f)
+                                (weight - median) / (8.3f - weight)
                             }
                         }
 
-                        67.0f -> {
+                        in 66.6f..67.0f -> {
                             val median = 7.7f
                             if (weight < median) {
-                                (weight - median) / (weight - 7.1f)
+                                (weight - median) / (7.1f - weight)
                             } else {
-                                (weight - median) / (weight - 8.4f)
+                                (weight - median) / (8.4f - weight)
                             }
                         }
 
-                        67.5f -> {
+                        in 67.1f..67.5f -> {
                             val median = 7.9f
                             if (weight < median) {
-                                (weight - median) / (weight - 7.2f)
+                                (weight - median) / (7.2f - weight)
                             } else {
-                                (weight - median) / (weight - 8.5f)
+                                (weight - median) / (8.5f - weight)
                             }
                         }
 
-                        68.0f -> {
+                        in 67.6f..68.0f -> {
                             val median = 8.0f
                             if (weight < median) {
-                                (weight - median) / (weight - 7.3f)
+                                (weight - median) / (7.3f - weight)
                             } else {
-                                (weight - median) / (weight - 8.7f)
+                                (weight - median) / (8.7f - weight)
                             }
                         }
 
-                        68.5f -> {
+                        in 68.1f..68.5f -> {
                             val median = 8.1f
                             if (weight < median) {
-                                (weight - median) / (weight - 7.3f)
+                                (weight - median) / (7.3f - weight)
                             } else {
-                                (weight - median) / (weight - 8.7f)
+                                (weight - median) / (8.7f - weight)
                             }
                         }
 
-                        69.0f -> {
+                        in 68.6f..69.0f -> {
                             val median = 8.2f
                             if (weight < median) {
-                                (weight - median) / (weight - 7.6f)
+                                (weight - median) / (7.6f - weight)
                             } else {
-                                (weight - median) / (weight - 8.9f)
+                                (weight - median) / (8.9f - weight)
                             }
                         }
 
-                        69.5f -> {
+                        in 69.1f..69.5f -> {
                             val median = 8.3f
                             if (weight < median) {
-                                (weight - median) / (weight - 7.7f)
+                                (weight - median) / (7.7f - weight)
                             } else {
-                                (weight - median) / (weight - 9.0f)
+                                (weight - median) / (9.0f - weight)
                             }
                         }
 
-                        70.0f -> {
+                        in 69.6f..70.0f -> {
                             val median = 8.4f
                             if (weight < median) {
-                                (weight - median) / (weight - 7.8f)
+                                (weight - median) / (7.8f - weight)
                             } else {
-                                (weight - median) / (weight - 9.2f)
+                                (weight - median) / (9.2f - weight)
                             }
                         }
 
-                        70.5f -> {
+                        in 70.1f..70.5f -> {
                             val median = 8.5f
                             if (weight < median) {
-                                (weight - median) / (weight - 7.9f)
+                                (weight - median) / (7.9f - weight)
                             } else {
-                                (weight - median) / (weight - 9.3f)
+                                (weight - median) / (9.3f - weight)
                             }
                         }
 
-                        71.0f -> {
+                        in 70.6f..71.0f -> {
                             val median = 8.6f
                             if (weight < median) {
-                                (weight - median) / (weight - 8.0f)
+                                (weight - median) / (8.0f - weight)
                             } else {
-                                (weight - median) / (weight - 9.4f)
+                                (weight - median) / (9.4f - weight)
                             }
                         }
 
-                        71.5f -> {
+                        in 71.1f..71.5f -> {
                             val median = 8.8f
                             if (weight < median) {
-                                (weight - median) / (weight - 8.1f)
+                                (weight - median) / (8.1f - weight)
                             } else {
-                                (weight - median) / (weight - 9.5f)
+                                (weight - median) / (9.5f - weight)
                             }
                         }
 
-                        72.0f -> {
+                        in 71.6f..72.0f -> {
                             val median = 8.9f
                             if (weight < median) {
-                                (weight - median) / (weight - 8.2f)
+                                (weight - median) / (8.2f - weight)
                             } else {
-                                (weight - median) / (weight - 9.6f)
+                                (weight - median) / (9.6f - weight)
                             }
                         }
 
-                        72.5f -> {
+                        in 72.1f..72.5f -> {
                             val median = 9.0f
                             if (weight < median) {
-                                (weight - median) / (weight - 8.3f)
+                                (weight - median) / (8.3f - weight)
                             } else {
-                                (weight - median) / (weight - 9.8f)
+                                (weight - median) / (9.8f - weight)
                             }
                         }
 
-                        73.0f -> {
+                        in 72.6f..73.0f -> {
                             val median = 9.1f
                             if (weight < median) {
-                                (weight - median) / (weight - 8.4f)
+                                (weight - median) / (8.4f - weight)
                             } else {
-                                (weight - median) / (weight - 9.9f)
+                                (weight - median) / (9.9f - weight)
                             }
                         }
 
-                        73.5f -> {
+                        in 73.1f..73.5f -> {
                             val median = 9.2f
                             if (weight < median) {
-                                (weight - median) / (weight - 8.5f)
+                                (weight - median) / (8.5f - weight)
                             } else {
                                 (weight - median) / (weight - 10.0f)
                             }
                         }
 
-                        74.0f -> {
+                        in 73.6f..74.0f -> {
                             val median = 9.3f
                             if (weight < median) {
-                                (weight - median) / (weight - 8.6f)
+                                (weight - median) / (8.6f - weight)
                             } else {
-                                (weight - median) / (weight - 10.1f)
+                                (weight - median) / (10.1f - weight)
                             }
                         }
 
-                        74.5f -> {
+                        in 74.1f..74.5f -> {
                             val median = 9.4f
                             if (weight < median) {
-                                (weight - median) / (weight - 8.7f)
+                                (weight - median) / (8.7f - weight)
                             } else {
-                                (weight - median) / (weight - 10.2f)
+                                (weight - median) / (10.2f - weight)
                             }
                         }
 
-                        75.0f -> {
+                        in 74.6f..75.0f -> {
                             val median = 9.5f
                             if (weight < median) {
-                                (weight - median) / (weight - 8.8f)
+                                (weight - median) / (8.8f - weight)
                             } else {
-                                (weight - median) / (weight - 10.3f)
+                                (weight - median) / (10.3f - weight)
                             }
                         }
 
-                        75.5f -> {
+                        in 75.1f..75.5f -> {
                             val median = 9.6f
                             if (weight < median) {
-                                (weight - median) / (weight - 8.8f)
+                                (weight - median) / (8.8f - weight)
                             } else {
-                                (weight - median) / (weight - 10.4f)
+                                (weight - median) / (10.4f - weight)
                             }
                         }
 
-                        76.0f -> {
+                        in 75.6f..76.0f -> {
                             val median = 9.7f
                             if (weight < median) {
-                                (weight - median) / (weight - 8.9f)
+                                (weight - median) / (8.9f - weight)
                             } else {
-                                (weight - median) / (weight - 10.6f)
+                                (weight - median) / (10.6f - weight)
                             }
                         }
 
-                        76.5f -> {
+                        in 76.1f..76.5f -> {
                             val median = 9.8f
                             if (weight < median) {
-                                (weight - median) / (weight - 9.0f)
+                                (weight - median) / (9.0f - weight)
                             } else {
-                                (weight - median) / (weight - 10.7f)
+                                (weight - median) / (10.7f - weight)
                             }
                         }
 
-                        77.0f -> {
+                        in 76.6f..77.0f -> {
                             val median = 9.9f
                             if (weight < median) {
-                                (weight - median) / (weight - 9.1f)
+                                (weight - median) / (9.1f - weight)
                             } else {
-                                (weight - median) / (weight - 10.8f)
+                                (weight - median) / (10.8f - weight)
                             }
                         }
 
-                        77.5f -> {
+                        in 77.1f..77.5f -> {
                             val median = 10.0f
                             if (weight < median) {
-                                (weight - median) / (weight - 9.2f)
+                                (weight - median) / (9.2f - weight)
                             } else {
-                                (weight - median) / (weight - 10.9f)
+                                (weight - median) / (10.9f - weight)
                             }
                         }
 
-                        78.0f -> {
+                        in 77.6f..78.0f -> {
                             val median = 10.1f
                             if (weight < median) {
-                                (weight - median) / (weight - 9.3f)
+                                (weight - median) / (9.3f - weight)
                             } else {
-                                (weight - median) / (weight - 11.0f)
+                                (weight - median) / (11.0f - weight)
                             }
                         }
 
-                        78.5f -> {
+                        in 78.1f..78.5f -> {
                             val median = 10.2f
                             if (weight < median) {
-                                (weight - median) / (weight - 9.4f)
+                                (weight - median) / (9.4f - weight)
                             } else {
-                                (weight - median) / (weight - 11.1f)
+                                (weight - median) / (11.1f - weight)
                             }
                         }
 
-                        79.0f -> {
+                        in 78.6f..79.0f -> {
                             val median = 10.3f
                             if (weight < median) {
-                                (weight - median) / (weight - 9.5f)
+                                (weight - median) / (9.5f - weight)
                             } else {
-                                (weight - median) / (weight - 11.2f)
+                                (weight - median) / (11.2f - weight)
                             }
                         }
 
-                        79.5f -> {
+                        in 79.1f..79.5f -> {
                             val median = 10.4f
                             if (weight < median) {
-                                (weight - median) / (weight - 9.5f)
+                                (weight - median) / (9.5f - weight)
                             } else {
-                                (weight - median) / (weight - 11.3f)
+                                (weight - median) / (11.3f - weight)
                             }
                         }
 
-                        80.0f -> {
+                        in 79.6f..80.0f -> {
                             val median = 10.4f
                             if (weight < median) {
-                                (weight - median) / (weight - 9.6f)
+                                (weight - median) / (9.6f - weight)
                             } else {
-                                (weight - median) / (weight - 11.4f)
+                                (weight - median) / (11.4f - weight)
                             }
                         }
 
-                        80.5f -> {
+                        in 80.1f..80.5f -> {
                             val median = 10.5f
                             if (weight < median) {
-                                (weight - median) / (weight - 9.7f)
+                                (weight - median) / (9.7f - weight)
                             } else {
-                                (weight - median) / (weight - 11.5f)
+                                (weight - median) / (11.5f - weight)
                             }
                         }
 
-                        81.0f -> {
+                        in 80.6f..81.0f -> {
                             val median = 10.6f
                             if (weight < median) {
-                                (weight - median) / (weight - 9.8f)
+                                (weight - median) / (9.8f - weight)
                             } else {
-                                (weight - median) / (weight - 11.6f)
+                                (weight - median) / (11.6f - weight)
                             }
                         }
 
-                        81.5f -> {
+                        in 81.1f..81.5f -> {
                             val median = 10.7f
                             if (weight < median) {
-                                (weight - median) / (weight - 9.9f)
+                                (weight - median) / (9.9f - weight)
                             } else {
-                                (weight - median) / (weight - 11.7f)
+                                (weight - median) / (11.7f - weight)
                             }
                         }
 
-                        82.0f -> {
+                        in 81.6f..82.0f -> {
                             val median = 10.8f
                             if (weight < median) {
-                                (weight - median) / (weight - 10.0f)
+                                (weight - median) / (10.0f - weight)
                             } else {
-                                (weight - median) / (weight - 11.8f)
+                                (weight - median) / (11.8f - weight)
                             }
                         }
 
-                        82.5f -> {
+                        in 82.1f..82.5f -> {
                             val median = 10.9f
                             if (weight < median) {
-                                (weight - median) / (weight - 10.1f)
+                                (weight - median) / (10.1f - weight)
                             } else {
-                                (weight - median) / (weight - 11.9f)
+                                (weight - median) / (11.9f - weight)
                             }
                         }
 
-                        83.0f -> {
+                        in 82.6f..83.0f -> {
                             val median = 11.0f
                             if (weight < median) {
-                                (weight - median) / (weight - 10.2f)
+                                (weight - median) / (10.2f - weight)
                             } else {
-                                (weight - median) / (weight - 12.0f)
+                                (weight - median) / (12.0f - weight)
                             }
                         }
 
-                        83.5f -> {
+                        in 83.1f..83.5f -> {
                             val median = 11.2f
                             if (weight < median) {
-                                (weight - median) / (weight - 10.3f)
+                                (weight - median) / (10.3f - weight)
                             } else {
-                                (weight - median) / (weight - 12.1f)
+                                (weight - median) / (12.1f - weight)
                             }
                         }
 
-                        84.0f -> {
+                        in 83.6f..84.0f -> {
                             val median = 11.3f
                             if (weight < median) {
-                                (weight - median) / (weight - 10.4f)
+                                (weight - median) / (10.4f - weight)
                             } else {
-                                (weight - median) / (weight - 12.2f)
+                                (weight - median) / (12.2f - weight)
                             }
                         }
 
-                        84.5f -> {
+                        in 84.1f..84.5f -> {
                             val median = 11.4f
                             if (weight < median) {
-                                (weight - median) / (weight - 10.5f)
+                                (weight - median) / (10.5f - weight)
                             } else {
-                                (weight - median) / (weight - 12.4f)
+                                (weight - median) / (12.4f - weight)
                             }
                         }
 
-                        85.0f -> {
+                        in 84.6f..85.0f -> {
                             val median = 11.5f
                             if (weight < median) {
-                                (weight - median) / (weight - 10.6f)
+                                (weight - median) / (10.6f - weight)
                             } else {
-                                (weight - median) / (weight - 12.5f)
+                                (weight - median) / (12.5f - weight)
                             }
                         }
 
-                        85.5f -> {
+                        in 85.1f..85.5f -> {
                             val median = 11.6f
                             if (weight < median) {
-                                (weight - median) / (weight - 10.7f)
+                                (weight - median) / (10.7f - weight)
                             } else {
-                                (weight - median) / (weight - 12.6f)
+                                (weight - median) / (12.6f - weight)
                             }
                         }
 
-                        86.0f -> {
+                        in 85.6f..86.0f -> {
                             val median = 11.7f
                             if (weight < median) {
-                                (weight - median) / (weight - 10.8f)
+                                (weight - median) / (10.8f - weight)
                             } else {
-                                (weight - median) / (weight - 12.8f)
+                                (weight - median) / (12.8f - weight)
                             }
                         }
 
-                        86.5f -> {
+                        in 86.1f..86.5f -> {
                             val median = 11.9f
                             if (weight < median) {
-                                (weight - median) / (weight - 11.0f)
+                                (weight - median) / (11.0f - weight)
                             } else {
-                                (weight - median) / (weight - 12.9f)
+                                (weight - median) / (12.9f - weight)
                             }
                         }
 
-                        87.0f -> {
+                        in 86.6f..87.0f -> {
                             val median = 12.0f
                             if (weight < median) {
-                                (weight - median) / (weight - 11.1f)
+                                (weight - median) / (11.1f - weight)
                             } else {
-                                (weight - median) / (weight - 13.0f)
+                                (weight - median) / (13.0f - weight)
                             }
                         }
 
-                        87.5f -> {
+                        in 87.1f..87.5f -> {
                             val median = 12.1f
                             if (weight < median) {
-                                (weight - median) / (weight - 11.2f)
+                                (weight - median) / (11.2f - weight)
                             } else {
-                                (weight - median) / (weight - 13.2f)
+                                (weight - median) / (13.2f - weight)
                             }
                         }
 
-                        88.0f -> {
+                        in 87.6f..88.0f -> {
                             val median = 12.2f
                             if (weight < median) {
-                                (weight - median) / (weight - 11.3f)
+                                (weight - median) / (11.3f - weight)
                             } else {
-                                (weight - median) / (weight - 13.3f)
+                                (weight - median) / (13.3f - weight)
                             }
                         }
 
-                        88.5f -> {
+                        in 88.1f..88.5f -> {
                             val median = 12.4f
                             if (weight < median) {
-                                (weight - median) / (weight - 11.4f)
+                                (weight - median) / (11.4f - weight)
                             } else {
-                                (weight - median) / (weight - 13.4f)
+                                (weight - median) / (13.4f - weight)
                             }
                         }
 
-                        89.0f -> {
+                        in 88.6f..89.0f -> {
                             val median = 12.5f
                             if (weight < median) {
-                                (weight - median) / (weight - 11.5f)
+                                (weight - median) / (11.5f - weight)
                             } else {
-                                (weight - median) / (weight - 13.5f)
+                                (weight - median) / (13.5f - weight)
                             }
                         }
 
-                        89.5f -> {
+                        in 89.1f..89.5f -> {
                             val median = 12.6f
                             if (weight < median) {
-                                (weight - median) / (weight - 11.6f)
+                                (weight - median) / (11.6f - weight)
                             } else {
-                                (weight - median) / (weight - 13.7f)
+                                (weight - median) / (13.7f - weight)
                             }
                         }
 
-                        90.0f -> {
+                        in 89.6f..90.0f -> {
                             val median = 12.7f
                             if (weight < median) {
-                                (weight - median) / (weight - 11.8f)
+                                (weight - median) / (11.8f - weight)
                             } else {
-                                (weight - median) / (weight - 13.8f)
+                                (weight - median) / (13.8f - weight)
                             }
                         }
 
-                        90.5f -> {
+                        in 90.1f..90.5f -> {
                             val median = 12.9f
                             if (weight < median) {
-                                (weight - median) / (weight - 11.9f)
+                                (weight - median) / (11.9f - weight)
                             } else {
-                                (weight - median) / (weight - 13.9f)
+                                (weight - median) / (13.9f - weight)
                             }
                         }
 
-                        91.0f -> {
+                        in 90.6f..91.0f -> {
                             val median = 13.0f
                             if (weight < median) {
-                                (weight - median) / (weight - 12.0f)
+                                (weight - median) / (12.0f - weight)
                             } else {
-                                (weight - median) / (weight - 14.1f)
+                                (weight - median) / (14.1f - weight)
                             }
                         }
 
-                        91.5f -> {
+                        in 91.1f..91.5f -> {
                             val median = 13.1f
                             if (weight < median) {
-                                (weight - median) / (weight - 12.1f)
+                                (weight - median) / (12.1f - weight)
                             } else {
-                                (weight - median) / (weight - 14.2f)
+                                (weight - median) / (14.2f - weight)
                             }
                         }
 
-                        92.0f -> {
+                        in 91.6f..92.0f -> {
                             val median = 13.2f
                             if (weight < median) {
-                                (weight - median) / (weight - 12.2f)
+                                (weight - median) / (12.2f - weight)
                             } else {
-                                (weight - median) / (weight - 14.3f)
+                                (weight - median) / (14.3f - weight)
                             }
                         }
 
-                        92.5f -> {
+                        in 92.1f..92.5f -> {
                             val median = 13.3f
                             if (weight < median) {
-                                (weight - median) / (weight - 12.3f)
+                                (weight - median) / (12.3f - weight)
                             } else {
-                                (weight - median) / (weight - 14.4f)
+                                (weight - median) / (14.4f - weight)
                             }
                         }
 
-                        93.0f -> {
+                        in 92.6f..93.0f -> {
                             val median = 13.4f
                             if (weight < median) {
-                                (weight - median) / (weight - 12.4f)
+                                (weight - median) / (12.4f - weight)
                             } else {
-                                (weight - median) / (weight - 14.6f)
+                                (weight - median) / (14.6f - weight)
                             }
                         }
 
-                        93.5f -> {
+                        in 93.1f..93.5f -> {
                             val median = 13.5f
                             if (weight < median) {
-                                (weight - median) / (weight - 12.5f)
+                                (weight - median) / (12.5f - weight)
                             } else {
-                                (weight - median) / (weight - 14.7f)
+                                (weight - median) / (14.7f - weight)
                             }
                         }
 
-                        94.0f -> {
+                        in 93.6f..94.0f -> {
                             val median = 13.7f
                             if (weight < median) {
-                                (weight - median) / (weight - 12.6f)
+                                (weight - median) / (12.6f - weight)
                             } else {
-                                (weight - median) / (weight - 14.8f)
+                                (weight - median) / (14.8f - weight)
                             }
                         }
 
-                        94.5f -> {
+                        in 94.1f..94.5f -> {
                             val median = 13.8f
                             if (weight < median) {
-                                (weight - median) / (weight - 12.7f)
+                                (weight - median) / (12.7f - weight)
                             } else {
-                                (weight - median) / (weight - 14.9f)
+                                (weight - median) / (14.9f - weight)
                             }
                         }
 
-                        95.0f -> {
+                        in 94.6f..95.0f -> {
                             val median = 13.9f
                             if (weight < median) {
-                                (weight - median) / (weight - 12.8f)
+                                (weight - median) / (12.8f - weight)
                             } else {
-                                (weight - median) / (weight - 15.1f)
+                                (weight - median) / (15.1f - weight)
                             }
                         }
 
-                        95.5f -> {
+                        in 95.1f..95.5f -> {
                             val median = 14.0f
                             if (weight < median) {
-                                (weight - median) / (weight - 12.9f)
+                                (weight - median) / (12.9f - weight)
                             } else {
-                                (weight - median) / (weight - 15.2f)
+                                (weight - median) / (15.2f - weight)
                             }
                         }
 
-                        96.0f -> {
+                        in 95.6f..96.0f -> {
                             val median = 14.1f
                             if (weight < median) {
-                                (weight - median) / (weight - 13.1f)
+                                (weight - median) / (13.1f - weight)
                             } else {
-                                (weight - median) / (weight - 15.3f)
+                                (weight - median) / (15.3f - weight)
                             }
                         }
 
-                        96.5f -> {
+                        in 96.1f..96.5f -> {
                             val median = 14.3f
                             if (weight < median) {
-                                (weight - median) / (weight - 13.2f)
+                                (weight - median) / (13.2f - weight)
                             } else {
-                                (weight - median) / (weight - 15.5f)
+                                (weight - median) / (15.5f - weight)
                             }
                         }
 
-                        97.0f -> {
+                        in 96.6f..97.0f -> {
                             val median = 14.4f
                             if (weight < median) {
-                                (weight - median) / (weight - 13.3f)
+                                (weight - median) / (13.3f - weight)
                             } else {
-                                (weight - median) / (weight - 15.6f)
+                                (weight - median) / (15.6f - weight)
                             }
                         }
 
-                        97.5f -> {
+                        in 97.1f..97.5f -> {
                             val median = 14.5f
                             if (weight < median) {
-                                (weight - median) / (weight - 13.4f)
+                                (weight - median) / (13.4f - weight)
                             } else {
-                                (weight - median) / (weight - 15.7f)
+                                (weight - median) / (15.7f - weight)
                             }
                         }
 
-                        98.0f -> {
+                        in 97.6f..98.0f -> {
                             val median = 14.6f
                             if (weight < median) {
-                                (weight - median) / (weight - 13.5f)
+                                (weight - median) / (13.5f - weight)
                             } else {
-                                (weight - median) / (weight - 15.9f)
+                                (weight - median) / (15.9f - weight)
                             }
                         }
 
-                        98.5f -> {
+                        in 98.1f..98.5f -> {
                             val median = 14.8f
                             if (weight < median) {
-                                (weight - median) / (weight - 13.6f)
+                                (weight - median) / (13.6f - weight)
                             } else {
-                                (weight - median) / (weight - 16.0f)
+                                (weight - median) / (16.0f - weight)
                             }
                         }
 
-                        99.0f -> {
+                        in 98.6f..99.0f -> {
                             val median = 14.9f
                             if (weight < median) {
-                                (weight - median) / (weight - 13.7f)
+                                (weight - median) / (13.7f - weight)
                             } else {
-                                (weight - median) / (weight - 16.2f)
+                                (weight - median) / (16.2f - weight)
                             }
                         }
 
-                        99.5f -> {
+                        in 99.1f..99.5f -> {
                             val median = 15.0f
                             if (weight < median) {
-                                (weight - median) / (weight - 13.9f)
+                                (weight - median) / (13.9f - weight)
                             } else {
-                                (weight - median) / (weight - 16.3f)
+                                (weight - median) / (16.3f - weight)
                             }
                         }
 
-                        100.0f -> {
+                        in 99.6f..100.0f -> {
                             val median = 15.2f
                             if (weight < median) {
-                                (weight - median) / (weight - 14.0f)
+                                (weight - median) / (14.0f - weight)
                             } else {
-                                (weight - median) / (weight - 16.5f)
+                                (weight - median) / (16.5f - weight)
                             }
                         }
 
-                        100.5f -> {
+                        in 100.1f..100.5f -> {
                             val median = 15.3f
                             if (weight < median) {
-                                (weight - median) / (weight - 14.1f)
+                                (weight - median) / (14.1f - weight)
                             } else {
-                                (weight - median) / (weight - 16.6f)
+                                (weight - median) / (16.6f - weight)
                             }
                         }
 
-                        101.0f -> {
+                        in 100.6f..101.0f -> {
                             val median = 15.4f
                             if (weight < median) {
-                                (weight - median) / (weight - 14.2f)
+                                (weight - median) / (14.2f - weight)
                             } else {
-                                (weight - median) / (weight - 16.8f)
+                                (weight - median) / (16.8f - weight)
                             }
                         }
 
-                        101.5f -> {
+                        in 101.1f..101.5f -> {
                             val median = 15.6f
                             if (weight < median) {
-                                (weight - median) / (weight - 14.4f)
+                                (weight - median) / (14.4f - weight)
                             } else {
-                                (weight - median) / (weight - 16.9f)
+                                (weight - median) / (16.9f - weight)
                             }
                         }
 
-                        102.0f -> {
+                        in 101.6f..102.0f -> {
                             val median = 15.7f
                             if (weight < median) {
-                                (weight - median) / (weight - 14.5f)
+                                (weight - median) / (14.5f - weight)
                             } else {
-                                (weight - median) / (weight - 17.1f)
+                                (weight - median) / (17.1f - weight)
                             }
                         }
 
-                        102.5f -> {
+                        in 102.1f..102.5f -> {
                             val median = 15.9f
                             if (weight < median) {
-                                (weight - median) / (weight - 14.6f)
+                                (weight - median) / (14.6f - weight)
                             } else {
-                                (weight - median) / (weight - 17.3f)
+                                (weight - median) / (17.3f - weight)
                             }
                         }
 
-                        103.0f -> {
+                        in 102.6f..103.0f -> {
                             val median = 16.0f
                             if (weight < median) {
-                                (weight - median) / (weight - 14.8f)
+                                (weight - median) / (14.8f - weight)
                             } else {
-                                (weight - median) / (weight - 17.4f)
+                                (weight - median) / (17.4f - weight)
                             }
                         }
 
-                        103.5f -> {
+                        in 103.1f..103.5f -> {
                             val median = 16.2f
                             if (weight < median) {
-                                (weight - median) / (weight - 14.9f)
+                                (weight - median) / (14.9f - weight)
                             } else {
-                                (weight - median) / (weight - 17.6f)
+                                (weight - median) / (17.6f - weight)
                             }
                         }
 
-                        104.0f -> {
+                        in 103.6f..104.0f -> {
                             val median = 16.3f
                             if (weight < median) {
-                                (weight - median) / (weight - 15.0f)
+                                (weight - median) / (15.0f - weight)
                             } else {
-                                (weight - median) / (weight - 17.8f)
+                                (weight - median) / (17.8f - weight)
                             }
                         }
 
-                        104.5f -> {
+                        in 104.1f..104.5f -> {
                             val median = 16.5f
                             if (weight < median) {
-                                (weight - median) / (weight - 15.2f)
+                                (weight - median) / (15.2f - weight)
                             } else {
-                                (weight - median) / (weight - 17.9f)
+                                (weight - median) / (17.9f - weight)
                             }
                         }
 
-                        105.0f -> {
+                        in 104.6f..105.0f -> {
                             val median = 16.6f
                             if (weight < median) {
-                                (weight - median) / (weight - 15.3f)
+                                (weight - median) / (15.3f - weight)
                             } else {
-                                (weight - median) / (weight - 18.1f)
+                                (weight - median) / (18.1f - weight)
                             }
                         }
 
-                        105.5f -> {
+                        in 105.1f..105.5f -> {
                             val median = 16.8f
                             if (weight < median) {
-                                (weight - median) / (weight - 15.4f)
+                                (weight - median) / (15.4f - weight)
                             } else {
-                                (weight - median) / (weight - 18.3f)
+                                (weight - median) / (18.3f - weight)
                             }
                         }
 
-                        106.0f -> {
+                        in 105.6f..106.0f -> {
                             val median = 16.9f
                             if (weight < median) {
-                                (weight - median) / (weight - 15.6f)
+                                (weight - median) / (15.6f - weight)
                             } else {
-                                (weight - median) / (weight - 18.5f)
+                                (weight - median) / (18.5f - weight)
                             }
                         }
 
-                        106.5f -> {
+                        in 106.1f..106.5f -> {
                             val median = 17.1f
                             if (weight < median) {
-                                (weight - median) / (weight - 15.7f)
+                                (weight - median) / (15.7f - weight)
                             } else {
-                                (weight - median) / (weight - 18.6f)
+                                (weight - median) / (18.6f - weight)
                             }
                         }
 
-                        107.0f -> {
+                        in 106.6f..107.0f -> {
                             val median = 17.3f
                             if (weight < median) {
-                                (weight - median) / (weight - 15.9f)
+                                (weight - median) / (15.9f - weight)
                             } else {
-                                (weight - median) / (weight - 18.8f)
+                                (weight - median) / (18.8f - weight)
                             }
                         }
 
-                        107.5f -> {
+                        in 107.1f..107.5f -> {
                             val median = 17.4f
                             if (weight < median) {
-                                (weight - median) / (weight - 16.0f)
+                                (weight - median) / (16.0f - weight)
                             } else {
-                                (weight - median) / (weight - 19.0f)
+                                (weight - median) / (19.0f - weight)
                             }
                         }
 
-                        108.0f -> {
+                        in 107.6f..108.0f -> {
                             val median = 17.6f
                             if (weight < median) {
-                                (weight - median) / (weight - 16.2f)
+                                (weight - median) / (16.2f - weight)
                             } else {
-                                (weight - median) / (weight - 19.2f)
+                                (weight - median) / (19.2f - weight)
                             }
                         }
 
-                        108.5f -> {
+                        in 108.1f..108.5f -> {
                             val median = 17.8f
                             if (weight < median) {
-                                (weight - median) / (weight - 16.3f)
+                                (weight - median) / (16.3f - weight)
                             } else {
-                                (weight - median) / (weight - 19.4f)
+                                (weight - median) / (19.4f - weight)
                             }
                         }
 
-                        109.0f -> {
+                        in 108.6f..109.0f -> {
                             val median = 17.9f
                             if (weight < median) {
-                                (weight - median) / (weight - 16.5f)
+                                (weight - median) / (16.5f - weight)
                             } else {
-                                (weight - median) / (weight - 19.6f)
+                                (weight - median) / (19.6f - weight)
                             }
                         }
 
-                        109.5f -> {
+                        in 109.1f..109.5f -> {
                             val median = 18.1f
                             if (weight < median) {
-                                (weight - median) / (weight - 16.6f)
+                                (weight - median) / (16.6f - weight)
                             } else {
-                                (weight - median) / (weight - 19.8f)
+                                (weight - median) / (19.8f - weight)
                             }
                         }
 
-                        110.0f -> {
+                        in 109.6f..110.0f -> {
                             val median = 18.3f
                             if (weight < median) {
-                                (weight - median) / (weight - 16.8f)
+                                (weight - median) / (16.8f - weight)
                             } else {
-                                (weight - median) / (weight - 20.0f)
+                                (weight - median) / (20.0f - weight)
                             }
                         }
 
@@ -1197,1002 +1197,1002 @@ fun calculateBPT(weight: Float, height: Float, birthDate: String, jkAnak: String
 
                 in 25..60 -> {
                     when (height) {
-                        65.0f -> {
+                        in 0f..65.0f -> {
                             val median = 7.4f
                             if (weight < median) {
-                                (weight - median) / (weight - 6.9f)
+                                (weight - median) / (6.9f - weight)
                             } else {
-                                (weight - median) / (weight - 8.1f)
+                                (weight - median) / (8.1f - weight)
                             }
                         }
 
-                        65.5f -> {
+                        in 65.1f..65.5f -> {
                             val median = 7.6f
                             if (weight < median) {
-                                (weight - median) / (weight - 7.0f)
+                                (weight - median) / (7.0f - weight)
                             } else {
-                                (weight - median) / (weight - 8.2f)
+                                (weight - median) / (8.2f - weight)
                             }
                         }
 
-                        66.0f -> {
+                        in 65.6f..66.0f -> {
                             val median = 7.7f
                             if (weight < median) {
-                                (weight - median) / (weight - 7.1f)
+                                (weight - median) / (7.1f - weight)
                             } else {
-                                (weight - median) / (weight - 8.3f)
+                                (weight - median) / (8.3f - weight)
                             }
                         }
 
-                        66.5f -> {
+                        in 66.1f..66.5f -> {
                             val median = 7.8f
                             if (weight < median) {
-                                (weight - median) / (weight - 7.2f)
+                                (weight - median) / (7.2f - weight)
                             } else {
-                                (weight - median) / (weight - 8.5f)
+                                (weight - median) / (8.5f - weight)
                             }
                         }
 
-                        67.0f -> {
+                        in 66.6f..67.0f -> {
                             val median = 7.9f
                             if (weight < median) {
-                                (weight - median) / (weight - 7.3f)
+                                (weight - median) / (7.3f - weight)
                             } else {
-                                (weight - median) / (weight - 8.6f)
+                                (weight - median) / (8.6f - weight)
                             }
                         }
 
-                        67.5f -> {
+                        in 67.1f..67.5f -> {
                             val median = 8.0f
                             if (weight < median) {
-                                (weight - median) / (weight - 7.4f)
+                                (weight - median) / (7.4f - weight)
                             } else {
-                                (weight - median) / (weight - 8.7f)
+                                (weight - median) / (8.7f - weight)
                             }
                         }
 
-                        68.0f -> {
+                        in 67.6f..68.0f -> {
                             val median = 8.1f
                             if (weight < median) {
-                                (weight - median) / (weight - 7.5f)
+                                (weight - median) / (7.5f - weight)
                             } else {
-                                (weight - median) / (weight - 8.8f)
+                                (weight - median) / (8.8f - weight)
                             }
                         }
 
-                        68.5f -> {
+                        in 68.1f..68.5f -> {
                             val median = 8.2f
                             if (weight < median) {
-                                (weight - median) / (weight - 7.6f)
+                                (weight - median) / (7.6f - weight)
                             } else {
-                                (weight - median) / (weight - 9.0f)
+                                (weight - median) / (9.0f - weight)
                             }
                         }
 
-                        69.0f -> {
+                        in 68.6f..69.0f -> {
                             val median = 8.4f
                             if (weight < median) {
-                                (weight - median) / (weight - 7.7f)
+                                (weight - median) / (7.7f - weight)
                             } else {
-                                (weight - median) / (weight - 9.1f)
+                                (weight - median) / (9.1f - weight)
                             }
                         }
 
-                        69.5f -> {
+                        in 69.1f..69.5f -> {
                             val median = 8.5f
                             if (weight < median) {
-                                (weight - median) / (weight - 7.8f)
+                                (weight - median) / (7.8f - weight)
                             } else {
-                                (weight - median) / (weight - 9.2f)
+                                (weight - median) / (9.2f - weight)
                             }
                         }
 
-                        70.0f -> {
+                        in 69.6f..70.0f -> {
                             val median = 8.6f
                             if (weight < median) {
-                                (weight - median) / (weight - 7.9f)
+                                (weight - median) / (7.9f - weight)
                             } else {
-                                (weight - median) / (weight - 9.3f)
+                                (weight - median) / (9.3f - weight)
                             }
                         }
 
-                        70.5f -> {
+                        in 70.1f..70.5f -> {
                             val median = 8.7f
                             if (weight < median) {
-                                (weight - median) / (weight - 8.0f)
+                                (weight - median) / (8.0f - weight)
                             } else {
-                                (weight - median) / (weight - 9.5f)
+                                (weight - median) / (9.5f - weight)
                             }
                         }
 
-                        71.0f -> {
+                        in 70.6f..71.0f -> {
                             val median = 8.8f
                             if (weight < median) {
-                                (weight - median) / (weight - 8.1f)
+                                (weight - median) / (8.1f - weight)
                             } else {
-                                (weight - median) / (weight - 9.6f)
+                                (weight - median) / (9.6f - weight)
                             }
                         }
 
-                        71.5f -> {
+                        in 71.1f..71.5f -> {
                             val median = 8.9f
                             if (weight < median) {
-                                (weight - median) / (weight - 8.2f)
+                                (weight - median) / (8.2f - weight)
                             } else {
-                                (weight - median) / (weight - 9.7f)
+                                (weight - median) / (9.7f - weight)
                             }
                         }
 
-                        72.0f -> {
+                        in 71.6f..72.0f -> {
                             val median = 9.0f
                             if (weight < median) {
-                                (weight - median) / (weight - 8.3f)
+                                (weight - median) / (8.3f - weight)
                             } else {
-                                (weight - median) / (weight - 9.8f)
+                                (weight - median) / (9.8f - weight)
                             }
                         }
 
-                        72.5f -> {
+                        in 72.1f..72.5f -> {
                             val median = 9.1f
                             if (weight < median) {
-                                (weight - median) / (weight - 8.4f)
+                                (weight - median) / (8.4f - weight)
                             } else {
-                                (weight - median) / (weight - 9.9f)
+                                (weight - median) / (9.9f - weight)
                             }
                         }
 
-                        73.0f -> {
+                        in 72.6f..73.0f -> {
                             val median = 9.2f
                             if (weight < median) {
-                                (weight - median) / (weight - 8.5f)
+                                (weight - median) / (8.5f - weight)
                             } else {
-                                (weight - median) / (weight - 10.0f)
+                                (weight - median) / (10.0f - weight)
                             }
                         }
 
-                        73.5f -> {
+                        in 73.1f..73.5f -> {
                             val median = 9.3f
                             if (weight < median) {
-                                (weight - median) / (weight - 8.6f)
+                                (weight - median) / (8.6f - weight)
                             } else {
-                                (weight - median) / (weight - 10.2f)
+                                (weight - median) / (10.2f - weight)
                             }
                         }
 
-                        74.0f -> {
+                        in 73.6f..74.0f -> {
                             val median = 9.4f
                             if (weight < median) {
-                                (weight - median) / (weight - 8.7f)
+                                (weight - median) / (8.7f - weight)
                             } else {
-                                (weight - median) / (weight - 10.3f)
+                                (weight - median) / (10.3f - weight)
                             }
                         }
 
-                        74.5f -> {
+                        in 74.1f..74.5f -> {
                             val median = 9.5f
                             if (weight < median) {
-                                (weight - median) / (weight - 8.8f)
+                                (weight - median) / (8.8f - weight)
                             } else {
-                                (weight - median) / (weight - 10.4f)
+                                (weight - median) / (10.4f - weight)
                             }
                         }
 
-                        75.0f -> {
+                        in 74.6f..75.0f -> {
                             val median = 9.6f
                             if (weight < median) {
-                                (weight - median) / (weight - 8.9f)
+                                (weight - median) / (8.9f - weight)
                             } else {
-                                (weight - median) / (weight - 10.5f)
+                                (weight - median) / (10.5f - weight)
                             }
                         }
 
-                        75.5f -> {
+                        in 75.1f..75.5f -> {
                             val median = 9.7f
                             if (weight < median) {
-                                (weight - median) / (weight - 9.0f)
+                                (weight - median) / (9.0f - weight)
                             } else {
-                                (weight - median) / (weight - 10.6f)
+                                (weight - median) / (10.6f - weight)
                             }
                         }
 
-                        76.0f -> {
+                        in 75.6f..76.0f -> {
                             val median = 9.8f
                             if (weight < median) {
-                                (weight - median) / (weight - 9.1f)
+                                (weight - median) / (9.1f - weight)
                             } else {
-                                (weight - median) / (weight - 10.7f)
+                                (weight - median) / (10.7f - weight)
                             }
                         }
 
-                        76.5f -> {
+                        in 76.1f..76.5f -> {
                             val median = 9.9f
                             if (weight < median) {
-                                (weight - median) / (weight - 9.2f)
+                                (weight - median) / (9.2f - weight)
                             } else {
-                                (weight - median) / (weight - 10.8f)
+                                (weight - median) / (10.8f - weight)
                             }
                         }
 
-                        77.0f -> {
+                        in 76.6f..77.0f -> {
                             val median = 10.0f
                             if (weight < median) {
-                                (weight - median) / (weight - 9.2f)
+                                (weight - median) / (9.2f - weight)
                             } else {
-                                (weight - median) / (weight - 10.9f)
+                                (weight - median) / (10.9f - weight)
                             }
                         }
 
-                        77.5f -> {
+                        in 77.1f..77.5f -> {
                             val median = 10.1f
                             if (weight < median) {
-                                (weight - median) / (weight - 9.3f)
+                                (weight - median) / (9.3f - weight)
                             } else {
-                                (weight - median) / (weight - 11.0f)
+                                (weight - median) / (11.0f - weight)
                             }
                         }
 
-                        78.0f -> {
+                        in 77.6f..78.0f -> {
                             val median = 10.2f
                             if (weight < median) {
-                                (weight - median) / (weight - 9.4f)
+                                (weight - median) / (9.4f - weight)
                             } else {
-                                (weight - median) / (weight - 11.1f)
+                                (weight - median) / (11.1f - weight)
                             }
                         }
 
-                        78.5f -> {
+                        in 78.1f..78.5f -> {
                             val median = 10.3f
                             if (weight < median) {
-                                (weight - median) / (weight - 9.5f)
+                                (weight - median) / (9.5f - weight)
                             } else {
-                                (weight - median) / (weight - 11.2f)
+                                (weight - median) / (11.2f - weight)
                             }
                         }
 
-                        79.0f -> {
+                        in 78.6f..79.0f -> {
                             val median = 10.4f
                             if (weight < median) {
-                                (weight - median) / (weight - 9.6f)
+                                (weight - median) / (9.6f - weight)
                             } else {
-                                (weight - median) / (weight - 11.3f)
+                                (weight - median) / (11.3f - weight)
                             }
                         }
 
-                        79.5f -> {
+                        in 79.1f..79.5f -> {
                             val median = 10.5f
                             if (weight < median) {
-                                (weight - median) / (weight - 9.7f)
+                                (weight - median) / (9.7f - weight)
                             } else {
-                                (weight - median) / (weight - 11.4f)
+                                (weight - median) / (11.4f - weight)
                             }
                         }
 
-                        80.0f -> {
+                        in 79.6f..80.0f -> {
                             val median = 10.6f
                             if (weight < median) {
-                                (weight - median) / (weight - 9.7f)
+                                (weight - median) / (9.7f - weight)
                             } else {
-                                (weight - median) / (weight - 11.5f)
+                                (weight - median) / (11.5f - weight)
                             }
                         }
 
-                        80.5f -> {
+                        in 80.1f..80.5f -> {
                             val median = 10.7f
                             if (weight < median) {
-                                (weight - median) / (weight - 9.8f)
+                                (weight - median) / (9.8f - weight)
                             } else {
-                                (weight - median) / (weight - 11.6f)
+                                (weight - median) / (11.6f - weight)
                             }
                         }
 
-                        81.0f -> {
+                        in 80.6f..81.0f -> {
                             val median = 10.8f
                             if (weight < median) {
-                                (weight - median) / (weight - 9.9f)
+                                (weight - median) / (9.9f - weight)
                             } else {
-                                (weight - median) / (weight - 11.7f)
+                                (weight - median) / (11.7f - weight)
                             }
                         }
 
-                        81.5f -> {
+                        in 81.1f..81.5f -> {
                             val median = 10.9f
                             if (weight < median) {
-                                (weight - median) / (weight - 10.0f)
+                                (weight - median) / (10.0f - weight)
                             } else {
-                                (weight - median) / (weight - 11.8f)
+                                (weight - median) / (11.8f - weight)
                             }
                         }
 
-                        82.0f -> {
+                        in 81.6f..82.0f -> {
                             val median = 11.0f
                             if (weight < median) {
-                                (weight - median) / (weight - 10.1f)
+                                (weight - median) / (10.1f - weight)
                             } else {
-                                (weight - median) / (weight - 11.9f)
+                                (weight - median) / (11.9f - weight)
                             }
                         }
 
-                        82.5f -> {
+                        in 82.1f..82.5f -> {
                             val median = 11.1f
                             if (weight < median) {
-                                (weight - median) / (weight - 10.2f)
+                                (weight - median) / (10.2f - weight)
                             } else {
-                                (weight - median) / (weight - 12.1f)
+                                (weight - median) / (12.1f - weight)
                             }
                         }
 
-                        83.0f -> {
+                        in 82.6f..83.0f -> {
                             val median = 11.2f
                             if (weight < median) {
-                                (weight - median) / (weight - 10.3f)
+                                (weight - median) / (10.3f - weight)
                             } else {
-                                (weight - median) / (weight - 12.2f)
+                                (weight - median) / (12.2f - weight)
                             }
                         }
 
-                        83.5f -> {
+                        in 83.1f..83.5f -> {
                             val median = 11.3f
                             if (weight < median) {
-                                (weight - median) / (weight - 10.4f)
+                                (weight - median) / (10.4f - weight)
                             } else {
-                                (weight - median) / (weight - 12.3f)
+                                (weight - median) / (12.3f - weight)
                             }
                         }
 
-                        84.0f -> {
+                        in 83.6f..84.0f -> {
                             val median = 11.4f
                             if (weight < median) {
-                                (weight - median) / (weight - 10.5f)
+                                (weight - median) / (10.5f - weight)
                             } else {
-                                (weight - median) / (weight - 12.4f)
+                                (weight - median) / (12.4f - weight)
                             }
                         }
 
-                        84.5f -> {
+                        in 84.1f..84.5f -> {
                             val median = 11.5f
                             if (weight < median) {
-                                (weight - median) / (weight - 10.7f)
+                                (weight - median) / (10.7f - weight)
                             } else {
-                                (weight - median) / (weight - 12.5f)
+                                (weight - median) / (12.5f - weight)
                             }
                         }
 
-                        85.0f -> {
+                        in 84.6f..85.0f -> {
                             val median = 11.7f
                             if (weight < median) {
-                                (weight - median) / (weight - 10.8f)
+                                (weight - median) / (10.8f - weight)
                             } else {
-                                (weight - median) / (weight - 12.7f)
+                                (weight - median) / (12.7f - weight)
                             }
                         }
 
-                        85.5f -> {
+                        in 85.1f..85.5f -> {
                             val median = 11.8f
                             if (weight < median) {
-                                (weight - median) / (weight - 10.9f)
+                                (weight - median) / (10.9f - weight)
                             } else {
-                                (weight - median) / (weight - 12.8f)
+                                (weight - median) / (12.8f - weight)
                             }
                         }
 
-                        86.0f -> {
+                        in 85.6f..86.0f -> {
                             val median = 11.9f
                             if (weight < median) {
-                                (weight - median) / (weight - 11.0f)
+                                (weight - median) / (11.0f - weight)
                             } else {
-                                (weight - median) / (weight - 12.9f)
+                                (weight - median) / (12.9f - weight)
                             }
                         }
 
-                        86.5f -> {
+                        in 86.1f..86.5f -> {
                             val median = 12.0f
                             if (weight < median) {
-                                (weight - median) / (weight - 11.1f)
+                                (weight - median) / (11.1f - weight)
                             } else {
-                                (weight - median) / (weight - 13.1f)
+                                (weight - median) / (13.1f - weight)
                             }
                         }
 
-                        87.0f -> {
+                        in 86.6f..87.0f -> {
                             val median = 12.2f
                             if (weight < median) {
-                                (weight - median) / (weight - 11.2f)
+                                (weight - median) / (11.2f - weight)
                             } else {
-                                (weight - median) / (weight - 13.2f)
+                                (weight - median) / (13.2f - weight)
                             }
                         }
 
-                        87.5f -> {
+                        in 87.1f..87.5f -> {
                             val median = 12.3f
                             if (weight < median) {
-                                (weight - median) / (weight - 11.3f)
+                                (weight - median) / (11.3f - weight)
                             } else {
-                                (weight - median) / (weight - 13.3f)
+                                (weight - median) / (13.3f - weight)
                             }
                         }
 
-                        88.0f -> {
+                        in 87.6f..88.0f -> {
                             val median = 12.4f
                             if (weight < median) {
-                                (weight - median) / (weight - 11.5f)
+                                (weight - median) / (11.5f - weight)
                             } else {
-                                (weight - median) / (weight - 13.5f)
+                                (weight - median) / (13.5f - weight)
                             }
                         }
 
-                        88.5f -> {
+                        in 88.1f..88.5f -> {
                             val median = 12.5f
                             if (weight < median) {
-                                (weight - median) / (weight - 11.6f)
+                                (weight - median) / (11.6f - weight)
                             } else {
-                                (weight - median) / (weight - 13.6f)
+                                (weight - median) / (13.6f - weight)
                             }
                         }
 
-                        89.0f -> {
+                        in 88.6f..89.0f -> {
                             val median = 12.6f
                             if (weight < median) {
-                                (weight - median) / (weight - 11.7f)
+                                (weight - median) / (11.7f - weight)
                             } else {
-                                (weight - median) / (weight - 13.7f)
+                                (weight - median) / (13.7f - weight)
                             }
                         }
 
-                        89.5f -> {
+                        in 89.1f..89.5f -> {
                             val median = 12.8f
                             if (weight < median) {
-                                (weight - median) / (weight - 11.8f)
+                                (weight - median) / (11.8f - weight)
                             } else {
-                                (weight - median) / (weight - 13.9f)
+                                (weight - median) / (13.9f - weight)
                             }
                         }
 
-                        90.0f -> {
+                        in 89.6f..90.0f -> {
                             val median = 12.9f
                             if (weight < median) {
-                                (weight - median) / (weight - 11.9f)
+                                (weight - median) / (11.9f - weight)
                             } else {
-                                (weight - median) / (weight - 14.0f)
+                                (weight - median) / (14.0f - weight)
                             }
                         }
 
-                        90.5f -> {
+                        in 90.1f..90.5f -> {
                             val median = 13.0f
                             if (weight < median) {
-                                (weight - median) / (weight - 12.0f)
+                                (weight - median) / (12.0f - weight)
                             } else {
-                                (weight - median) / (weight - 14.1f)
+                                (weight - median) / (14.1f - weight)
                             }
                         }
 
-                        91.0f -> {
+                        in 90.6f..91.0f -> {
                             val median = 13.1f
                             if (weight < median) {
-                                (weight - median) / (weight - 12.1f)
+                                (weight - median) / (12.1f - weight)
                             } else {
-                                (weight - median) / (weight - 14.2f)
+                                (weight - median) / (14.2f - weight)
                             }
                         }
 
-                        91.5f -> {
+                        in 91.1f..91.5f -> {
                             val median = 13.2f
                             if (weight < median) {
-                                (weight - median) / (weight - 12.2f)
+                                (weight - median) / (12.2f - weight)
                             } else {
-                                (weight - median) / (weight - 14.4f)
+                                (weight - median) / (14.4f - weight)
                             }
                         }
 
-                        92.0f -> {
+                        in 91.6f..92.0f -> {
                             val median = 13.4f
                             if (weight < median) {
-                                (weight - median) / (weight - 12.3f)
+                                (weight - median) / (12.3f - weight)
                             } else {
-                                (weight - median) / (weight - 14.5f)
+                                (weight - median) / (14.5f - weight)
                             }
                         }
 
-                        92.5f -> {
+                        in 92.1f..92.5f -> {
                             val median = 13.5f
                             if (weight < median) {
-                                (weight - median) / (weight - 12.4f)
+                                (weight - median) / (12.4f - weight)
                             } else {
-                                (weight - median) / (weight - 14.6f)
+                                (weight - median) / (14.6f - weight)
                             }
                         }
 
-                        93.0f -> {
+                        in 92.6f..93.0f -> {
                             val median = 13.6f
                             if (weight < median) {
-                                (weight - median) / (weight - 12.6f)
+                                (weight - median) / (12.6f - weight)
                             } else {
-                                (weight - median) / (weight - 14.7f)
+                                (weight - median) / (14.7f - weight)
                             }
                         }
 
-                        93.5f -> {
+                        in 93.1f..93.5f -> {
                             val median = 13.7f
                             if (weight < median) {
-                                (weight - median) / (weight - 12.7f)
+                                (weight - median) / (12.7f - weight)
                             } else {
-                                (weight - median) / (weight - 14.9f)
+                                (weight - median) / (14.9f - weight)
                             }
                         }
 
-                        94.0f -> {
+                        in 93.6f..94.0f -> {
                             val median = 13.8f
                             if (weight < median) {
-                                (weight - median) / (weight - 12.8f)
+                                (weight - median) / (12.8f - weight)
                             } else {
-                                (weight - median) / (weight - 15.0f)
+                                (weight - median) / (15.0f - weight)
                             }
                         }
 
-                        94.5f -> {
+                        in 94.1f..94.5f -> {
                             val median = 13.9f
                             if (weight < median) {
-                                (weight - median) / (weight - 12.9f)
+                                (weight - median) / (12.9f - weight)
                             } else {
-                                (weight - median) / (weight - 15.1f)
+                                (weight - median) / (15.1f - weight)
                             }
                         }
 
-                        95.0f -> {
+                        in 94.6f..95.0f -> {
                             val median = 14.1f
                             if (weight < median) {
-                                (weight - median) / (weight - 13.0f)
+                                (weight - median) / (13.0f - weight)
                             } else {
-                                (weight - median) / (weight - 15.3f)
+                                (weight - median) / (15.3f - weight)
                             }
                         }
 
-                        95.5f -> {
+                        in 95.1f..95.5f -> {
                             val median = 14.2f
                             if (weight < median) {
-                                (weight - median) / (weight - 13.1f)
+                                (weight - median) / (13.1f - weight)
                             } else {
-                                (weight - median) / (weight - 15.4f)
+                                (weight - median) / (15.4f - weight)
                             }
                         }
 
-                        96.0f -> {
+                        in 95.6f..96.0f -> {
                             val median = 14.3f
                             if (weight < median) {
-                                (weight - median) / (weight - 13.2f)
+                                (weight - median) / (13.2f - weight)
                             } else {
-                                (weight - median) / (weight - 15.5f)
+                                (weight - median) / (15.5f - weight)
                             }
                         }
 
-                        96.5f -> {
+                        in 96.1f..96.5f -> {
                             val median = 14.4f
                             if (weight < median) {
-                                (weight - median) / (weight - 13.3f)
+                                (weight - median) / (13.3f - weight)
                             } else {
-                                (weight - median) / (weight - 15.7f)
+                                (weight - median) / (15.7f - weight)
                             }
                         }
 
-                        97.0f -> {
+                        in 96.6f..97.0f -> {
                             val median = 14.6f
                             if (weight < median) {
-                                (weight - median) / (weight - 13.4f)
+                                (weight - median) / (13.4f - weight)
                             } else {
-                                (weight - median) / (weight - 15.8f)
+                                (weight - median) / (15.8f - weight)
                             }
                         }
 
-                        97.5f -> {
+                        in 97.1f..97.5f -> {
                             val median = 14.7f
                             if (weight < median) {
-                                (weight - median) / (weight - 13.6f)
+                                (weight - median) / (13.6f - weight)
                             } else {
-                                (weight - median) / (weight - 15.9f)
+                                (weight - median) / (15.9f - weight)
                             }
                         }
 
-                        98.0f -> {
+                        in 97.6f..98.0f -> {
                             val median = 14.8f
                             if (weight < median) {
-                                (weight - median) / (weight - 13.7f)
+                                (weight - median) / (13.7f - weight)
                             } else {
-                                (weight - median) / (weight - 16.1f)
+                                (weight - median) / (16.1f - weight)
                             }
                         }
 
-                        98.5f -> {
+                        in 98.1f..98.5f -> {
                             val median = 14.9f
                             if (weight < median) {
-                                (weight - median) / (weight - 13.8f)
+                                (weight - median) / (13.8f - weight)
                             } else {
-                                (weight - median) / (weight - 16.2f)
+                                (weight - median) / (16.2f - weight)
                             }
                         }
 
-                        99.0f -> {
+                        in 98.6f..99.0f -> {
                             val median = 15.1f
                             if (weight < median) {
-                                (weight - median) / (weight - 13.9f)
+                                (weight - median) / (13.9f - weight)
                             } else {
-                                (weight - median) / (weight - 16.4f)
+                                (weight - median) / (16.4f - weight)
                             }
                         }
 
-                        99.5f -> {
+                        in 99.1f..99.5f -> {
                             val median = 15.2f
                             if (weight < median) {
-                                (weight - median) / (weight - 14.0f)
+                                (weight - median) / (14.0f - weight)
                             } else {
-                                (weight - median) / (weight - 16.5f)
+                                (weight - median) / (16.5f - weight)
                             }
                         }
 
-                        100.0f -> {
+                        in 99.6f..100.0f -> {
                             val median = 15.4f
                             if (weight < median) {
-                                (weight - median) / (weight - 14.2f)
+                                (weight - median) / (14.2f - weight)
                             } else {
-                                (weight - median) / (weight - 16.7f)
+                                (weight - median) / (16.7f - weight)
                             }
                         }
 
-                        100.5f -> {
+                        in 100.1f..100.5f -> {
                             val median = 15.5f
                             if (weight < median) {
-                                (weight - median) / (weight - 14.3f)
+                                (weight - median) / (14.3f - weight)
                             } else {
-                                (weight - median) / (weight - 16.8f)
+                                (weight - median) / (16.9f - weight)
                             }
                         }
 
-                        101.0f -> {
+                        in 100.6f..101.0f -> {
                             val median = 15.6f
                             if (weight < median) {
-                                (weight - median) / (weight - 14.4f)
+                                (weight - median) / (14.4f - weight)
                             } else {
-                                (weight - median) / (weight - 17.0f)
+                                (weight - median) / (17.0f - weight)
                             }
                         }
 
-                        101.5f -> {
+                        in 101.1f..101.5f -> {
                             val median = 15.8f
                             if (weight < median) {
-                                (weight - median) / (weight - 14.5f)
+                                (weight - median) / (14.5f - weight)
                             } else {
-                                (weight - median) / (weight - 17.2f)
+                                (weight - median) / (17.2f - weight)
                             }
                         }
 
-                        102.0f -> {
+                        in 101.6f..102.0f -> {
                             val median = 15.9f
                             if (weight < median) {
-                                (weight - median) / (weight - 14.7f)
+                                (weight - median) / (14.7f - weight)
                             } else {
-                                (weight - median) / (weight - 17.3f)
+                                (weight - median) / (17.3f - weight)
                             }
                         }
 
-                        102.5f -> {
+                        in 102.1f..102.5f -> {
                             val median = 16.1f
                             if (weight < median) {
-                                (weight - median) / (weight - 14.8f)
+                                (weight - median) / (14.8f - weight)
                             } else {
-                                (weight - median) / (weight - 17.5f)
+                                (weight - median) / (17.5f - weight)
                             }
                         }
 
-                        103.0f -> {
+                        in 102.6f..103.0f -> {
                             val median = 16.2f
                             if (weight < median) {
-                                (weight - median) / (weight - 14.9f)
+                                (weight - median) / (14.9f - weight)
                             } else {
-                                (weight - median) / (weight - 17.7f)
+                                (weight - median) / (17.7f - weight)
                             }
                         }
 
-                        103.5f -> {
+                        in 103.1f..103.5f -> {
                             val median = 16.4f
                             if (weight < median) {
-                                (weight - median) / (weight - 15.1f)
+                                (weight - median) / (15.1f - weight)
                             } else {
-                                (weight - median) / (weight - 17.8f)
+                                (weight - median) / (17.8f - weight)
                             }
                         }
 
-                        104.0f -> {
+                        in 103.6f..104.0f -> {
                             val median = 16.5f
                             if (weight < median) {
-                                (weight - median) / (weight - 15.2f)
+                                (weight - median) / (15.2f - weight)
                             } else {
-                                (weight - median) / (weight - 18.0f)
+                                (weight - median) / (18.0f - weight)
                             }
                         }
 
-                        104.5f -> {
+                        in 104.1f..104.5f -> {
                             val median = 16.7f
                             if (weight < median) {
-                                (weight - median) / (weight - 15.4f)
+                                (weight - median) / (15.4f - weight)
                             } else {
-                                (weight - median) / (weight - 18.2f)
+                                (weight - median) / (18.2f - weight)
                             }
                         }
 
-                        105.0f -> {
+                        in 104.6f..105.0f -> {
                             val median = 16.8f
                             if (weight < median) {
-                                (weight - median) / (weight - 15.5f)
+                                (weight - median) / (15.5f - weight)
                             } else {
-                                (weight - median) / (weight - 18.4f)
+                                (weight - median) / (18.4f - weight)
                             }
                         }
 
-                        105.5f -> {
+                        in 105.1f..105.5f -> {
                             val median = 17.0f
                             if (weight < median) {
-                                (weight - median) / (weight - 15.6f)
+                                (weight - median) / (15.6f - weight)
                             } else {
-                                (weight - median) / (weight - 18.5f)
+                                (weight - median) / (18.5f - weight)
                             }
                         }
 
-                        106.0f -> {
+                        in 105.6f..106.0f -> {
                             val median = 17.2f
                             if (weight < median) {
-                                (weight - median) / (weight - 15.8f)
+                                (weight - median) / (15.8f - weight)
                             } else {
-                                (weight - median) / (weight - 18.7f)
+                                (weight - median) / (18.7f - weight)
                             }
                         }
 
-                        106.5f -> {
+                        in 106.1f..106.5f -> {
                             val median = 17.3f
                             if (weight < median) {
-                                (weight - median) / (weight - 15.9f)
+                                (weight - median) / (15.9f - weight)
                             } else {
-                                (weight - median) / (weight - 18.9f)
+                                (weight - median) / (18.9f - weight)
                             }
                         }
 
-                        107.0f -> {
+                        in 106.6f..107.0f -> {
                             val median = 17.5f
                             if (weight < median) {
-                                (weight - median) / (weight - 16.1f)
+                                (weight - median) / (16.1f - weight)
                             } else {
-                                (weight - median) / (weight - 19.1f)
+                                (weight - median) / (19.1f - weight)
                             }
                         }
 
-                        107.5f -> {
+                        in 107.1f..107.5f -> {
                             val median = 17.7f
                             if (weight < median) {
-                                (weight - median) / (weight - 16.2f)
+                                (weight - median) / (16.2f - weight)
                             } else {
-                                (weight - median) / (weight - 19.3f)
+                                (weight - median) / (19.3f - weight)
                             }
                         }
 
-                        108.0f -> {
+                        in 107.6f..108.0f -> {
                             val median = 17.8f
                             if (weight < median) {
-                                (weight - median) / (weight - 16.4f)
+                                (weight - median) / (16.4f - weight)
                             } else {
-                                (weight - median) / (weight - 19.5f)
+                                (weight - median) / (19.5f - weight)
                             }
                         }
 
-                        108.5f -> {
+                        in 108.1f..108.5f -> {
                             val median = 18.0f
                             if (weight < median) {
-                                (weight - median) / (weight - 16.5f)
+                                (weight - median) / (16.5f - weight)
                             } else {
-                                (weight - median) / (weight - 19.7f)
+                                (weight - median) / (19.7f - weight)
                             }
                         }
 
-                        109.0f -> {
+                        in 108.6f..109.0f -> {
                             val median = 18.2f
                             if (weight < median) {
-                                (weight - median) / (weight - 16.7f)
+                                (weight - median) / (16.7f - weight)
                             } else {
-                                (weight - median) / (weight - 19.8f)
+                                (weight - median) / (19.8f - weight)
                             }
                         }
 
-                        109.5f -> {
+                        in 109.1f..109.5f -> {
                             val median = 18.3f
                             if (weight < median) {
-                                (weight - median) / (weight - 16.8f)
+                                (weight - median) / (16.8f - weight)
                             } else {
-                                (weight - median) / (weight - 20.0f)
+                                (weight - median) / (20.0f - weight)
                             }
                         }
 
-                        110.0f -> {
+                        in 109.6f..110.0f -> {
                             val median = 18.5f
                             if (weight < median) {
-                                (weight - median) / (weight - 17.0f)
+                                (weight - median) / (17.0f - weight)
                             } else {
-                                (weight - median) / (weight - 20.2f)
+                                (weight - median) / (20.2f - weight)
                             }
                         }
 
-                        110.5f -> {
+                        in 110.1f..110.5f -> {
                             val median = 18.7f
                             if (weight < median) {
-                                (weight - median) / (weight - 17.1f)
+                                (weight - median) / (17.1f - weight)
                             } else {
-                                (weight - median) / (weight - 20.4f)
+                                (weight - median) / (20.4f - weight)
                             }
                         }
 
-                        111f -> {
+                        in 110.6f..111.0f -> {
                             val median = 18.9f
                             if (weight < median) {
-                                (weight - median) / (weight - 17.3f)
+                                (weight - median) / (17.3f - weight)
                             } else {
-                                (weight - median) / (weight - 20.7f)
+                                (weight - median) / (20.7f - weight)
                             }
                         }
 
-                        111.5f -> {
+                        in 111.1f..111.5f -> {
                             val median = 19.1f
                             if (weight < median) {
-                                (weight - median) / (weight - 17.5f)
+                                (weight - median) / (17.5f - weight)
                             } else {
-                                (weight - median) / (weight - 20.9f)
+                                (weight - median) / (20.9f - weight)
                             }
                         }
 
-                        112.0f -> {
+                        in 111.6f..112.0f -> {
                             val median = 19.2f
                             if (weight < median) {
-                                (weight - median) / (weight - 17.6f)
+                                (weight - median) / (17.6f - weight)
                             } else {
-                                (weight - median) / (weight - 21.1f)
+                                (weight - median) / (21.1f - weight)
                             }
                         }
 
-                        112.5f -> {
+                        in 112.1f..112.5f -> {
                             val median = 19.4f
                             if (weight < median) {
-                                (weight - median) / (weight - 17.8f)
+                                (weight - median) / (17.8f - weight)
                             } else {
-                                (weight - median) / (weight - 21.3f)
+                                (weight - median) / (21.3f - weight)
                             }
                         }
 
-                        113.0f -> {
+                        in 112.6f..113.0f -> {
                             val median = 19.6f
                             if (weight < median) {
-                                (weight - median) / (weight - 18.0f)
+                                (weight - median) / (18.0f - weight)
                             } else {
-                                (weight - median) / (weight - 21.5f)
+                                (weight - median) / (21.5f - weight)
                             }
                         }
 
-                        113.5f -> {
+                        in 113.1f..113.5f -> {
                             val median = 19.8f
                             if (weight < median) {
-                                (weight - median) / (weight - 18.1f)
+                                (weight - median) / (18.1f - weight)
                             } else {
-                                (weight - median) / (weight - 21.7f)
+                                (weight - median) / (21.7f - weight)
                             }
                         }
 
-                        114.0f -> {
+                        in 113.6f..114.0f -> {
                             val median = 20.0f
                             if (weight < median) {
-                                (weight - median) / (weight - 18.3f)
+                                (weight - median) / (18.3f - weight)
                             } else {
-                                (weight - median) / (weight - 21.9f)
+                                (weight - median) / (21.9f - weight)
                             }
                         }
 
-                        114.5f -> {
+                        in 114.1f..114.5f -> {
                             val median = 20.2f
                             if (weight < median) {
-                                (weight - median) / (weight - 18.5f)
+                                (weight - median) / (18.5f - weight)
                             } else {
-                                (weight - median) / (weight - 22.1f)
+                                (weight - median) / (22.1f - weight)
                             }
                         }
 
-                        115.0f -> {
+                        in 114.6f..115.0f -> {
                             val median = 20.4f
                             if (weight < median) {
-                                (weight - median) / (weight - 18.6f)
+                                (weight - median) / (18.6f - weight)
                             } else {
-                                (weight - median) / (weight - 22.4f)
+                                (weight - median) / (22.4f - weight)
                             }
                         }
 
-                        115.5f -> {
+                        in 115.1f..115.5f -> {
                             val median = 20.6f
                             if (weight < median) {
-                                (weight - median) / (weight - 18.8f)
+                                (weight - median) / (18.8f - weight)
                             } else {
-                                (weight - median) / (weight - 22.6f)
+                                (weight - median) / (22.6f - weight)
                             }
                         }
 
-                        116.0f -> {
+                        in 115.6f..116.0f -> {
                             val median = 20.8f
                             if (weight < median) {
-                                (weight - median) / (weight - 19.0f)
+                                (weight - median) / (19.0f - weight)
                             } else {
-                                (weight - median) / (weight - 22.8f)
+                                (weight - median) / (22.8f - weight)
                             }
                         }
 
-                        116.5f -> {
+                        in 116.1f..116.5f -> {
                             val median = 21.0f
                             if (weight < median) {
-                                (weight - median) / (weight - 19.2f)
+                                (weight - median) / (19.2f - weight)
                             } else {
-                                (weight - median) / (weight - 23.0f)
+                                (weight - median) / (23.0f - weight)
                             }
                         }
 
-                        117.0f -> {
+                        in 116.6f..117.0f -> {
                             val median = 21.2f
                             if (weight < median) {
-                                (weight - median) / (weight - 19.3f)
+                                (weight - median) / (19.3f - weight)
                             } else {
-                                (weight - median) / (weight - 23.3f)
+                                (weight - median) / (23.3f - weight)
                             }
                         }
 
-                        117.5f -> {
+                        in 117.1f..117.5f -> {
                             val median = 21.4f
                             if (weight < median) {
-                                (weight - median) / (weight - 19.5f)
+                                (weight - median) / (19.5f - weight)
                             } else {
-                                (weight - median) / (weight - 23.5f)
+                                (weight - median) / (23.5f - weight)
                             }
                         }
 
-                        118.0f -> {
+                        in 117.6f..118.0f -> {
                             val median = 21.6f
                             if (weight < median) {
-                                (weight - median) / (weight - 19.7f)
+                                (weight - median) / (19.7f - weight)
                             } else {
-                                (weight - median) / (weight - 23.7f)
+                                (weight - median) / (23.7f - weight)
                             }
                         }
 
-                        118.5f -> {
+                        in 118.1f..118.5f -> {
                             val median = 21.8f
                             if (weight < median) {
-                                (weight - median) / (weight - 19.9f)
+                                (weight - median) / (19.9f - weight)
                             } else {
-                                (weight - median) / (weight - 23.9f)
+                                (weight - median) / (23.9f - weight)
                             }
                         }
 
-                        119.0f -> {
+                        in 118.6f..119.0f -> {
                             val median = 22.0f
                             if (weight < median) {
-                                (weight - median) / (weight - 20.0f)
+                                (weight - median) / (20.0f - weight)
                             } else {
-                                (weight - median) / (weight - 24.1f)
+                                (weight - median) / (24.1f - weight)
                             }
                         }
 
-                        119.5f -> {
+                        in 119.1f..119.5f -> {
                             val median = 22.2f
                             if (weight < median) {
-                                (weight - median) / (weight - 20.2f)
+                                (weight - median) / (20.2f - weight)
                             } else {
-                                (weight - median) / (weight - 24.4f)
+                                (weight - median) / (24.4f - weight)
                             }
                         }
 
-                        120.0f -> {
+                        in 119.6f..120.0f -> {
                             val median = 22.4f
                             if (weight < median) {
-                                (weight - median) / (weight - 20.4f)
+                                (weight - median) / (20.4f - weight)
                             } else {
-                                (weight - median) / (weight - 24.6f)
+                                (weight - median) / (24.6f - weight)
                             }
                         }
 
@@ -2212,1182 +2212,1182 @@ fun calculateBPT(weight: Float, height: Float, birthDate: String, jkAnak: String
             when (totalMonths(birthDate)) {
                 in 0..24 -> {
                     when (height) {
-                        45.0f -> {
+                        in 0f..45f -> {
                             val median = 2.5f
                             if (weight < median) {
-                                (weight - median) / (weight - 2.3f)
+                                (weight - median) / (2.3f - weight)
                             } else {
-                                (weight - median) / (weight - 2.7f)
+                                (weight - median) / (2.7f - weight)
                             }
                         }
 
-                        45.5f -> {
+                        in 45.1f..45.5f -> {
                             val median = 2.5f
                             if (weight < median) {
-                                (weight - median) / (weight - 2.3f)
+                                (weight - median) / (2.3f - weight)
                             } else {
-                                (weight - median) / (weight - 2.8f)
+                                (weight - median) / (2.8f - weight)
                             }
                         }
 
-                        46.0f -> {
+                        in 45.6f..46.0f -> {
                             val median = 2.6f
                             if (weight < median) {
-                                (weight - median) / (weight - 2.4f)
+                                (weight - median) / (2.4f - weight)
                             } else {
-                                (weight - median) / (weight - 2.9f)
+                                (weight - median) / (2.9f - weight)
                             }
                         }
 
-                        46.5f -> {
+                        in 46.1f..46.5f -> {
                             val median = 2.7f
                             if (weight < median) {
-                                (weight - median) / (weight - 2.5f)
+                                (weight - median) / (2.5f - weight)
                             } else {
-                                (weight - median) / (weight - 3.0f)
+                                (weight - median) / (3.0f - weight)
                             }
                         }
 
-                        47.0f -> {
+                        in 46.6f..47.0f -> {
                             val median = 2.8f
                             if (weight < median) {
-                                (weight - median) / (weight - 2.6f)
+                                (weight - median) / (2.6f - weight)
                             } else {
-                                (weight - median) / (weight - 3.1f)
+                                (weight - median) / (3.1f - weight)
                             }
                         }
 
-                        47.5f -> {
+                        in 47.1f..47.5f -> {
                             val median = 2.9f
                             if (weight < median) {
-                                (weight - median) / (weight - 2.6f)
+                                (weight - median) / (2.6f - weight)
                             } else {
-                                (weight - median) / (weight - 3.2f)
+                                (weight - median) / (3.2f - weight)
                             }
                         }
 
-                        48.0f -> {
+                        in 47.6f..48.0f -> {
                             val median = 3.0f
                             if (weight < median) {
-                                (weight - median) / (weight - 2.7f)
+                                (weight - median) / (2.7f - weight)
                             } else {
-                                (weight - median) / (weight - 3.3f)
+                                (weight - median) / (3.3f - weight)
                             }
                         }
 
-                        48.5f -> {
+                        in 48.1f..48.5f -> {
                             val median = 3.1f
                             if (weight < median) {
-                                (weight - median) / (weight - 2.8f)
+                                (weight - median) / (2.8f - weight)
                             } else {
-                                (weight - median) / (weight - 3.4f)
+                                (weight - median) / (3.4f - weight)
                             }
                         }
 
-                        49.0f -> {
+                        in 48.6f..49.0f -> {
                             val median = 3.2f
                             if (weight < median) {
-                                (weight - median) / (weight - 2.9f)
+                                (weight - median) / (2.9f - weight)
                             } else {
-                                (weight - median) / (weight - 3.5f)
+                                (weight - median) / (3.5f - weight)
                             }
                         }
 
-                        49.5f -> {
+                        in 49.1f..49.5f -> {
                             val median = 3.3f
                             if (weight < median) {
-                                (weight - median) / (weight - 3.0f)
+                                (weight - median) / (3.0f - weight)
                             } else {
-                                (weight - median) / (weight - 3.6f)
+                                (weight - median) / (3.6f - weight)
                             }
                         }
 
-                        50.0f -> {
+                        in 49.6f..50.0f -> {
                             val median = 3.4f
                             if (weight < median) {
-                                (weight - median) / (weight - 3.1f)
+                                (weight - median) / (3.1f - weight)
                             } else {
-                                (weight - median) / (weight - 3.7f)
+                                (weight - median) / (3.7f - weight)
                             }
                         }
 
-                        50.5f -> {
+                        in 50.1f..50.5f -> {
                             val median = 3.5f
                             if (weight < median) {
-                                (weight - median) / (weight - 3.2f)
+                                (weight - median) / (3.2f - weight)
                             } else {
-                                (weight - median) / (weight - 3.8f)
+                                (weight - median) / (3.8f - weight)
                             }
                         }
 
-                        51.0f -> {
+                        in 50.6f..51.0f -> {
                             val median = 3.6f
                             if (weight < median) {
-                                (weight - median) / (weight - 3.3f)
+                                (weight - median) / (3.3f - weight)
                             } else {
-                                (weight - median) / (weight - 3.9f)
+                                (weight - median) / (3.9f - weight)
                             }
                         }
 
-                        51.5f -> {
+                        in 51.1f..51.5f -> {
                             val median = 3.7f
                             if (weight < median) {
-                                (weight - median) / (weight - 3.4f)
+                                (weight - median) / (3.4f - weight)
                             } else {
-                                (weight - median) / (weight - 4.0f)
+                                (weight - median) / (4.0f - weight)
                             }
                         }
 
-                        52.0f -> {
+                        in 51.6f..52.0f -> {
                             val median = 3.8f
                             if (weight < median) {
-                                (weight - median) / (weight - 3.5f)
+                                (weight - median) / (3.5f - weight)
                             } else {
-                                (weight - median) / (weight - 4.2f)
+                                (weight - median) / (4.2f - weight)
                             }
                         }
 
-                        52.5f -> {
+                        in 52.1f..52.5f -> {
                             val median = 3.9f
                             if (weight < median) {
-                                (weight - median) / (weight - 3.6f)
+                                (weight - median) / (3.6f - weight)
                             } else {
-                                (weight - median) / (weight - 4.3f)
+                                (weight - median) / (4.3f - weight)
                             }
                         }
 
-                        53.0f -> {
+                        in 52.6f..53.0f -> {
                             val median = 4.0f
                             if (weight < median) {
-                                (weight - median) / (weight - 3.7f)
+                                (weight - median) / (3.7f - weight)
                             } else {
-                                (weight - median) / (weight - 4.4f)
+                                (weight - median) / (4.4f - weight)
                             }
                         }
 
-                        53.5f -> {
+                        in 53.1f..53.5f -> {
                             val median = 4.2f
                             if (weight < median) {
-                                (weight - median) / (weight - 3.8f)
+                                (weight - median) / (3.8f - weight)
                             } else {
-                                (weight - median) / (weight - 4.6f)
+                                (weight - median) / (4.6f - weight)
                             }
                         }
 
-                        54.0f -> {
+                        in 53.6f..54.0f -> {
                             val median = 4.3f
                             if (weight < median) {
-                                (weight - median) / (weight - 3.9f)
+                                (weight - median) / (3.9f - weight)
                             } else {
-                                (weight - median) / (weight - 4.7f)
+                                (weight - median) / (4.7f - weight)
                             }
                         }
 
-                        54.5f -> {
+                        in 54.1f..54.5f -> {
                             val median = 4.4f
                             if (weight < median) {
-                                (weight - median) / (weight - 4.0f)
+                                (weight - median) / (4.0f - weight)
                             } else {
-                                (weight - median) / (weight - 4.8f)
+                                (weight - median) / (4.8f - weight)
                             }
                         }
 
-                        55.0f -> {
+                        in 54.6f..55.0f -> {
                             val median = 4.5f
                             if (weight < median) {
-                                (weight - median) / (weight - 4.2f)
+                                (weight - median) / (4.2f - weight)
                             } else {
-                                (weight - median) / (weight - 5.0f)
+                                (weight - median) / (5.0f - weight)
                             }
                         }
 
-                        55.5f -> {
+                        in 55.1f..55.5f -> {
                             val median = 4.7f
                             if (weight < median) {
-                                (weight - median) / (weight - 4.3f)
+                                (weight - median) / (4.3f - weight)
                             } else {
-                                (weight - median) / (weight - 5.1f)
+                                (weight - median) / (5.1f - weight)
                             }
                         }
 
-                        56.0f -> {
+                        in 55.6f..56.0f -> {
                             val median = 4.8f
                             if (weight < median) {
-                                (weight - median) / (weight - 4.4f)
+                                (weight - median) / (4.4f - weight)
                             } else {
-                                (weight - median) / (weight - 5.3f)
+                                (weight - median) / (5.3f - weight)
                             }
                         }
 
-                        56.5f -> {
+                        in 56.1f..56.5f -> {
                             val median = 5.0f
                             if (weight < median) {
-                                (weight - median) / (weight - 4.5f)
+                                (weight - median) / (4.5f - weight)
                             } else {
-                                (weight - median) / (weight - 5.4f)
+                                (weight - median) / (5.4f - weight)
                             }
                         }
 
-                        57.0f -> {
+                        in 56.6f..57.0f -> {
                             val median = 5.1f
                             if (weight < median) {
-                                (weight - median) / (weight - 4.6f)
+                                (weight - median) / (4.6f - weight)
                             } else {
-                                (weight - median) / (weight - 5.6f)
+                                (weight - median) / (5.6f - weight)
                             }
                         }
 
-                        57.5f -> {
+                        in 57.1f..57.5f -> {
                             val median = 5.2f
                             if (weight < median) {
-                                (weight - median) / (weight - 4.8f)
+                                (weight - median) / (4.8f - weight)
                             } else {
-                                (weight - median) / (weight - 5.7f)
+                                (weight - median) / (5.7f - weight)
                             }
                         }
 
-                        58.0f -> {
+                        in 57.6f..58.0f -> {
                             val median = 5.4f
                             if (weight < median) {
-                                (weight - median) / (weight - 4.9f)
+                                (weight - median) / (4.9f - weight)
                             } else {
-                                (weight - median) / (weight - 5.9f)
+                                (weight - median) / (5.9f - weight)
                             }
                         }
 
-                        58.5f -> {
+                        in 58.1f..58.5f -> {
                             val median = 5.5f
                             if (weight < median) {
-                                (weight - median) / (weight - 5.0f)
+                                (weight - median) / (5.0f - weight)
                             } else {
-                                (weight - median) / (weight - 6.0f)
+                                (weight - median) / (6.0f - weight)
                             }
                         }
 
-                        59.0f -> {
+                        in 58.6f..59.0f -> {
                             val median = 5.6f
                             if (weight < median) {
-                                (weight - median) / (weight - 5.1f)
+                                (weight - median) / (5.1f - weight)
                             } else {
-                                (weight - median) / (weight - 6.2f)
+                                (weight - median) / (6.2f - weight)
                             }
                         }
 
-                        59.5f -> {
+                        in 59.1f..59.5f -> {
                             val median = 5.7f
                             if (weight < median) {
-                                (weight - median) / (weight - 5.3f)
+                                (weight - median) / (5.3f - weight)
                             } else {
-                                (weight - median) / (weight - 6.3f)
+                                (weight - median) / (6.3f - weight)
                             }
                         }
 
-                        60.0f -> {
+                        in 59.6f..60.0f -> {
                             val median = 5.9f
                             if (weight < median) {
-                                (weight - median) / (weight - 5.4f)
+                                (weight - median) / (5.4f - weight)
                             } else {
-                                (weight - median) / (weight - 6.4f)
+                                (weight - median) / (6.4f - weight)
                             }
                         }
 
-                        60.5f -> {
+                        in 60.1f..60.5f -> {
                             val median = 6.0f
                             if (weight < median) {
-                                (weight - median) / (weight - 5.5f)
+                                (weight - median) / (5.5f - weight)
                             } else {
-                                (weight - median) / (weight - 6.6f)
+                                (weight - median) / (6.6f - weight)
                             }
                         }
 
-                        61.0f -> {
+                        in 60.6f..61.0f -> {
                             val median = 6.1f
                             if (weight < median) {
-                                (weight - median) / (weight - 5.6f)
+                                (weight - median) / (5.6f - weight)
                             } else {
-                                (weight - median) / (weight - 6.7f)
+                                (weight - median) / (6.7f - weight)
                             }
                         }
 
-                        61.5f -> {
+                        in 61.1f..61.5f -> {
                             val median = 6.3f
                             if (weight < median) {
-                                (weight - median) / (weight - 5.7f)
+                                (weight - median) / (5.7f - weight)
                             } else {
-                                (weight - median) / (weight - 6.9f)
+                                (weight - median) / (6.9f - weight)
                             }
                         }
 
-                        62.0f -> {
+                        in 61.6f..62.0f -> {
                             val median = 6.4f
                             if (weight < median) {
-                                (weight - median) / (weight - 5.8f)
+                                (weight - median) / (5.8f - weight)
                             } else {
-                                (weight - median) / (weight - 7.0f)
+                                (weight - median) / (7.0f - weight)
                             }
                         }
 
-                        62.5f -> {
+                        in 62.1f..62.5f -> {
                             val median = 6.5f
                             if (weight < median) {
-                                (weight - median) / (weight - 5.9f)
+                                (weight - median) / (5.9f - weight)
                             } else {
-                                (weight - median) / (weight - 7.1f)
+                                (weight - median) / (7.1f - weight)
                             }
                         }
 
-                        63.0f -> {
+                        in 62.6f..63.0f -> {
                             val median = 6.6f
                             if (weight < median) {
-                                (weight - median) / (weight - 6.0f)
+                                (weight - median) / (6.0f - weight)
                             } else {
-                                (weight - median) / (weight - 7.3f)
+                                (weight - median) / (7.3f - weight)
                             }
                         }
 
-                        63.5f -> {
+                        in 63.1f..63.5f -> {
                             val median = 6.7f
                             if (weight < median) {
-                                (weight - median) / (weight - 6.2f)
+                                (weight - median) / (6.2f - weight)
                             } else {
-                                (weight - median) / (weight - 7.4f)
+                                (weight - median) / (7.4f - weight)
                             }
                         }
 
-                        64.0f -> {
+                        in 63.6f..64.0f -> {
                             val median = 6.9f
                             if (weight < median) {
-                                (weight - median) / (weight - 6.3f)
+                                (weight - median) / (6.3f - weight)
                             } else {
-                                (weight - median) / (weight - 7.5f)
+                                (weight - median) / (7.5f - weight)
                             }
                         }
 
-                        64.5f -> {
+                        in 64.1f..64.5f -> {
                             val median = 7.0f
                             if (weight < median) {
-                                (weight - median) / (weight - 6.4f)
+                                (weight - median) / (6.4f - weight)
                             } else {
-                                (weight - median) / (weight - 7.6f)
+                                (weight - median) / (7.6f - weight)
                             }
                         }
 
-                        65.0f -> {
+                        in 64.6f..65.0f -> {
                             val median = 7.1f
                             if (weight < median) {
-                                (weight - median) / (weight - 6.5f)
+                                (weight - median) / (6.5f - weight)
                             } else {
-                                (weight - median) / (weight - 7.8f)
+                                (weight - median) / (7.8f - weight)
                             }
                         }
 
-                        65.5f -> {
+                        in 65.1f..65.5f -> {
                             val median = 7.2f
                             if (weight < median) {
-                                (weight - median) / (weight - 6.6f)
+                                (weight - median) / (6.6f - weight)
                             } else {
-                                (weight - median) / (weight - 7.9f)
+                                (weight - median) / (7.9f - weight)
                             }
                         }
 
-                        66.0f -> {
+                        in 65.6f..66.0f -> {
                             val median = 7.3f
                             if (weight < median) {
-                                (weight - median) / (weight - 6.7f)
+                                (weight - median) / (6.7f - weight)
                             } else {
-                                (weight - median) / (weight - 8.0f)
+                                (weight - median) / (8.0f - weight)
                             }
                         }
 
-                        66.5f -> {
+                        in 66.1f..66.5f -> {
                             val median = 7.4f
                             if (weight < median) {
-                                (weight - median) / (weight - 6.8f)
+                                (weight - median) / (6.8f - weight)
                             } else {
-                                (weight - median) / (weight - 8.1f)
+                                (weight - median) / (8.1f - weight)
                             }
                         }
 
-                        67.0f -> {
+                        in 66.6f..67.0f -> {
                             val median = 7.5f
                             if (weight < median) {
-                                (weight - median) / (weight - 6.9f)
+                                (weight - median) / (6.9f - weight)
                             } else {
-                                (weight - median) / (weight - 8.3f)
+                                (weight - median) / (8.3f - weight)
                             }
                         }
 
-                        67.5f -> {
+                        in 67.1f..67.5f -> {
                             val median = 7.6f
                             if (weight < median) {
-                                (weight - median) / (weight - 7.0f)
+                                (weight - median) / (7.0f - weight)
                             } else {
-                                (weight - median) / (weight - 8.4f)
+                                (weight - median) / (8.4f - weight)
                             }
                         }
 
-                        68.0f -> {
+                        in 67.6f..68.0f -> {
                             val median = 7.7f
                             if (weight < median) {
-                                (weight - median) / (weight - 7.1f)
+                                (weight - median) / (7.1f - weight)
                             } else {
-                                (weight - median) / (weight - 8.5f)
+                                (weight - median) / (8.5f - weight)
                             }
                         }
 
-                        68.5f -> {
+                        in 68.1f..68.5f -> {
                             val median = 7.9f
                             if (weight < median) {
-                                (weight - median) / (weight - 7.2f)
+                                (weight - median) / (7.2f - weight)
                             } else {
-                                (weight - median) / (weight - 8.6f)
+                                (weight - median) / (8.6f - weight)
                             }
                         }
 
-                        69.0f -> {
+                        in 68.6f..69.0f -> {
                             val median = 8.0f
                             if (weight < median) {
-                                (weight - median) / (weight - 7.3f)
+                                (weight - median) / (7.3f - weight)
                             } else {
-                                (weight - median) / (weight - 8.7f)
+                                (weight - median) / (8.7f - weight)
                             }
                         }
 
-                        69.5f -> {
+                        in 69.1f..69.5f -> {
                             val median = 8.1f
                             if (weight < median) {
-                                (weight - median) / (weight - 7.4f)
+                                (weight - median) / (7.4f - weight)
                             } else {
-                                (weight - median) / (weight - 8.8f)
+                                (weight - median) / (8.8f - weight)
                             }
                         }
 
-                        70.0f -> {
+                        in 69.6f..70.0f -> {
                             val median = 8.2f
                             if (weight < median) {
-                                (weight - median) / (weight - 7.5f)
+                                (weight - median) / (7.5f - weight)
                             } else {
-                                (weight - median) / (weight - 9.0f)
+                                (weight - median) / (9.0f - weight)
                             }
                         }
 
-                        70.5f -> {
+                        in 70.1f..70.5f -> {
                             val median = 8.3f
                             if (weight < median) {
-                                (weight - median) / (weight - 7.6f)
+                                (weight - median) / (7.6f - weight)
                             } else {
-                                (weight - median) / (weight - 9.1f)
+                                (weight - median) / (9.1f - weight)
                             }
                         }
 
-                        71.0f -> {
+                        in 70.6f..71.0f -> {
                             val median = 8.4f
                             if (weight < median) {
-                                (weight - median) / (weight - 7.7f)
+                                (weight - median) / (7.7f - weight)
                             } else {
-                                (weight - median) / (weight - 9.2f)
+                                (weight - median) / (9.2f - weight)
                             }
                         }
 
-                        71.5f -> {
+                        in 71.1f..71.5f -> {
                             val median = 8.5f
                             if (weight < median) {
-                                (weight - median) / (weight - 7.7f)
+                                (weight - median) / (7.7f - weight)
                             } else {
-                                (weight - median) / (weight - 9.3f)
+                                (weight - median) / (9.3f - weight)
                             }
                         }
 
-                        72.0f -> {
+                        in 71.6f..72.0f -> {
                             val median = 8.6f
                             if (weight < median) {
-                                (weight - median) / (weight - 7.8f)
+                                (weight - median) / (7.8f - weight)
                             } else {
-                                (weight - median) / (weight - 9.4f)
+                                (weight - median) / (9.4f - weight)
                             }
                         }
 
-                        72.5f -> {
+                        in 72.1f..72.5f -> {
                             val median = 8.7f
                             if (weight < median) {
-                                (weight - median) / (weight - 7.9f)
+                                (weight - median) / (7.9f - weight)
                             } else {
-                                (weight - median) / (weight - 9.5f)
+                                (weight - median) / (9.5f - weight)
                             }
                         }
 
-                        73.0f -> {
+                        in 72.6f..73.0f -> {
                             val median = 8.8f
                             if (weight < median) {
-                                (weight - median) / (weight - 8.0f)
+                                (weight - median) / (8.0f - weight)
                             } else {
-                                (weight - median) / (weight - 9.6f)
+                                (weight - median) / (9.6f - weight)
                             }
                         }
 
-                        73.5f -> {
+                        in 73.1f..73.5f -> {
                             val median = 8.9f
                             if (weight < median) {
-                                (weight - median) / (weight - 8.1f)
+                                (weight - median) / (8.1f - weight)
                             } else {
-                                (weight - median) / (weight - 9.7f)
+                                (weight - median) / (9.7f - weight)
                             }
                         }
 
-                        74.0f -> {
+                        in 73.6f..74.0f -> {
                             val median = 9.0f
                             if (weight < median) {
-                                (weight - median) / (weight - 8.2f)
+                                (weight - median) / (8.2f - weight)
                             } else {
-                                (weight - median) / (weight - 9.8f)
+                                (weight - median) / (9.8f - weight)
                             }
                         }
 
-                        74.5f -> {
+                        in 74.1f..74.5f -> {
                             val median = 9.1f
                             if (weight < median) {
-                                (weight - median) / (weight - 8.3f)
+                                (weight - median) / (8.3f - weight)
                             } else {
-                                (weight - median) / (weight - 9.9f)
+                                (weight - median) / (9.9f - weight)
                             }
                         }
 
-                        75.0f -> {
+                        in 74.6f..75.0f -> {
                             val median = 9.1f
                             if (weight < median) {
-                                (weight - median) / (weight - 8.4f)
+                                (weight - median) / (8.4f - weight)
                             } else {
-                                (weight - median) / (weight - 10.0f)
+                                (weight - median) / (10.0f - weight)
                             }
                         }
 
-                        75.5f -> {
+                        in 75.1f..75.5f -> {
                             val median = 9.2f
                             if (weight < median) {
-                                (weight - median) / (weight - 8.5f)
+                                (weight - median) / (8.5f - weight)
                             } else {
-                                (weight - median) / (weight - 10.1f)
+                                (weight - median) / (10.1f - weight)
                             }
                         }
 
-                        76.0f -> {
+                        in 75.6f..76.0f -> {
                             val median = 9.3f
                             if (weight < median) {
-                                (weight - median) / (weight - 8.5f)
+                                (weight - median) / (8.5f - weight)
                             } else {
-                                (weight - median) / (weight - 10.2f)
+                                (weight - median) / (10.2f - weight)
                             }
                         }
 
-                        76.5f -> {
+                        in 76.1f..76.5f -> {
                             val median = 9.4f
                             if (weight < median) {
-                                (weight - median) / (weight - 8.6f)
+                                (weight - median) / (8.6f - weight)
                             } else {
-                                (weight - median) / (weight - 10.3f)
+                                (weight - median) / (10.3f - weight)
                             }
                         }
 
-                        77.0f -> {
+                        in 76.6f..77.0f -> {
                             val median = 9.5f
                             if (weight < median) {
-                                (weight - median) / (weight - 8.7f)
+                                (weight - median) / (8.7f - weight)
                             } else {
-                                (weight - median) / (weight - 10.4f)
+                                (weight - median) / (10.4f - weight)
                             }
                         }
 
-                        77.5f -> {
+                        in 77.1f..77.5f -> {
                             val median = 9.6f
                             if (weight < median) {
-                                (weight - median) / (weight - 8.8f)
+                                (weight - median) / (8.8f - weight)
                             } else {
-                                (weight - median) / (weight - 10.5f)
+                                (weight - median) / (10.5f - weight)
                             }
                         }
 
-                        78.0f -> {
+                        in 77.6f..78.0f -> {
                             val median = 9.7f
                             if (weight < median) {
-                                (weight - median) / (weight - 8.9f)
+                                (weight - median) / (8.9f - weight)
                             } else {
-                                (weight - median) / (weight - 10.6f)
+                                (weight - median) / (10.6f - weight)
                             }
                         }
 
-                        78.5f -> {
+                        in 78.1f..78.5f -> {
                             val median = 9.8f
                             if (weight < median) {
-                                (weight - median) / (weight - 9.0f)
+                                (weight - median) / (9.0f - weight)
                             } else {
-                                (weight - median) / (weight - 10.7f)
+                                (weight - median) / (10.7f - weight)
                             }
                         }
 
-                        79.0f -> {
+                        in 78.6f..79.0f -> {
                             val median = 9.9f
                             if (weight < median) {
-                                (weight - median) / (weight - 9.1f)
+                                (weight - median) / (9.1f - weight)
                             } else {
-                                (weight - median) / (weight - 10.8f)
+                                (weight - median) / (10.8f - weight)
                             }
                         }
 
-                        79.5f -> {
+                        in 79.1f..79.5f -> {
                             val median = 10.0f
                             if (weight < median) {
-                                (weight - median) / (weight - 9.1f)
+                                (weight - median) / (9.1f - weight)
                             } else {
-                                (weight - median) / (weight - 10.9f)
+                                (weight - median) / (10.9f - weight)
                             }
                         }
 
-                        80.0f -> {
+                        in 79.6f..80.0f -> {
                             val median = 10.1f
                             if (weight < median) {
-                                (weight - median) / (weight - 9.2f)
+                                (weight - median) / (9.2f - weight)
                             } else {
-                                (weight - median) / (weight - 11.0f)
+                                (weight - median) / (11.0f - weight)
                             }
                         }
 
-                        80.5f -> {
+                        in 80.1f..80.5f -> {
                             val median = 10.2f
                             if (weight < median) {
-                                (weight - median) / (weight - 9.3f)
+                                (weight - median) / (9.3f - weight)
                             } else {
-                                (weight - median) / (weight - 11.2f)
+                                (weight - median) / (11.2f - weight)
                             }
                         }
 
-                        81.0f -> {
+                        in 80.6f..81.0f -> {
                             val median = 10.3f
                             if (weight < median) {
-                                (weight - median) / (weight - 9.4f)
+                                (weight - median) / (9.4f - weight)
                             } else {
-                                (weight - median) / (weight - 11.3f)
+                                (weight - median) / (11.3f - weight)
                             }
                         }
 
-                        81.5f -> {
+                        in 81.1f..81.5f -> {
                             val median = 10.4f
                             if (weight < median) {
-                                (weight - median) / (weight - 9.5f)
+                                (weight - median) / (9.5f - weight)
                             } else {
-                                (weight - median) / (weight - 11.4f)
+                                (weight - median) / (11.4f - weight)
                             }
                         }
 
-                        82.0f -> {
+                        in 81.6f..82.0f -> {
                             val median = 10.5f
                             if (weight < median) {
-                                (weight - median) / (weight - 9.6f)
+                                (weight - median) / (9.6f - weight)
                             } else {
-                                (weight - median) / (weight - 11.5f)
+                                (weight - median) / (11.5f - weight)
                             }
                         }
 
-                        82.5f -> {
+                        in 82.1f..82.5f -> {
                             val median = 10.6f
                             if (weight < median) {
-                                (weight - median) / (weight - 9.7f)
+                                (weight - median) / (9.7f - weight)
                             } else {
-                                (weight - median) / (weight - 11.6f)
+                                (weight - median) / (11.6f - weight)
                             }
                         }
 
-                        83.0f -> {
+                        in 82.6f..83.0f -> {
                             val median = 10.7f
                             if (weight < median) {
-                                (weight - median) / (weight - 9.8f)
+                                (weight - median) / (9.8f - weight)
                             } else {
-                                (weight - median) / (weight - 11.8f)
+                                (weight - median) / (11.8f - weight)
                             }
                         }
 
-                        83.5f -> {
+                        in 83.1f..83.5f -> {
                             val median = 10.9f
                             if (weight < median) {
-                                (weight - median) / (weight - 9.9f)
+                                (weight - median) / (9.9f - weight)
                             } else {
-                                (weight - median) / (weight - 11.9f)
+                                (weight - median) / (11.9f - weight)
                             }
                         }
 
-                        84.0f -> {
+                        in 83.6f..84.0f -> {
                             val median = 11.0f
                             if (weight < median) {
-                                (weight - median) / (weight - 10.1f)
+                                (weight - median) / (10.1f - weight)
                             } else {
-                                (weight - median) / (weight - 12.0f)
+                                (weight - median) / (12.0f - weight)
                             }
                         }
 
-                        84.5f -> {
+                        in 84.1f..84.5f -> {
                             val median = 11.1f
                             if (weight < median) {
-                                (weight - median) / (weight - 10.2f)
+                                (weight - median) / (10.2f - weight)
                             } else {
-                                (weight - median) / (weight - 12.1f)
+                                (weight - median) / (12.1f - weight)
                             }
                         }
 
-                        85.0f -> {
+                        in 84.6f..85.0f -> {
                             val median = 11.2f
                             if (weight < median) {
-                                (weight - median) / (weight - 10.3f)
+                                (weight - median) / (10.3f - weight)
                             } else {
-                                (weight - median) / (weight - 12.3f)
+                                (weight - median) / (12.3f - weight)
                             }
                         }
 
-                        85.5f -> {
+                        in 85.1f..85.5f -> {
                             val median = 11.3f
                             if (weight < median) {
-                                (weight - median) / (weight - 10.4f)
+                                (weight - median) / (10.4f - weight)
                             } else {
-                                (weight - median) / (weight - 12.4f)
+                                (weight - median) / (12.4f - weight)
                             }
                         }
 
-                        86.0f -> {
+                        in 85.6f..86.0f -> {
                             val median = 11.5f
                             if (weight < median) {
-                                (weight - median) / (weight - 10.5f)
+                                (weight - median) / (10.5f - weight)
                             } else {
-                                (weight - median) / (weight - 12.6f)
+                                (weight - median) / (12.6f - weight)
                             }
                         }
 
-                        86.5f -> {
+                        in 86.1f..86.5f -> {
                             val median = 11.6f
                             if (weight < median) {
-                                (weight - median) / (weight - 10.6f)
+                                (weight - median) / (10.6f - weight)
                             } else {
-                                (weight - median) / (weight - 12.7f)
+                                (weight - median) / (12.7f - weight)
                             }
                         }
 
-                        87.0f -> {
+                        in 86.6f..87.0f -> {
                             val median = 11.7f
                             if (weight < median) {
-                                (weight - median) / (weight - 10.7f)
+                                (weight - median) / (10.7f - weight)
                             } else {
-                                (weight - median) / (weight - 12.8f)
+                                (weight - median) / (12.8f - weight)
                             }
                         }
 
-                        87.5f -> {
+                        in 87.1f..87.5f -> {
                             val median = 11.8f
                             if (weight < median) {
-                                (weight - median) / (weight - 10.9f)
+                                (weight - median) / (10.9f - weight)
                             } else {
-                                (weight - median) / (weight - 13.0f)
+                                (weight - median) / (13.0f - weight)
                             }
                         }
 
-                        88.0f -> {
+                        in 87.6f..88.0f -> {
                             val median = 12.0f
                             if (weight < median) {
-                                (weight - median) / (weight - 11.0f)
+                                (weight - median) / (11.0f - weight)
                             } else {
-                                (weight - median) / (weight - 13.1f)
+                                (weight - median) / (13.1f - weight)
                             }
                         }
 
-                        88.5f -> {
+                        in 88.1f..88.5f -> {
                             val median = 12.1f
                             if (weight < median) {
-                                (weight - median) / (weight - 11.1f)
+                                (weight - median) / (11.1f - weight)
                             } else {
-                                (weight - median) / (weight - 13.2f)
+                                (weight - median) / (13.2f - weight)
                             }
                         }
 
-                        89.0f -> {
+                        in 88.6f..89.0f -> {
                             val median = 12.2f
                             if (weight < median) {
-                                (weight - median) / (weight - 11.2f)
+                                (weight - median) / (11.2f - weight)
                             } else {
-                                (weight - median) / (weight - 13.4f)
+                                (weight - median) / (13.4f - weight)
                             }
                         }
 
-                        89.5f -> {
+                        in 89.1f..89.5f -> {
                             val median = 12.3f
                             if (weight < median) {
-                                (weight - median) / (weight - 11.3f)
+                                (weight - median) / (11.3f - weight)
                             } else {
-                                (weight - median) / (weight - 13.5f)
+                                (weight - median) / (13.5f - weight)
                             }
                         }
 
-                        90.0f -> {
+                        in 89.6f..90.0f -> {
                             val median = 12.5f
                             if (weight < median) {
-                                (weight - median) / (weight - 11.4f)
+                                (weight - median) / (11.4f - weight)
                             } else {
-                                (weight - median) / (weight - 13.7f)
+                                (weight - median) / (13.7f - weight)
                             }
                         }
 
-                        90.5f -> {
+                        in 90.1f..90.5f -> {
                             val median = 12.6f
                             if (weight < median) {
-                                (weight - median) / (weight - 11.5f)
+                                (weight - median) / (11.5f - weight)
                             } else {
-                                (weight - median) / (weight - 13.8f)
+                                (weight - median) / (13.8f - weight)
                             }
                         }
 
-                        91.0f -> {
+                        in 90.6f..91.0f -> {
                             val median = 12.7f
                             if (weight < median) {
-                                (weight - median) / (weight - 11.7f)
+                                (weight - median) / (11.7f - weight)
                             } else {
-                                (weight - median) / (weight - 13.9f)
+                                (weight - median) / (13.9f - weight)
                             }
                         }
 
-                        91.5f -> {
+                        in 91.1f..91.5f -> {
                             val median = 12.8f
                             if (weight < median) {
-                                (weight - median) / (weight - 11.8f)
+                                (weight - median) / (11.8f - weight)
                             } else {
-                                (weight - median) / (weight - 14.1f)
+                                (weight - median) / (14.1f - weight)
                             }
                         }
 
-                        92.0f -> {
+                        in 91.6f..92.0f -> {
                             val median = 13.0f
                             if (weight < median) {
-                                (weight - median) / (weight - 11.9f)
+                                (weight - median) / (11.9f - weight)
                             } else {
-                                (weight - median) / (weight - 14.2f)
+                                (weight - median) / (14.2f - weight)
                             }
                         }
 
-                        92.5f -> {
+                        in 92.1f..92.5f -> {
                             val median = 13.1f
                             if (weight < median) {
-                                (weight - median) / (weight - 12.0f)
+                                (weight - median) / (12.0f - weight)
                             } else {
-                                (weight - median) / (weight - 14.3f)
+                                (weight - median) / (14.3f - weight)
                             }
                         }
 
-                        93.0f -> {
+                        in 92.6f..93.0f -> {
                             val median = 13.2f
                             if (weight < median) {
-                                (weight - median) / (weight - 12.1f)
+                                (weight - median) / (12.1f - weight)
                             } else {
-                                (weight - median) / (weight - 14.5f)
+                                (weight - median) / (14.5f - weight)
                             }
                         }
 
-                        93.5f -> {
+                        in 93.1f..93.5f -> {
                             val median = 13.3f
                             if (weight < median) {
-                                (weight - median) / (weight - 12.2f)
+                                (weight - median) / (12.2f - weight)
                             } else {
-                                (weight - median) / (weight - 14.6f)
+                                (weight - median) / (14.6f - weight)
                             }
                         }
 
-                        94.0f -> {
+                        in 93.6f..94.0f -> {
                             val median = 13.5f
                             if (weight < median) {
-                                (weight - median) / (weight - 12.3f)
+                                (weight - median) / (12.3f - weight)
                             } else {
-                                (weight - median) / (weight - 14.7f)
+                                (weight - median) / (14.7f - weight)
                             }
                         }
 
-                        94.5f -> {
+                        in 94.1f..94.5f -> {
                             val median = 13.6f
                             if (weight < median) {
-                                (weight - median) / (weight - 12.4f)
+                                (weight - median) / (12.4f - weight)
                             } else {
-                                (weight - median) / (weight - 14.9f)
+                                (weight - median) / (14.9f - weight)
                             }
                         }
 
-                        95.0f -> {
+                        in 94.6f..95.0f -> {
                             val median = 13.7f
                             if (weight < median) {
-                                (weight - median) / (weight - 12.6f)
+                                (weight - median) / (12.6f - weight)
                             } else {
-                                (weight - median) / (weight - 15.0f)
+                                (weight - median) / (15.0f - weight)
                             }
                         }
 
-                        95.5f -> {
+                        in 95.1f..95.5f -> {
                             val median = 13.8f
                             if (weight < median) {
-                                (weight - median) / (weight - 12.7f)
+                                (weight - median) / (12.7f - weight)
                             } else {
-                                (weight - median) / (weight - 15.2f)
+                                (weight - median) / (15.2f - weight)
                             }
                         }
 
-                        96.0f -> {
+                        in 95.6f..96.0f -> {
                             val median = 14.0f
                             if (weight < median) {
-                                (weight - median) / (weight - 12.8f)
+                                (weight - median) / (12.8f - weight)
                             } else {
-                                (weight - median) / (weight - 15.3f)
+                                (weight - median) / (15.3f - weight)
                             }
                         }
 
-                        96.5f -> {
+                        in 96.1f..96.5f -> {
                             val median = 14.1f
                             if (weight < median) {
-                                (weight - median) / (weight - 12.9f)
+                                (weight - median) / (12.9f - weight)
                             } else {
-                                (weight - median) / (weight - 15.4f)
+                                (weight - median) / (15.4f - weight)
                             }
                         }
 
-                        97.0f -> {
+                        in 96.6f..97.0f -> {
                             val median = 14.2f
                             if (weight < median) {
-                                (weight - median) / (weight - 13.0f)
+                                (weight - median) / (13.0f - weight)
                             } else {
-                                (weight - median) / (weight - 15.6f)
+                                (weight - median) / (15.6f - weight)
                             }
                         }
 
-                        97.5f -> {
+                        in 97.1f..97.5f -> {
                             val median = 14.4f
                             if (weight < median) {
-                                (weight - median) / (weight - 13.1f)
+                                (weight - median) / (13.1f - weight)
                             } else {
-                                (weight - median) / (weight - 15.7f)
+                                (weight - median) / (15.7f - weight)
                             }
                         }
 
-                        98.0f -> {
+                        in 97.6f..98.0f -> {
                             val median = 14.5f
                             if (weight < median) {
-                                (weight - median) / (weight - 13.2f)
+                                (weight - median) / (13.2f - weight)
                             } else {
-                                (weight - median) / (weight - 15.9f)
+                                (weight - median) / (15.9f - weight)
                             }
                         }
 
-                        98.5f -> {
+                        in 98.1f..98.5f -> {
                             val median = 14.6f
                             if (weight < median) {
-                                (weight - median) / (weight - 13.4f)
+                                (weight - median) / (13.4f - weight)
                             } else {
-                                (weight - median) / (weight - 16.0f)
+                                (weight - median) / (16.0f - weight)
                             }
                         }
 
-                        99.0f -> {
+                        in 98.6f..99.0f -> {
                             val median = 14.8f
                             if (weight < median) {
-                                (weight - median) / (weight - 13.5f)
+                                (weight - median) / (13.5f - weight)
                             } else {
-                                (weight - median) / (weight - 16.2f)
+                                (weight - median) / (16.2f - weight)
                             }
                         }
 
-                        99.5f -> {
+                        in 99.1f..99.5f -> {
                             val median = 14.9f
                             if (weight < median) {
-                                (weight - median) / (weight - 13.6f)
+                                (weight - median) / (13.6f - weight)
                             } else {
-                                (weight - median) / (weight - 16.3f)
+                                (weight - median) / (16.3f - weight)
                             }
                         }
 
-                        100.0f -> {
+                        in 99.6f..100.0f -> {
                             val median = 15.0f
                             if (weight < median) {
-                                (weight - median) / (weight - 13.7f)
+                                (weight - median) / (13.7f - weight)
                             } else {
-                                (weight - median) / (weight - 16.5f)
+                                (weight - median) / (16.5f - weight)
                             }
                         }
 
-                        100.5f -> {
+                        in 100.1f..100.5f -> {
                             val median = 15.2f
                             if (weight < median) {
-                                (weight - median) / (weight - 13.9f)
+                                (weight - median) / (13.9f - weight)
                             } else {
-                                (weight - median) / (weight - 16.6f)
+                                (weight - median) / (16.6f - weight)
                             }
                         }
 
-                        101.0f -> {
+                        in 100.6f..101.0f -> {
                             val median = 15.3f
                             if (weight < median) {
-                                (weight - median) / (weight - 14.0f)
+                                (weight - median) / (14.0f - weight)
                             } else {
-                                (weight - median) / (weight - 16.8f)
+                                (weight - median) / (16.8f - weight)
                             }
                         }
 
-                        101.5f -> {
+                        in 101.1f..101.5f -> {
                             val median = 15.5f
                             if (weight < median) {
-                                (weight - median) / (weight - 14.1f)
+                                (weight - median) / (14.1f - weight)
                             } else {
-                                (weight - median) / (weight - 16.9f)
+                                (weight - median) / (16.9f - weight)
                             }
                         }
 
-                        102.0f -> {
+                        in 101.6f..102.0f -> {
                             val median = 15.6f
                             if (weight < median) {
-                                (weight - median) / (weight - 14.3f)
+                                (weight - median) / (14.3f - weight)
                             } else {
-                                (weight - median) / (weight - 17.1f)
+                                (weight - median) / (17.1f - weight)
                             }
                         }
 
-                        102.5f -> {
+                        in 102.1f..102.5f -> {
                             val median = 15.8f
                             if (weight < median) {
-                                (weight - median) / (weight - 14.4f)
+                                (weight - median) / (14.4f - weight)
                             } else {
-                                (weight - median) / (weight - 17.3f)
+                                (weight - median) / (17.3f - weight)
                             }
                         }
 
-                        103.0f -> {
+                        in 102.6f..103.0f -> {
                             val median = 15.9f
                             if (weight < median) {
-                                (weight - median) / (weight - 14.5f)
+                                (weight - median) / (14.5f - weight)
                             } else {
-                                (weight - median) / (weight - 17.5f)
+                                (weight - median) / (17.5f - weight)
                             }
                         }
 
-                        103.5f -> {
+                        in 103.1f..103.5f -> {
                             val median = 16.1f
                             if (weight < median) {
-                                (weight - median) / (weight - 14.7f)
+                                (weight - median) / (14.7f - weight)
                             } else {
-                                (weight - median) / (weight - 17.6f)
+                                (weight - median) / (17.6f - weight)
                             }
                         }
 
-                        104.0f -> {
+                        in 103.6f..104.0f -> {
                             val median = 16.2f
                             if (weight < median) {
-                                (weight - median) / (weight - 14.8f)
+                                (weight - median) / (14.8f - weight)
                             } else {
-                                (weight - median) / (weight - 17.8f)
+                                (weight - median) / (17.8f - weight)
                             }
                         }
 
-                        104.5f -> {
+                        in 104.1f..104.5f -> {
                             val median = 16.4f
                             if (weight < median) {
-                                (weight - median) / (weight - 15.0f)
+                                (weight - median) / (15.0f - weight)
                             } else {
-                                (weight - median) / (weight - 18.0f)
+                                (weight - median) / (18.0f - weight)
                             }
                         }
 
-                        105.0f -> {
+                        in 104.6f..105.0f -> {
                             val median = 16.5f
                             if (weight < median) {
-                                (weight - median) / (weight - 15.1f)
+                                (weight - median) / (15.1f - weight)
                             } else {
-                                (weight - median) / (weight - 18.2f)
+                                (weight - median) / (18.2f - weight)
                             }
                         }
 
-                        105.5f -> {
+                        in 105.1f..105.5f -> {
                             val median = 16.7f
                             if (weight < median) {
-                                (weight - median) / (weight - 15.3f)
+                                (weight - median) / (15.3f - weight)
                             } else {
-                                (weight - median) / (weight - 18.4f)
+                                (weight - median) / (18.4f - weight)
                             }
                         }
 
-                        106.0f -> {
+                        in 105.6f..106.0f -> {
                             val median = 16.9f
                             if (weight < median) {
-                                (weight - median) / (weight - 15.4f)
+                                (weight - median) / (15.4f - weight)
                             } else {
-                                (weight - median) / (weight - 18.5f)
+                                (weight - median) / (18.5f - weight)
                             }
                         }
 
-                        106.5f -> {
+                        in 106.1f..106.5f -> {
                             val median = 17.1f
                             if (weight < median) {
-                                (weight - median) / (weight - 15.6f)
+                                (weight - median) / (15.6f - weight)
                             } else {
-                                (weight - median) / (weight - 18.7f)
+                                (weight - median) / (18.7f - weight)
                             }
                         }
 
-                        107.0f -> {
+                        in 106.6f..107.0f -> {
                             val median = 17.2f
                             if (weight < median) {
-                                (weight - median) / (weight - 15.7f)
+                                (weight - median) / (15.7f - weight)
                             } else {
-                                (weight - median) / (weight - 18.9f)
+                                (weight - median) / (18.9f - weight)
                             }
                         }
 
-                        107.5f -> {
+                        in 107.1f..107.5f -> {
                             val median = 17.4f
                             if (weight < median) {
-                                (weight - median) / (weight - 15.9f)
+                                (weight - median) / (15.9f - weight)
                             } else {
-                                (weight - median) / (weight - 19.1f)
+                                (weight - median) / (19.1f - weight)
                             }
                         }
 
-                        108.0f -> {
+                        in 107.6f..108.0f -> {
                             val median = 17.6f
                             if (weight < median) {
-                                (weight - median) / (weight - 16.0f)
+                                (weight - median) / (16.0f - weight)
                             } else {
-                                (weight - median) / (weight - 19.3f)
+                                (weight - median) / (19.3f - weight)
                             }
                         }
 
-                        108.5f -> {
+                        in 108.1f..108.5f -> {
                             val median = 17.8f
                             if (weight < median) {
-                                (weight - median) / (weight - 16.2f)
+                                (weight - median) / (16.2f - weight)
                             } else {
-                                (weight - median) / (weight - 19.5f)
+                                (weight - median) / (19.5f - weight)
                             }
                         }
 
-                        109.0f -> {
+                        in 108.6f..109.0f -> {
                             val median = 18.0f
                             if (weight < median) {
-                                (weight - median) / (weight - 16.4f)
+                                (weight - median) / (16.4f - weight)
                             } else {
-                                (weight - median) / (weight - 19.7f)
+                                (weight - median) / (19.7f - weight)
                             }
                         }
 
-                        109.5f -> {
+                        in 109.1f..109.5f -> {
                             val median = 18.1f
                             if (weight < median) {
-                                (weight - median) / (weight - 16.5f)
+                                (weight - median) / (16.5f - weight)
                             } else {
-                                (weight - median) / (weight - 20.0f)
+                                (weight - median) / (20.0f - weight)
                             }
                         }
 
-                        110.0f -> {
+                        in 109.6f..110.0f -> {
                             val median = 18.3f
                             if (weight < median) {
-                                (weight - median) / (weight - 16.7f)
+                                (weight - median) / (16.7f - weight)
                             } else {
-                                (weight - median) / (weight - 20.2f)
+                                (weight - median) / (20.2f - weight)
                             }
                         }
 
@@ -3399,1002 +3399,1002 @@ fun calculateBPT(weight: Float, height: Float, birthDate: String, jkAnak: String
 
                 in 25..60 -> {
                     when (height) {
-                        65.0f -> {
+                        in 0f..65.0f -> {
                             val median = 7.2f
                             if (weight < median) {
-                                (weight - median) / (weight - 6.6f)
+                                (weight - median) / (6.6f - weight)
                             } else {
-                                (weight - median) / (weight - 7.9f)
+                                (weight - median) / (7.9f - weight)
                             }
                         }
 
-                        65.5f -> {
+                        in 65.1f..65.5f -> {
                             val median = 7.4f
                             if (weight < median) {
-                                (weight - median) / (weight - 6.7f)
+                                (weight - median) / (6.7f - weight)
                             } else {
-                                (weight - median) / (weight - 8.1f)
+                                (weight - median) / (8.1f - weight)
                             }
                         }
 
-                        66.0f -> {
+                        in 65.6f..66.0f -> {
                             val median = 7.5f
                             if (weight < median) {
-                                (weight - median) / (weight - 6.8f)
+                                (weight - median) / (6.8f - weight)
                             } else {
-                                (weight - median) / (weight - 8.2f)
+                                (weight - median) / (8.2f - weight)
                             }
                         }
 
-                        66.5f -> {
+                        in 66.1f..66.5f -> {
                             val median = 7.6f
                             if (weight < median) {
-                                (weight - median) / (weight - 6.9f)
+                                (weight - median) / (6.9f - weight)
                             } else {
-                                (weight - median) / (weight - 8.3f)
+                                (weight - median) / (8.3f - weight)
                             }
                         }
 
-                        67.0f -> {
+                        in 66.6f..67.0f -> {
                             val median = 7.7f
                             if (weight < median) {
-                                (weight - median) / (weight - 7.0f)
+                                (weight - median) / (7.0f - weight)
                             } else {
-                                (weight - median) / (weight - 8.4f)
+                                (weight - median) / (8.4f - weight)
                             }
                         }
 
-                        67.5f -> {
+                        in 67.1f..67.5f -> {
                             val median = 7.8f
                             if (weight < median) {
-                                (weight - median) / (weight - 7.1f)
+                                (weight - median) / (7.1f - weight)
                             } else {
-                                (weight - median) / (weight - 8.5f)
+                                (weight - median) / (8.5f - weight)
                             }
                         }
 
-                        68.0f -> {
+                        in 67.6f..68.0f -> {
                             val median = 7.9f
                             if (weight < median) {
-                                (weight - median) / (weight - 7.2f)
+                                (weight - median) / (7.2f - weight)
                             } else {
-                                (weight - median) / (weight - 8.7f)
+                                (weight - median) / (8.7f - weight)
                             }
                         }
 
-                        68.5f -> {
+                        in 68.1f..68.5f -> {
                             val median = 8.0f
                             if (weight < median) {
-                                (weight - median) / (weight - 7.3f)
+                                (weight - median) / (7.3f - weight)
                             } else {
-                                (weight - median) / (weight - 8.8f)
+                                (weight - median) / (8.8f - weight)
                             }
                         }
 
-                        69.0f -> {
+                        in 68.6f..69.0f -> {
                             val median = 8.1f
                             if (weight < median) {
-                                (weight - median) / (weight - 7.4f)
+                                (weight - median) / (7.4f - weight)
                             } else {
-                                (weight - median) / (weight - 8.9f)
+                                (weight - median) / (8.9f - weight)
                             }
                         }
 
-                        69.5f -> {
+                        in 69.1f..69.5f -> {
                             val median = 8.2f
                             if (weight < median) {
-                                (weight - median) / (weight - 7.5f)
+                                (weight - median) / (7.5f - weight)
                             } else {
-                                (weight - median) / (weight - 9.0f)
+                                (weight - median) / (9.0f - weight)
                             }
                         }
 
-                        70.0f -> {
+                        in 69.6f..70.0f -> {
                             val median = 8.3f
                             if (weight < median) {
-                                (weight - median) / (weight - 7.6f)
+                                (weight - median) / (7.6f - weight)
                             } else {
-                                (weight - median) / (weight - 9.1f)
+                                (weight - median) / (9.1f - weight)
                             }
                         }
 
-                        70.5f -> {
+                        in 70.1f..70.5f -> {
                             val median = 8.4f
                             if (weight < median) {
-                                (weight - median) / (weight - 7.7f)
+                                (weight - median) / (7.7f - weight)
                             } else {
-                                (weight - median) / (weight - 9.2f)
+                                (weight - median) / (9.2f - weight)
                             }
                         }
 
-                        71.0f -> {
+                        in 70.6f..71.0f -> {
                             val median = 8.5f
                             if (weight < median) {
-                                (weight - median) / (weight - 7.8f)
+                                (weight - median) / (7.8f - weight)
                             } else {
-                                (weight - median) / (weight - 9.3f)
+                                (weight - median) / (9.3f - weight)
                             }
                         }
 
-                        71.5f -> {
+                        in 71.1f..71.5f -> {
                             val median = 8.6f
                             if (weight < median) {
-                                (weight - median) / (weight - 7.9f)
+                                (weight - median) / (7.9f - weight)
                             } else {
-                                (weight - median) / (weight - 9.4f)
+                                (weight - median) / (9.4f - weight)
                             }
                         }
 
-                        72.0f -> {
+                        in 71.6f..72.0f -> {
                             val median = 8.7f
                             if (weight < median) {
-                                (weight - median) / (weight - 8.0f)
+                                (weight - median) / (8.0f - weight)
                             } else {
-                                (weight - median) / (weight - 9.5f)
+                                (weight - median) / (9.5f - weight)
                             }
                         }
 
-                        72.5f -> {
+                        in 72.1f..72.5f -> {
                             val median = 8.8f
                             if (weight < median) {
-                                (weight - median) / (weight - 8.1f)
+                                (weight - median) / (8.1f - weight)
                             } else {
-                                (weight - median) / (weight - 9.7f)
+                                (weight - median) / (9.7f - weight)
                             }
                         }
 
-                        73.0f -> {
+                        in 72.6f..73.0f -> {
                             val median = 8.9f
                             if (weight < median) {
-                                (weight - median) / (weight - 8.1f)
+                                (weight - median) / (8.1f - weight)
                             } else {
-                                (weight - median) / (weight - 9.8f)
+                                (weight - median) / (9.8f - weight)
                             }
                         }
 
-                        73.5f -> {
+                        in 73.1f..73.5f -> {
                             val median = 9.0f
                             if (weight < median) {
-                                (weight - median) / (weight - 8.2f)
+                                (weight - median) / (8.2f - weight)
                             } else {
-                                (weight - median) / (weight - 9.9f)
+                                (weight - median) / (9.9f - weight)
                             }
                         }
 
-                        74.0f -> {
+                        in 73.6f..74.0f -> {
                             val median = 9.1f
                             if (weight < median) {
-                                (weight - median) / (weight - 8.3f)
+                                (weight - median) / (8.3f - weight)
                             } else {
-                                (weight - median) / (weight - 10.0f)
+                                (weight - median) / (10.0f - weight)
                             }
                         }
 
-                        74.5f -> {
+                        in 74.1f..74.5f -> {
                             val median = 9.2f
                             if (weight < median) {
-                                (weight - median) / (weight - 8.4f)
+                                (weight - median) / (8.4f - weight)
                             } else {
-                                (weight - median) / (weight - 10.1f)
+                                (weight - median) / (10.1f - weight)
                             }
                         }
 
-                        75.0f -> {
+                        in 74.6f..75.0f -> {
                             val median = 9.3f
                             if (weight < median) {
-                                (weight - median) / (weight - 8.5f)
+                                (weight - median) / (8.5f - weight)
                             } else {
-                                (weight - median) / (weight - 10.2f)
+                                (weight - median) / (10.2f - weight)
                             }
                         }
 
-                        75.5f -> {
+                        in 75.1f..75.5f -> {
                             val median = 9.4f
                             if (weight < median) {
-                                (weight - median) / (weight - 8.6f)
+                                (weight - median) / (8.6f - weight)
                             } else {
-                                (weight - median) / (weight - 10.3f)
+                                (weight - median) / (10.3f - weight)
                             }
                         }
 
-                        76.0f -> {
+                        in 75.6f..76.0f -> {
                             val median = 9.5f
                             if (weight < median) {
-                                (weight - median) / (weight - 8.7f)
+                                (weight - median) / (8.7f - weight)
                             } else {
-                                (weight - median) / (weight - 10.4f)
+                                (weight - median) / (10.4f - weight)
                             }
                         }
 
-                        76.5f -> {
+                        in 76.1f..76.5f -> {
                             val median = 9.6f
                             if (weight < median) {
-                                (weight - median) / (weight - 8.7f)
+                                (weight - median) / (8.7f - weight)
                             } else {
-                                (weight - median) / (weight - 10.5f)
+                                (weight - median) / (10.5f - weight)
                             }
                         }
 
-                        77.0f -> {
+                        in 76.6f..77.0f -> {
                             val median = 9.6f
                             if (weight < median) {
-                                (weight - median) / (weight - 8.8f)
+                                (weight - median) / (8.8f - weight)
                             } else {
-                                (weight - median) / (weight - 10.6f)
+                                (weight - median) / (10.6f - weight)
                             }
                         }
 
-                        77.5f -> {
+                        in 77.1f..77.5f -> {
                             val median = 9.7f
                             if (weight < median) {
-                                (weight - median) / (weight - 8.9f)
+                                (weight - median) / (8.9f - weight)
                             } else {
-                                (weight - median) / (weight - 10.7f)
+                                (weight - median) / (10.7f - weight)
                             }
                         }
 
-                        78.0f -> {
+                        in 77.6f..78.0f -> {
                             val median = 9.8f
                             if (weight < median) {
-                                (weight - median) / (weight - 9.0f)
+                                (weight - median) / (9.0f - weight)
                             } else {
-                                (weight - median) / (weight - 10.8f)
+                                (weight - median) / (10.8f - weight)
                             }
                         }
 
-                        78.5f -> {
+                        in 78.1f..78.5f -> {
                             val median = 9.9f
                             if (weight < median) {
-                                (weight - median) / (weight - 9.1f)
+                                (weight - median) / (9.1f - weight)
                             } else {
-                                (weight - median) / (weight - 10.9f)
+                                (weight - median) / (10.9f - weight)
                             }
                         }
 
-                        79.0f -> {
+                        in 78.6f..79.0f -> {
                             val median = 10.0f
                             if (weight < median) {
-                                (weight - median) / (weight - 9.2f)
+                                (weight - median) / (9.2f - weight)
                             } else {
-                                (weight - median) / (weight - 11.0f)
+                                (weight - median) / (11.0f - weight)
                             }
                         }
 
-                        79.5f -> {
+                        in 79.1f..79.5f -> {
                             val median = 10.1f
                             if (weight < median) {
-                                (weight - median) / (weight - 9.3f)
+                                (weight - median) / (9.3f - weight)
                             } else {
-                                (weight - median) / (weight - 11.1f)
+                                (weight - median) / (11.1f - weight)
                             }
                         }
 
-                        80.0f -> {
+                        in 79.6f..80.0f -> {
                             val median = 10.2f
                             if (weight < median) {
-                                (weight - median) / (weight - 9.4f)
+                                (weight - median) / (9.4f - weight)
                             } else {
-                                (weight - median) / (weight - 11.2f)
+                                (weight - median) / (11.2f - weight)
                             }
                         }
 
-                        80.5f -> {
+                        in 80.1f..80.5f -> {
                             val median = 10.3f
                             if (weight < median) {
-                                (weight - median) / (weight - 9.5f)
+                                (weight - median) / (9.5f - weight)
                             } else {
-                                (weight - median) / (weight - 11.3f)
+                                (weight - median) / (11.3f - weight)
                             }
                         }
 
-                        81.0f -> {
+                        in 80.6f..81.0f -> {
                             val median = 10.4f
                             if (weight < median) {
-                                (weight - median) / (weight - 9.6f)
+                                (weight - median) / (9.6f - weight)
                             } else {
-                                (weight - median) / (weight - 11.4f)
+                                (weight - median) / (11.4f - weight)
                             }
                         }
 
-                        81.5f -> {
+                        in 81.1f..81.5f -> {
                             val median = 10.6f
                             if (weight < median) {
-                                (weight - median) / (weight - 9.7f)
+                                (weight - median) / (9.7f - weight)
                             } else {
-                                (weight - median) / (weight - 11.6f)
+                                (weight - median) / (11.6f - weight)
                             }
                         }
 
-                        82.0f -> {
+                        in 81.6f..82.0f -> {
                             val median = 10.7f
                             if (weight < median) {
-                                (weight - median) / (weight - 9.8f)
+                                (weight - median) / (9.8f - weight)
                             } else {
-                                (weight - median) / (weight - 11.7f)
+                                (weight - median) / (11.7f - weight)
                             }
                         }
 
-                        82.5f -> {
+                        in 82.1f..82.5f -> {
                             val median = 10.8f
                             if (weight < median) {
-                                (weight - median) / (weight - 9.9f)
+                                (weight - median) / (9.9f - weight)
                             } else {
-                                (weight - median) / (weight - 11.8f)
+                                (weight - median) / (11.8f - weight)
                             }
                         }
 
-                        83.0f -> {
+                        in 82.6f..83.0f -> {
                             val median = 10.9f
                             if (weight < median) {
-                                (weight - median) / (weight - 10.0f)
+                                (weight - median) / (10.0f - weight)
                             } else {
-                                (weight - median) / (weight - 11.9f)
+                                (weight - median) / (11.9f - weight)
                             }
                         }
 
-                        83.5f -> {
+                        in 83.1f..83.5f -> {
                             val median = 11.0f
                             if (weight < median) {
-                                (weight - median) / (weight - 10.1f)
+                                (weight - median) / (10.1f - weight)
                             } else {
-                                (weight - median) / (weight - 12.1f)
+                                (weight - median) / (12.1f - weight)
                             }
                         }
 
-                        84.0f -> {
+                        in 83.6f..84.0f -> {
                             val median = 11.1f
                             if (weight < median) {
-                                (weight - median) / (weight - 10.2f)
+                                (weight - median) / (10.2f - weight)
                             } else {
-                                (weight - median) / (weight - 12.2f)
+                                (weight - median) / (12.2f - weight)
                             }
                         }
 
-                        84.5f -> {
+                        in 84.1f..84.5f -> {
                             val median = 11.3f
                             if (weight < median) {
-                                (weight - median) / (weight - 10.3f)
+                                (weight - median) / (10.3f - weight)
                             } else {
-                                (weight - median) / (weight - 12.3f)
+                                (weight - median) / (12.3f - weight)
                             }
                         }
 
-                        85.0f -> {
+                        in 84.6f..85.0f -> {
                             val median = 11.4f
                             if (weight < median) {
-                                (weight - median) / (weight - 10.4f)
+                                (weight - median) / (10.4f - weight)
                             } else {
-                                (weight - median) / (weight - 12.5f)
+                                (weight - median) / (12.5f - weight)
                             }
                         }
 
-                        85.5f -> {
+                        in 85.1f..85.5f -> {
                             val median = 11.5f
                             if (weight < median) {
-                                (weight - median) / (weight - 10.6f)
+                                (weight - median) / (10.6f - weight)
                             } else {
-                                (weight - median) / (weight - 12.6f)
+                                (weight - median) / (12.6f - weight)
                             }
                         }
 
-                        86.0f -> {
+                        in 85.6f..86.0f -> {
                             val median = 11.6f
                             if (weight < median) {
-                                (weight - median) / (weight - 10.7f)
+                                (weight - median) / (10.7f - weight)
                             } else {
-                                (weight - median) / (weight - 12.7f)
+                                (weight - median) / (12.7f - weight)
                             }
                         }
 
-                        86.5f -> {
+                        in 86.1f..86.5f -> {
                             val median = 11.8f
                             if (weight < median) {
-                                (weight - median) / (weight - 10.8f)
+                                (weight - median) / (10.8f - weight)
                             } else {
-                                (weight - median) / (weight - 12.9f)
+                                (weight - median) / (12.9f - weight)
                             }
                         }
 
-                        87.0f -> {
+                        in 86.6f..87.0f -> {
                             val median = 11.9f
                             if (weight < median) {
-                                (weight - median) / (weight - 10.9f)
+                                (weight - median) / (10.9f - weight)
                             } else {
-                                (weight - median) / (weight - 13.0f)
+                                (weight - median) / (13.0f - weight)
                             }
                         }
 
-                        87.5f -> {
+                        in 87.1f..87.5f -> {
                             val median = 12.0f
                             if (weight < median) {
-                                (weight - median) / (weight - 11.0f)
+                                (weight - median) / (11.0f - weight)
                             } else {
-                                (weight - median) / (weight - 13.2f)
+                                (weight - median) / (13.2f - weight)
                             }
                         }
 
-                        88.0f -> {
+                        in 87.6f..88.0f -> {
                             val median = 12.1f
                             if (weight < median) {
-                                (weight - median) / (weight - 11.1f)
+                                (weight - median) / (11.1f - weight)
                             } else {
-                                (weight - median) / (weight - 13.3f)
+                                (weight - median) / (13.3f - weight)
                             }
                         }
 
-                        88.5f -> {
+                        in 88.1f..88.5f -> {
                             val median = 12.3f
                             if (weight < median) {
-                                (weight - median) / (weight - 11.2f)
+                                (weight - median) / (11.2f - weight)
                             } else {
-                                (weight - median) / (weight - 13.4f)
+                                (weight - median) / (13.4f - weight)
                             }
                         }
 
-                        89.0f -> {
+                        in 88.6f..89.0f -> {
                             val median = 12.4f
                             if (weight < median) {
-                                (weight - median) / (weight - 11.4f)
+                                (weight - median) / (11.4f - weight)
                             } else {
-                                (weight - median) / (weight - 13.6f)
+                                (weight - median) / (13.6f - weight)
                             }
                         }
 
-                        89.5f -> {
+                        in 89.1f..89.5f -> {
                             val median = 12.5f
                             if (weight < median) {
-                                (weight - median) / (weight - 11.5f)
+                                (weight - median) / (11.5f - weight)
                             } else {
-                                (weight - median) / (weight - 13.7f)
+                                (weight - median) / (13.7f - weight)
                             }
                         }
 
-                        90.0f -> {
+                        in 89.6f..90.0f -> {
                             val median = 12.6f
                             if (weight < median) {
-                                (weight - median) / (weight - 11.6f)
+                                (weight - median) / (11.6f - weight)
                             } else {
-                                (weight - median) / (weight - 13.8f)
+                                (weight - median) / (13.8f - weight)
                             }
                         }
 
-                        90.5f -> {
+                        in 90.1f..90.5f -> {
                             val median = 12.8f
                             if (weight < median) {
-                                (weight - median) / (weight - 11.7f)
+                                (weight - median) / (11.7f - weight)
                             } else {
-                                (weight - median) / (weight - 14.0f)
+                                (weight - median) / (14.0f - weight)
                             }
                         }
 
-                        91.0f -> {
+                        in 90.6f..91.0f -> {
                             val median = 12.9f
                             if (weight < median) {
-                                (weight - median) / (weight - 11.8f)
+                                (weight - median) / (11.8f - weight)
                             } else {
-                                (weight - median) / (weight - 14.1f)
+                                (weight - median) / (14.1f - weight)
                             }
                         }
 
-                        91.5f -> {
+                        in 91.1f..91.5f -> {
                             val median = 13.0f
                             if (weight < median) {
-                                (weight - median) / (weight - 11.9f)
+                                (weight - median) / (11.9f - weight)
                             } else {
-                                (weight - median) / (weight - 14.3f)
+                                (weight - median) / (14.3f - weight)
                             }
                         }
 
-                        92.0f -> {
+                        in 91.6f..92.0f -> {
                             val median = 13.1f
                             if (weight < median) {
-                                (weight - median) / (weight - 12.0f)
+                                (weight - median) / (12.0f - weight)
                             } else {
-                                (weight - median) / (weight - 14.4f)
+                                (weight - median) / (14.4f - weight)
                             }
                         }
 
-                        92.5f -> {
+                        in 92.1f..92.5f -> {
                             val median = 13.3f
                             if (weight < median) {
-                                (weight - median) / (weight - 12.1f)
+                                (weight - median) / (12.1f - weight)
                             } else {
-                                (weight - median) / (weight - 14.5f)
+                                (weight - median) / (14.5f - weight)
                             }
                         }
 
-                        93.0f -> {
+                        in 92.6f..93.0f -> {
                             val median = 13.4f
                             if (weight < median) {
-                                (weight - median) / (weight - 12.3f)
+                                (weight - median) / (12.3f - weight)
                             } else {
-                                (weight - median) / (weight - 14.7f)
+                                (weight - median) / (14.7f - weight)
                             }
                         }
 
-                        93.5f -> {
+                        in 93.1f..93.5f -> {
                             val median = 13.5f
                             if (weight < median) {
-                                (weight - median) / (weight - 12.4f)
+                                (weight - median) / (12.4f - weight)
                             } else {
-                                (weight - median) / (weight - 14.8f)
+                                (weight - median) / (14.8f - weight)
                             }
                         }
 
-                        94.0f -> {
+                        in 93.6f..94.0f -> {
                             val median = 13.6f
                             if (weight < median) {
-                                (weight - median) / (weight - 12.5f)
+                                (weight - median) / (12.5f - weight)
                             } else {
-                                (weight - median) / (weight - 14.9f)
+                                (weight - median) / (14.9f - weight)
                             }
                         }
 
-                        94.5f -> {
+                        in 94.1f..94.5f -> {
                             val median = 13.8f
                             if (weight < median) {
-                                (weight - median) / (weight - 12.6f)
+                                (weight - median) / (12.6f - weight)
                             } else {
-                                (weight - median) / (weight - 15.1f)
+                                (weight - median) / (15.1f - weight)
                             }
                         }
 
-                        95.0f -> {
+                        in 94.6f..95.0f -> {
                             val median = 13.9f
                             if (weight < median) {
-                                (weight - median) / (weight - 12.7f)
+                                (weight - median) / (12.7f - weight)
                             } else {
-                                (weight - median) / (weight - 15.2f)
+                                (weight - median) / (15.2f - weight)
                             }
                         }
 
-                        95.5f -> {
+                        in 95.1f..95.5f -> {
                             val median = 14.0f
                             if (weight < median) {
-                                (weight - median) / (weight - 12.8f)
+                                (weight - median) / (12.8f - weight)
                             } else {
-                                (weight - median) / (weight - 15.4f)
+                                (weight - median) / (15.4f - weight)
                             }
                         }
 
-                        96.0f -> {
+                        in 95.6f..96.0f -> {
                             val median = 14.1f
                             if (weight < median) {
-                                (weight - median) / (weight - 12.9f)
+                                (weight - median) / (12.9f - weight)
                             } else {
-                                (weight - median) / (weight - 15.5f)
+                                (weight - median) / (15.5f - weight)
                             }
                         }
 
-                        96.5f -> {
+                        in 96.1f..96.5f -> {
                             val median = 14.3f
                             if (weight < median) {
-                                (weight - median) / (weight - 13.1f)
+                                (weight - median) / (13.1f - weight)
                             } else {
-                                (weight - median) / (weight - 15.6f)
+                                (weight - median) / (15.6f - weight)
                             }
                         }
 
-                        97.0f -> {
+                        in 96.6f..97.0f -> {
                             val median = 14.4f
                             if (weight < median) {
-                                (weight - median) / (weight - 13.2f)
+                                (weight - median) / (13.2f - weight)
                             } else {
-                                (weight - median) / (weight - 15.8f)
+                                (weight - median) / (15.8f - weight)
                             }
                         }
 
-                        97.5f -> {
+                        in 97.1f..97.5f -> {
                             val median = 14.5f
                             if (weight < median) {
-                                (weight - median) / (weight - 13.3f)
+                                (weight - median) / (13.3f - weight)
                             } else {
-                                (weight - median) / (weight - 15.9f)
+                                (weight - median) / (15.9f - weight)
                             }
                         }
 
-                        98.0f -> {
+                        in 97.6f..98.0f -> {
                             val median = 14.7f
                             if (weight < median) {
-                                (weight - median) / (weight - 13.4f)
+                                (weight - median) / (13.4f - weight)
                             } else {
-                                (weight - median) / (weight - 16.1f)
+                                (weight - median) / (16.1f - weight)
                             }
                         }
 
-                        98.5f -> {
+                        in 98.1f..98.5f -> {
                             val median = 14.8f
                             if (weight < median) {
-                                (weight - median) / (weight - 13.5f)
+                                (weight - median) / (13.5f - weight)
                             } else {
-                                (weight - median) / (weight - 16.2f)
+                                (weight - median) / (16.2f - weight)
                             }
                         }
 
-                        99.0f -> {
+                        in 98.6f..99.0f -> {
                             val median = 14.9f
                             if (weight < median) {
-                                (weight - median) / (weight - 13.7f)
+                                (weight - median) / (13.7f - weight)
                             } else {
-                                (weight - median) / (weight - 16.4f)
+                                (weight - median) / (16.4f - weight)
                             }
                         }
 
-                        99.5f -> {
+                        in 99.1f..99.5f -> {
                             val median = 15.1f
                             if (weight < median) {
-                                (weight - median) / (weight - 13.8f)
+                                (weight - median) / (13.8f - weight)
                             } else {
-                                (weight - median) / (weight - 16.5f)
+                                (weight - median) / (16.5f - weight)
                             }
                         }
 
-                        100.0f -> {
+                        in 99.6f..100.0f -> {
                             val median = 15.2f
                             if (weight < median) {
-                                (weight - median) / (weight - 13.9f)
+                                (weight - median) / (13.9f - weight)
                             } else {
-                                (weight - median) / (weight - 16.7f)
+                                (weight - median) / (16.7f - weight)
                             }
                         }
 
-                        100.5f -> {
+                        in 100.1f..100.5f -> {
                             val median = 15.4f
                             if (weight < median) {
-                                (weight - median) / (weight - 14.1f)
+                                (weight - median) / (14.1f - weight)
                             } else {
-                                (weight - median) / (weight - 16.9f)
+                                (weight - median) / (16.9f - weight)
                             }
                         }
 
-                        101.0f -> {
+                        in 100.6f..101.0f -> {
                             val median = 15.5f
                             if (weight < median) {
-                                (weight - median) / (weight - 14.2f)
+                                (weight - median) / (14.2f - weight)
                             } else {
-                                (weight - median) / (weight - 17.0f)
+                                (weight - median) / (17.0f - weight)
                             }
                         }
 
-                        101.5f -> {
+                        in 101.1f..101.5f -> {
                             val median = 15.7f
                             if (weight < median) {
-                                (weight - median) / (weight - 14.3f)
+                                (weight - median) / (14.3f - weight)
                             } else {
-                                (weight - median) / (weight - 17.2f)
+                                (weight - median) / (17.2f - weight)
                             }
                         }
 
-                        102.0f -> {
+                        in 101.6f..102.0f -> {
                             val median = 15.8f
                             if (weight < median) {
-                                (weight - median) / (weight - 14.5f)
+                                (weight - median) / (14.5f - weight)
                             } else {
-                                (weight - median) / (weight - 17.4f)
+                                (weight - median) / (17.4f - weight)
                             }
                         }
 
-                        102.5f -> {
+                        in 102.1f..102.5f -> {
                             val median = 16.0f
                             if (weight < median) {
-                                (weight - median) / (weight - 14.6f)
+                                (weight - median) / (14.6f - weight)
                             } else {
-                                (weight - median) / (weight - 17.5f)
+                                (weight - median) / (17.5f - weight)
                             }
                         }
 
-                        103.0f -> {
+                        in 102.6f..103.0f -> {
                             val median = 16.1f
                             if (weight < median) {
-                                (weight - median) / (weight - 14.7f)
+                                (weight - median) / (14.7f - weight)
                             } else {
-                                (weight - median) / (weight - 17.7f)
+                                (weight - median) / (17.7f - weight)
                             }
                         }
 
-                        103.5f -> {
+                        in 103.1f..103.5f -> {
                             val median = 16.3f
                             if (weight < median) {
-                                (weight - median) / (weight - 14.9f)
+                                (weight - median) / (14.9f - weight)
                             } else {
-                                (weight - median) / (weight - 17.9f)
+                                (weight - median) / (17.9f - weight)
                             }
                         }
 
-                        104.0f -> {
+                        in 103.6f..104.0f -> {
                             val median = 16.4f
                             if (weight < median) {
-                                (weight - median) / (weight - 15.0f)
+                                (weight - median) / (15.0f - weight)
                             } else {
-                                (weight - median) / (weight - 18.1f)
+                                (weight - median) / (18.1f - weight)
                             }
                         }
 
-                        104.5f -> {
+                        in 104.1f..104.5f -> {
                             val median = 16.6f
                             if (weight < median) {
-                                (weight - median) / (weight - 15.2f)
+                                (weight - median) / (15.2f - weight)
                             } else {
-                                (weight - median) / (weight - 18.2f)
+                                (weight - median) / (18.2f - weight)
                             }
                         }
 
-                        105.0f -> {
+                        in 104.6f..105.0f -> {
                             val median = 16.8f
                             if (weight < median) {
-                                (weight - median) / (weight - 15.3f)
+                                (weight - median) / (15.3f - weight)
                             } else {
-                                (weight - median) / (weight - 18.4f)
+                                (weight - median) / (18.4f - weight)
                             }
                         }
 
-                        105.5f -> {
+                        in 105.1f..105.5f -> {
                             val median = 16.9f
                             if (weight < median) {
-                                (weight - median) / (weight - 15.5f)
+                                (weight - median) / (15.5f - weight)
                             } else {
-                                (weight - median) / (weight - 18.6f)
+                                (weight - median) / (18.6f - weight)
                             }
                         }
 
-                        106.0f -> {
+                        in 105.6f..106.0f -> {
                             val median = 17.1f
                             if (weight < median) {
-                                (weight - median) / (weight - 15.6f)
+                                (weight - median) / (15.6f - weight)
                             } else {
-                                (weight - median) / (weight - 18.8f)
+                                (weight - median) / (18.8f - weight)
                             }
                         }
 
-                        106.5f -> {
+                        in 106.1f..106.5f -> {
                             val median = 17.3f
                             if (weight < median) {
-                                (weight - median) / (weight - 15.8f)
+                                (weight - median) / (15.8f - weight)
                             } else {
-                                (weight - median) / (weight - 19.0f)
+                                (weight - median) / (19.0f - weight)
                             }
                         }
 
-                        107.0f -> {
+                        in 106.6f..107.0f -> {
                             val median = 17.5f
                             if (weight < median) {
-                                (weight - median) / (weight - 15.9f)
+                                (weight - median) / (15.9f - weight)
                             } else {
-                                (weight - median) / (weight - 19.2f)
+                                (weight - median) / (19.2f - weight)
                             }
                         }
 
-                        107.5f -> {
+                        in 107.1f..107.5f -> {
                             val median = 17.7f
                             if (weight < median) {
-                                (weight - median) / (weight - 16.1f)
+                                (weight - median) / (16.1f - weight)
                             } else {
-                                (weight - median) / (weight - 19.4f)
+                                (weight - median) / (19.4f - weight)
                             }
                         }
 
-                        108.0f -> {
+                        in 107.6f..108.0f -> {
                             val median = 17.8f
                             if (weight < median) {
-                                (weight - median) / (weight - 16.3f)
+                                (weight - median) / (16.3f - weight)
                             } else {
-                                (weight - median) / (weight - 19.6f)
+                                (weight - median) / (19.6f - weight)
                             }
                         }
 
-                        108.5f -> {
+                        in 108.1f..108.5f -> {
                             val median = 18.0f
                             if (weight < median) {
-                                (weight - median) / (weight - 16.4f)
+                                (weight - median) / (16.4f - weight)
                             } else {
-                                (weight - median) / (weight - 19.8f)
+                                (weight - median) / (19.8f - weight)
                             }
                         }
 
-                        109.0f -> {
+                        in 108.6f..109.0f -> {
                             val median = 18.2f
                             if (weight < median) {
-                                (weight - median) / (weight - 16.6f)
+                                (weight - median) / (16.6f - weight)
                             } else {
-                                (weight - median) / (weight - 20.0f)
+                                (weight - median) / (20.0f - weight)
                             }
                         }
 
-                        109.5f -> {
+                        in 109.1f..109.5f -> {
                             val median = 18.4f
                             if (weight < median) {
-                                (weight - median) / (weight - 16.8f)
+                                (weight - median) / (16.8f - weight)
                             } else {
-                                (weight - median) / (weight - 20.3f)
+                                (weight - median) / (20.3f - weight)
                             }
                         }
 
-                        110.0f -> {
+                        in 109.6f..110.0f -> {
                             val median = 18.6f
                             if (weight < median) {
-                                (weight - median) / (weight - 17.0f)
+                                (weight - median) / (17.0f - weight)
                             } else {
-                                (weight - median) / (weight - 20.5f)
+                                (weight - median) / (20.5f - weight)
                             }
                         }
 
-                        110.5f -> {
+                        in 110.1f..110.5f -> {
                             val median = 18.8f
                             if (weight < median) {
-                                (weight - median) / (weight - 17.1f)
+                                (weight - median) / (17.1f - weight)
                             } else {
-                                (weight - median) / (weight - 20.7f)
+                                (weight - median) / (20.7f - weight)
                             }
                         }
 
-                        111.0f -> {
+                        in 110.6f..111.0f -> {
                             val median = 19.0f
                             if (weight < median) {
-                                (weight - median) / (weight - 17.3f)
+                                (weight - median) / (17.3f - weight)
                             } else {
-                                (weight - median) / (weight - 20.9f)
+                                (weight - median) / (20.9f - weight)
                             }
                         }
 
-                        111.5f -> {
+                        in 111.1f..111.5f -> {
                             val median = 19.2f
                             if (weight < median) {
-                                (weight - median) / (weight - 17.5f)
+                                (weight - median) / (17.5f - weight)
                             } else {
-                                (weight - median) / (weight - 21.2f)
+                                (weight - median) / (21.2f - weight)
                             }
                         }
 
-                        112.0f -> {
+                        in 111.6f..112.0f -> {
                             val median = 19.4f
                             if (weight < median) {
-                                (weight - median) / (weight - 17.7f)
+                                (weight - median) / (17.7f - weight)
                             } else {
-                                (weight - median) / (weight - 21.4f)
+                                (weight - median) / (21.4f - weight)
                             }
                         }
 
-                        112.5f -> {
+                        in 112.1f..112.5f -> {
                             val median = 19.6f
                             if (weight < median) {
-                                (weight - median) / (weight - 17.9f)
+                                (weight - median) / (17.9f - weight)
                             } else {
-                                (weight - median) / (weight - 21.6f)
+                                (weight - median) / (21.6f - weight)
                             }
                         }
 
-                        113.0f -> {
+                        in 112.6f..113.0f -> {
                             val median = 19.8f
                             if (weight < median) {
-                                (weight - median) / (weight - 18.0f)
+                                (weight - median) / (18.0f - weight)
                             } else {
-                                (weight - median) / (weight - 21.8f)
+                                (weight - median) / (21.8f - weight)
                             }
                         }
 
-                        113.5f -> {
+                        in 113.1f..113.5f -> {
                             val median = 20.0f
                             if (weight < median) {
-                                (weight - median) / (weight - 18.2f)
+                                (weight - median) / (18.2f - weight)
                             } else {
-                                (weight - median) / (weight - 22.1f)
+                                (weight - median) / (22.1f - weight)
                             }
                         }
 
-                        114.0f -> {
+                        in 113.6f..114.0f -> {
                             val median = 20.2f
                             if (weight < median) {
-                                (weight - median) / (weight - 18.4f)
+                                (weight - median) / (18.4f - weight)
                             } else {
-                                (weight - median) / (weight - 22.3f)
+                                (weight - median) / (22.3f - weight)
                             }
                         }
 
-                        114.5f -> {
+                        in 114.1f..114.5f -> {
                             val median = 20.5f
                             if (weight < median) {
-                                (weight - median) / (weight - 18.6f)
+                                (weight - median) / (18.6f - weight)
                             } else {
-                                (weight - median) / (weight - 22.6f)
+                                (weight - median) / (22.6f - weight)
                             }
                         }
 
-                        115.0f -> {
+                        in 114.6f..115.0f -> {
                             val median = 20.7f
                             if (weight < median) {
-                                (weight - median) / (weight - 18.8f)
+                                (weight - median) / (18.8f - weight)
                             } else {
-                                (weight - median) / (weight - 22.8f)
+                                (weight - median) / (22.8f - weight)
                             }
                         }
 
-                        115.5f -> {
+                        in 115.1f..115.5f -> {
                             val median = 20.9f
                             if (weight < median) {
-                                (weight - median) / (weight - 19.0f)
+                                (weight - median) / (19.0f - weight)
                             } else {
-                                (weight - median) / (weight - 23.0f)
+                                (weight - median) / (23.0f - weight)
                             }
                         }
 
-                        116.0f -> {
+                        in 115.6f..116.0f -> {
                             val median = 21.1f
                             if (weight < median) {
-                                (weight - median) / (weight - 19.2f)
+                                (weight - median) / (19.2f - weight)
                             } else {
-                                (weight - median) / (weight - 23.3f)
+                                (weight - median) / (23.3f - weight)
                             }
                         }
 
-                        116.5f -> {
+                        in 116.1f..116.5f -> {
                             val median = 21.3f
                             if (weight < median) {
-                                (weight - median) / (weight - 19.4f)
+                                (weight - median) / (19.4f - weight)
                             } else {
-                                (weight - median) / (weight - 23.5f)
+                                (weight - median) / (23.5f - weight)
                             }
                         }
 
-                        117.0f -> {
+                        in 116.6f..117.0f -> {
                             val median = 21.5f
                             if (weight < median) {
-                                (weight - median) / (weight - 19.6f)
+                                (weight - median) / (19.6f - weight)
                             } else {
-                                (weight - median) / (weight - 23.8f)
+                                (weight - median) / (23.8f - weight)
                             }
                         }
 
-                        117.5f -> {
+                        in 117.1f..117.5f -> {
                             val median = 21.7f
                             if (weight < median) {
-                                (weight - median) / (weight - 19.8f)
+                                (weight - median) / (19.8f - weight)
                             } else {
-                                (weight - median) / (weight - 24.0f)
+                                (weight - median) / (24.0f - weight)
                             }
                         }
 
-                        118.0f -> {
+                        in 117.6f..118.0f -> {
                             val median = 22.0f
                             if (weight < median) {
-                                (weight - median) / (weight - 19.9f)
+                                (weight - median) / (19.9f - weight)
                             } else {
-                                (weight - median) / (weight - 24.2f)
+                                (weight - median) / (24.2f - weight)
                             }
                         }
 
-                        118.5f -> {
+                        in 118.1f..118.5f -> {
                             val median = 22.2f
                             if (weight < median) {
-                                (weight - median) / (weight - 20.1f)
+                                (weight - median) / (20.1f - weight)
                             } else {
-                                (weight - median) / (weight - 24.5f)
+                                (weight - median) / (24.5f - weight)
                             }
                         }
 
-                        119.0f -> {
+                        in 118.6f..119.0f -> {
                             val median = 22.4f
                             if (weight < median) {
-                                (weight - median) / (weight - 20.3f)
+                                (weight - median) / (20.3f - weight)
                             } else {
-                                (weight - median) / (weight - 24.7f)
+                                (weight - median) / (24.7f - weight)
                             }
                         }
 
-                        119.5f -> {
+                        in 119.1f..119.5f -> {
                             val median = 22.6f
                             if (weight < median) {
-                                (weight - median) / (weight - 20.5f)
+                                (weight - median) / (20.5f - weight)
                             } else {
-                                (weight - median) / (weight - 25.0f)
+                                (weight - median) / (25.0f - weight)
                             }
                         }
 
-                        120.0f -> {
+                        in 119.6f..120.0f -> {
                             val median = 22.8f
                             if (weight < median) {
-                                (weight - median) / (weight - 20.7f)
+                                (weight - median) / (20.7f - weight)
                             } else {
-                                (weight - median) / (weight - 25.2f)
+                                (weight - median) / (25.2f - weight)
                             }
                         }
 

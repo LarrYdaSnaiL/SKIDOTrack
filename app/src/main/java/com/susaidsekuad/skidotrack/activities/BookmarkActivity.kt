@@ -67,13 +67,10 @@ class BookmarkActivity : AppCompatActivity() {
             override fun onBookmarkClicked(data: Bookmark) {
                 val saved = Firebase.firestore.collection("Users")
                     .document(FirebaseAuth.getInstance().currentUser!!.uid)
-                    .collection("Bookmark").document(data.idForum!!)
+                    .collection("Bookmark").document(data.id.toString())
                 saved.get().addOnSuccessListener {
-                    if (it.exists()) {
-                        saved.delete()
-                        adapter.notifyDataSetChanged()
-                    } else {
-                        saved.set(hashMapOf("id" to data.idForum))
+                    saved.delete().addOnSuccessListener {
+                        dataAnak.removeAt(dataAnak.indexOf(data))
                         adapter.notifyDataSetChanged()
                     }
                 }
@@ -99,9 +96,7 @@ class BookmarkActivity : AppCompatActivity() {
 
                 if (idForum.isNotEmpty()) {
                     db.collection("Forum")
-                        .whereIn("idForum", idForum)
-                        .orderBy("jam", Query.Direction.DESCENDING)
-                        .orderBy("tanggal", Query.Direction.DESCENDING)
+                        .orderBy("id", Query.Direction.DESCENDING)
                         .addSnapshotListener { value, error ->
                             if (error != null) {
                                 Log.e("Error", error.message.toString())
@@ -109,8 +104,10 @@ class BookmarkActivity : AppCompatActivity() {
                             }
 
                             for (dc in value!!.documentChanges) {
-                                if (dc.type == DocumentChange.Type.ADDED) {
-                                    dataAnak.add(dc.document.toObject(Bookmark::class.java))
+                                if (dc.document["id"].toString() in idForum) {
+                                    if (dc.type == DocumentChange.Type.ADDED) {
+                                        dataAnak.add(dc.document.toObject(Bookmark::class.java))
+                                    }
                                 }
                             }
                             adapter.notifyDataSetChanged()

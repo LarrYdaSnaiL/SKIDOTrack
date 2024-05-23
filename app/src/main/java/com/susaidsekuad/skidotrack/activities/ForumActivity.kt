@@ -96,12 +96,14 @@ class ForumActivity : AppCompatActivity() {
         Firebase.firestore.collection("Users")
             .document(FirebaseAuth.getInstance().currentUser!!.uid)
             .collection("Bookmark")
-            .document(intent.extras?.getString("idForum").toString())
-            .get().addOnSuccessListener {
-                if (intent.extras?.getString("idForum") == it.data?.get("id")?.toString()) {
-                    binding.bookmark.setImageResource(R.drawable.forum_bookmark_on)
-                } else {
-                    binding.bookmark.setImageResource(R.drawable.forum_bookmark_off)
+            .document(intent.extras?.getString("id").toString())
+            .addSnapshotListener { snapshot, _ ->
+                if (snapshot != null) {
+                    if (snapshot.exists()) {
+                        binding.bookmark.setImageResource(R.drawable.forum_bookmark_on)
+                    } else {
+                        binding.bookmark.setImageResource(R.drawable.forum_bookmark_off)
+                    }
                 }
             }
 
@@ -109,26 +111,16 @@ class ForumActivity : AppCompatActivity() {
             Firebase.firestore.collection("Users")
                 .document(FirebaseAuth.getInstance().currentUser!!.uid)
                 .collection("Bookmark")
-                .document(intent.extras?.getString("idForum").toString())
+                .document(intent.extras?.getString("id").toString())
                 .get().addOnSuccessListener {
-                    if (intent.extras?.getString("idForum") == it.data?.get("id")?.toString()) {
-                        Firebase.firestore.collection("Users")
-                            .document(FirebaseAuth.getInstance().currentUser!!.uid)
-                            .collection("Bookmark")
-                            .document(intent.extras?.getString("idForum").toString())
-                            .delete()
-                            .addOnCompleteListener {
-                                binding.bookmark.setImageResource(R.drawable.forum_bookmark_off)
-                            }
+                    if (it.exists()) {
+                        it.reference.delete()
                     } else {
-                        Firebase.firestore.collection("Users")
-                            .document(FirebaseAuth.getInstance().currentUser!!.uid)
-                            .collection("Bookmark")
-                            .document(intent.extras?.getString("idForum").toString())
-                            .set("idForum" to intent.extras?.getString("idForum").toString())
-                            .addOnCompleteListener {
-                                binding.bookmark.setImageResource(R.drawable.forum_bookmark_on)
-                            }
+                        it.reference.set(
+                            hashMapOf(
+                                "id" to intent.extras?.getString("id").toString()
+                            )
+                        )
                     }
                 }
         }

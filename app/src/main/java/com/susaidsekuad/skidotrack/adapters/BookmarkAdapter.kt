@@ -43,6 +43,7 @@ class BookmarkAdapter(
             .load(forum.fotoOrtu)
             .into(v.fotoOrtu)
 
+        v.id.text = forum.id.toString()
         v.idForum.text = forum.idForum
         v.namaOrtu.text = forum.namaOrtu
         v.jam.text = forum.jam
@@ -51,6 +52,7 @@ class BookmarkAdapter(
         Glide.with(context)
             .load(forum.fotoPesan)
             .into(v.fotoPesan)
+        v.bookmark.setImageResource(R.drawable.forum_bookmark_on)
 
         if (jkAnak != "Laki-Laki") {
             v.card.setCardBackgroundColor(ContextCompat.getColor(context, R.color.pink))
@@ -62,17 +64,6 @@ class BookmarkAdapter(
 
         v.comment.setOnClickListener {
             onItemClickCallback.onItemClicked(forumList[holder.bindingAdapterPosition])
-        }
-
-        val saved = Firebase.firestore.collection("Users")
-            .document(FirebaseAuth.getInstance().currentUser!!.uid)
-            .collection("Bookmark").document(forum.idForum!!)
-        saved.get().addOnSuccessListener {
-            if (it.exists()) {
-                v.bookmark.setImageResource(R.drawable.forum_bookmark_on)
-            } else {
-                v.bookmark.setImageResource(R.drawable.forum_bookmark_off)
-            }
         }
 
         v.bookmark.setOnClickListener {
@@ -103,6 +94,7 @@ class BookmarkAdapter(
     class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val card: CardView = itemView.findViewById(R.id.card)
 
+        val id: TextView = itemView.findViewById(R.id.id)
         val idForum: TextView = itemView.findViewById(R.id.idForum)
         val fotoOrtu: ImageView = itemView.findViewById(R.id.fotoOrtu)
         val namaOrtu: TextView = itemView.findViewById(R.id.namaOrtu)

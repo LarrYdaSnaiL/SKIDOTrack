@@ -41,6 +41,7 @@ class ForumAdapter(
             .load(forum.fotoOrtu)
             .into(v.fotoOrtu)
 
+        v.id.text = forum.id.toString()
         v.idForum.text = forum.idForum
         v.namaOrtu.text = forum.namaOrtu
         v.jam.text = forum.jam
@@ -69,7 +70,7 @@ class ForumAdapter(
                         val id = snapshot.documents[holder.bindingAdapterPosition].id
                         val saved = Firebase.firestore.collection("Users")
                             .document(FirebaseAuth.getInstance().currentUser!!.uid)
-                            .collection("Bookmark").document(id)
+                            .collection("Bookmark").document(forum.id.toString())
                         saved.get().addOnSuccessListener {
                             if (it.exists()) {
                                 v.bookmark.setImageResource(R.drawable.forum_bookmark_on)
@@ -110,6 +111,7 @@ class ForumAdapter(
     class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val card: CardView = itemView.findViewById(R.id.card)
 
+        val id: TextView = itemView.findViewById(R.id.id)
         val idForum: TextView = itemView.findViewById(R.id.idForum)
         val fotoOrtu: ImageView = itemView.findViewById(R.id.fotoOrtu)
         val namaOrtu: TextView = itemView.findViewById(R.id.namaOrtu)

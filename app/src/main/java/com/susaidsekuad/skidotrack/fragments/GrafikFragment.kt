@@ -35,6 +35,7 @@ import com.susaidsekuad.skidotrack.activities.GrafikHistoriActivity
 import com.susaidsekuad.skidotrack.databinding.DialogDataAnakBinding
 import com.susaidsekuad.skidotrack.databinding.DialogGrafikBinding
 import com.susaidsekuad.skidotrack.databinding.FragmentGrafikBinding
+import com.susaidsekuad.skidotrack.functions.calculateAge
 import com.susaidsekuad.skidotrack.functions.calculateBMIMU
 import com.susaidsekuad.skidotrack.functions.calculateBPT
 import com.susaidsekuad.skidotrack.functions.calculateBPU
@@ -158,6 +159,7 @@ class GrafikFragment : Fragment() {
                             .get().addOnSuccessListener {
                                 val jenisKelamin = it.data?.get("jenisKelamin").toString()
                                 val tanggalLahir = it.data?.get("tanggalLahir").toString()
+                                val umur = calculateAge(tanggalLahir)
                                 val id = task.size()
                                 val tanggal = bind.tanggal.text.toString()
                                 val berat = bind.beratBadan.text.toString()
@@ -177,6 +179,7 @@ class GrafikFragment : Fragment() {
                                             "tanggalLahir" to tanggalLahir,
                                             "jenisKelamin" to jenisKelamin,
                                             "jenisUkur" to rbItem,
+                                            "umur" to "${umur[0]} Tahun ${umur[1]} Bulan ${umur[2]} Hari"
                                         )
 
                                         Firebase.firestore.collection("Users")

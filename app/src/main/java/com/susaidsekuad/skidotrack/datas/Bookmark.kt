@@ -1,6 +1,7 @@
 package com.susaidsekuad.skidotrack.datas
 
 data class Bookmark(
+    val id: Int? = null,
     val idForum: String? = null,
     val fotoOrtu: String? = null,
     val namaOrtu: String? = null,
