@@ -22,6 +22,9 @@
         android:theme="@style/Theme.SKIDOTrack"
         tools:targetApi="31">
         <activity
+            android:name=".activities.GrafikHistoriActivity"
+            android:exported="false" />
+        <activity
             android:name=".activities.PengaturanAkunActivity"
             android:exported="false" />
         <activity

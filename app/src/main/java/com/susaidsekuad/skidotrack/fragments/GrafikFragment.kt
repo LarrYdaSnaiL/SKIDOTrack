@@ -2,6 +2,7 @@ package com.susaidsekuad.skidotrack.fragments
 
 import android.app.ActionBar
 import android.app.Dialog
+import android.content.Intent
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.net.Uri
@@ -30,9 +31,12 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.firestore
 import com.google.firebase.storage.storage
 import com.susaidsekuad.skidotrack.R
+import com.susaidsekuad.skidotrack.activities.GrafikHistoriActivity
 import com.susaidsekuad.skidotrack.databinding.DialogDataAnakBinding
 import com.susaidsekuad.skidotrack.databinding.DialogGrafikBinding
 import com.susaidsekuad.skidotrack.databinding.FragmentGrafikBinding
+import com.susaidsekuad.skidotrack.functions.calculateBMIMU
+import com.susaidsekuad.skidotrack.functions.calculateBPT
 import com.susaidsekuad.skidotrack.functions.calculateBPU
 import com.susaidsekuad.skidotrack.functions.calculateTPU
 import com.susaidsekuad.skidotrack.functions.totalMonths
@@ -53,6 +57,15 @@ class GrafikFragment : Fragment() {
     ): View {
         binding = FragmentGrafikBinding.inflate(inflater, container, false)
         theme()
+
+        binding.histori.setOnClickListener {
+            activity?.let {
+                val intent = Intent(it, GrafikHistoriActivity::class.java)
+                intent.putExtra("namaAnak", requireActivity().intent.extras?.getString("namaAnak"))
+                intent.putExtra("jkAnak", requireActivity().intent.extras?.getString("jkAnak"))
+                it.startActivity(intent)
+            }
+        }
 
         Firebase.firestore.collection("Users")
             .document(FirebaseAuth.getInstance().currentUser?.uid.toString())
@@ -143,6 +156,7 @@ class GrafikFragment : Fragment() {
                                 requireActivity().intent.extras?.getString("namaAnak").toString()
                             )
                             .get().addOnSuccessListener {
+                                val jenisKelamin = it.data?.get("jenisKelamin").toString()
                                 val tanggalLahir = it.data?.get("tanggalLahir").toString()
                                 val id = task.size()
                                 val tanggal = bind.tanggal.text.toString()
@@ -161,6 +175,7 @@ class GrafikFragment : Fragment() {
                                             "tinggiBadan" to tinggi,
                                             "fotoAnak" to task,
                                             "tanggalLahir" to tanggalLahir,
+                                            "jenisKelamin" to jenisKelamin,
                                             "jenisUkur" to rbItem,
                                         )
 
@@ -176,6 +191,10 @@ class GrafikFragment : Fragment() {
                                                     "Data Berhasil Diinput!",
                                                     Toast.LENGTH_SHORT
                                                 ).show()
+                                                activity?.let { act ->
+                                                    act.finish()
+                                                    act.startActivity(act.intent)
+                                                }
                                                 dialog.dismiss()
                                             }
                                     }
@@ -202,7 +221,9 @@ class GrafikFragment : Fragment() {
                                 i.toFloat(),
                                 calculateTPU(
                                     it.documents[i]["tinggiBadan"].toString().toFloat(),
-                                    it.documents[i]["tanggalLahir"].toString()
+                                    it.documents[i]["tanggalLahir"].toString(),
+                                    it.documents[i]["jenisKelamin"].toString(),
+                                    it.documents[i]["jenisUkur"].toString()
                                 )
                             )
                         )
@@ -212,27 +233,109 @@ class GrafikFragment : Fragment() {
                                 i.toFloat(),
                                 calculateBPU(
                                     it.documents[i]["beratBadan"].toString().toFloat(),
-                                    it.documents[i]["tanggalLahir"].toString()
+                                    it.documents[i]["tanggalLahir"].toString(),
+                                    it.documents[i]["jenisKelamin"].toString()
                                 )
                             )
                         )
 
-                        Log.d(
-                            "Asw", calculateBPU(
-                                it.documents[i]["beratBadan"].toString().toFloat(),
-                                it.documents[i]["tanggalLahir"].toString()
-                            ).toString()
+                        entriesBBMT.add(
+                            Entry(
+                                i.toFloat(),
+                                calculateBPT(
+                                    it.documents[i]["beratBadan"].toString().toFloat(),
+                                    it.documents[i]["tinggiBadan"].toString().toFloat(),
+                                    it.documents[i]["tanggalLahir"].toString(),
+                                    it.documents[i]["jenisKelamin"].toString()
+                                )
+                            )
+                        )
+
+                        entriesIMTMU.add(
+                            Entry(
+                                i.toFloat(),
+                                calculateBMIMU(
+                                    it.documents[i]["beratBadan"].toString().toFloat(),
+                                    it.documents[i]["tinggiBadan"].toString().toFloat(),
+                                    it.documents[i]["tanggalLahir"].toString(),
+                                    it.documents[i]["jenisKelamin"].toString(),
+                                    it.documents[i]["jenisUkur"].toString()
+                                )
+                            )
                         )
                     }
-                    val dataset = LineDataSet(entriesTMU, "Tinggi Badan menurut Umur")
-                    dataset.color = requireContext().getColor(R.color.darkBlue)
-                    dataset.valueTextColor = requireContext().getColor(R.color.lightBlue)
 
-                    val lineData = LineData(dataset)
-                    lineData.setValueTextColor(requireContext().getColor(R.color.darkBlue))
-                    lineData.setValueTextSize(12f)
-                    lineData.setDrawValues(false)
-                    lineData.setValueTextColor(requireContext().getColor(R.color.darkBlue))
+                    val datasetTMU = LineDataSet(entriesTMU, "Tinggi Badan menurut Umur")
+                    val datasetBBMU = LineDataSet(entriesBBMU, "Berat Badan menurut Umur")
+                    val datasetBBMT = LineDataSet(entriesBBMT, "Berat Badan menurut Tinggi Badan")
+                    val datasetIMTMU = LineDataSet(entriesIMTMU, "Indeks Massa Tubuh menurut Umur")
+
+                    val lineDataTMU = LineData(datasetTMU)
+                    val lineDataBBMU = LineData(datasetBBMU)
+                    val lineDataBBMT = LineData(datasetBBMT)
+                    val lineDataIMTMU = LineData(datasetIMTMU)
+
+                    if (requireActivity().intent.extras?.getString("jkAnak") == "Laki-Laki") {
+                        datasetTMU.color = requireContext().getColor(R.color.darkBlue)
+                        datasetBBMU.color = requireContext().getColor(R.color.darkBlue)
+                        datasetBBMT.color = requireContext().getColor(R.color.darkBlue)
+                        datasetIMTMU.color = requireContext().getColor(R.color.darkBlue)
+
+                        datasetTMU.valueTextColor = requireContext().getColor(R.color.lightBlue)
+                        datasetBBMU.valueTextColor = requireContext().getColor(R.color.lightBlue)
+                        datasetBBMT.valueTextColor = requireContext().getColor(R.color.lightBlue)
+                        datasetIMTMU.valueTextColor = requireContext().getColor(R.color.lightBlue)
+
+                        lineDataTMU.setValueTextColor(requireContext().getColor(R.color.darkBlue))
+                        lineDataBBMU.setValueTextColor(requireContext().getColor(R.color.darkBlue))
+                        lineDataBBMT.setValueTextColor(requireContext().getColor(R.color.darkBlue))
+                        lineDataIMTMU.setValueTextColor(requireContext().getColor(R.color.darkBlue))
+
+                        lineDataTMU.setValueTextSize(12f)
+                        lineDataBBMU.setValueTextSize(12f)
+                        lineDataBBMT.setValueTextSize(12f)
+                        lineDataIMTMU.setValueTextSize(12f)
+
+                        lineDataTMU.setDrawValues(false)
+                        lineDataBBMU.setDrawValues(false)
+                        lineDataBBMT.setDrawValues(false)
+                        lineDataIMTMU.setDrawValues(false)
+
+                        lineDataTMU.setValueTextColor(requireContext().getColor(R.color.darkBlue))
+                        lineDataBBMU.setValueTextColor(requireContext().getColor(R.color.darkBlue))
+                        lineDataBBMT.setValueTextColor(requireContext().getColor(R.color.darkBlue))
+                        lineDataIMTMU.setValueTextColor(requireContext().getColor(R.color.darkBlue))
+                    } else {
+                        datasetTMU.color = requireContext().getColor(R.color.darkPink)
+                        datasetBBMU.color = requireContext().getColor(R.color.darkPink)
+                        datasetBBMT.color = requireContext().getColor(R.color.darkPink)
+                        datasetIMTMU.color = requireContext().getColor(R.color.darkPink)
+
+                        datasetTMU.valueTextColor = requireContext().getColor(R.color.lightPink)
+                        datasetBBMU.valueTextColor = requireContext().getColor(R.color.lightPink)
+                        datasetBBMT.valueTextColor = requireContext().getColor(R.color.lightPink)
+                        datasetIMTMU.valueTextColor = requireContext().getColor(R.color.lightPink)
+
+                        lineDataTMU.setValueTextColor(requireContext().getColor(R.color.darkPink))
+                        lineDataBBMU.setValueTextColor(requireContext().getColor(R.color.darkPink))
+                        lineDataBBMT.setValueTextColor(requireContext().getColor(R.color.darkPink))
+                        lineDataIMTMU.setValueTextColor(requireContext().getColor(R.color.darkPink))
+
+                        lineDataTMU.setValueTextSize(12f)
+                        lineDataBBMU.setValueTextSize(12f)
+                        lineDataBBMT.setValueTextSize(12f)
+                        lineDataIMTMU.setValueTextSize(12f)
+
+                        lineDataTMU.setDrawValues(false)
+                        lineDataBBMU.setDrawValues(false)
+                        lineDataBBMT.setDrawValues(false)
+                        lineDataIMTMU.setDrawValues(false)
+
+                        lineDataTMU.setValueTextColor(requireContext().getColor(R.color.darkPink))
+                        lineDataBBMU.setValueTextColor(requireContext().getColor(R.color.darkPink))
+                        lineDataBBMT.setValueTextColor(requireContext().getColor(R.color.darkPink))
+                        lineDataIMTMU.setValueTextColor(requireContext().getColor(R.color.darkPink))
+                    }
 
                     //        Disable All Zoom
                     binding.chartTMU.isDoubleTapToZoomEnabled = false
@@ -256,10 +359,10 @@ class GrafikFragment : Fragment() {
                     //        Disable All X-Axis
 
                     //        Set Data on Chart
-                    binding.chartTMU.data = lineData
-                    binding.chartBBMU.data = lineData
-                    binding.chartBBMT.data = lineData
-                    binding.chartIMTMU.data = lineData
+                    binding.chartTMU.data = lineDataTMU
+                    binding.chartBBMU.data = lineDataBBMU
+                    binding.chartBBMT.data = lineDataBBMT
+                    binding.chartIMTMU.data = lineDataIMTMU
                     //        Set Data on Chart
 
                     binding.chartTMU.invalidate()
