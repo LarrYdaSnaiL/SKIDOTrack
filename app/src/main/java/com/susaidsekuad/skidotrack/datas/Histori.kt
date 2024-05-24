@@ -1,9 +1,9 @@
 package com.susaidsekuad.skidotrack.datas
 
 data class Histori(
-    val tanggal: String,
-    val fotoAnak: String,
-    val beratBadan: String,
-    val tinggiBadan: String,
-    val umur: String,
+    val tanggal: String? = null,
+    val fotoAnak: String? = null,
+    val beratBadan: String? = null,
+    val tinggiBadan: String? = null,
+    val umur: String? = null,
 )

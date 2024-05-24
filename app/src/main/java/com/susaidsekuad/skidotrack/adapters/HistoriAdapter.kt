@@ -18,25 +18,26 @@ class HistoriAdapter(
     private val context: Context,
     private val historiList: ArrayList<Histori>,
     private val jkAnak: String
-) : RecyclerView.Adapter<HistoriAdapter.ViewHolder>() {
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): HistoriAdapter.ViewHolder {
+) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
         val itemView =
             LayoutInflater.from(parent.context).inflate(R.layout.list_histori, parent, false)
         return ViewHolder(itemView)
     }
 
-    override fun onBindViewHolder(holder: HistoriAdapter.ViewHolder, position: Int) {
+    override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
         val histori = historiList[position]
+        val v = holder as ViewHolder
 
-        holder.tanggal.text = histori.tanggal
-        holder.beratBadan.text = histori.beratBadan
-        holder.tinggiBadan.text = histori.tinggiBadan
-        holder.umur.text = histori.umur
-        Glide.with(context).load(histori.fotoAnak).into(holder.fotoAnak)
+        v.tanggal.text = histori.tanggal
+        v.beratBadan.text = "${histori.beratBadan} kg"
+        v.tinggiBadan.text = "${histori.tinggiBadan} cm"
+        v.umur.text = histori.umur
+        Glide.with(context).load(histori.fotoAnak).into(v.fotoAnak)
 
         if (jkAnak != "Laki-Laki") {
-            holder.tanggal.setTextColor(getColor(context, R.color.darkPink))
-            holder.card.setCardBackgroundColor(getColor(context, R.color.pink))
+            v.tanggal.setTextColor(getColor(context, R.color.darkPink))
+            v.card.setCardBackgroundColor(getColor(context, R.color.pink))
         }
     }
 

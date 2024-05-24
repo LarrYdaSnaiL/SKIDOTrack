@@ -166,40 +166,48 @@ class GrafikFragment : Fragment() {
                                 val tinggi = bind.tinggiBadan.text.toString()
 
                                 if (tanggal.isNotEmpty() && berat.isNotEmpty() && tinggi.isNotEmpty() && value) {
-                                    val storage =
-                                        Firebase.storage.reference.child("Data Anak/${FirebaseAuth.getInstance().currentUser?.uid}/$tanggal")
-                                    storage.putFile(pUri)
-                                    storage.downloadUrl.addOnSuccessListener { task ->
-                                        val data = hashMapOf(
-                                            "id" to id,
-                                            "tanggal" to tanggal,
-                                            "beratBadan" to berat,
-                                            "tinggiBadan" to tinggi,
-                                            "fotoAnak" to task,
-                                            "tanggalLahir" to tanggalLahir,
-                                            "jenisKelamin" to jenisKelamin,
-                                            "jenisUkur" to rbItem,
-                                            "umur" to "${umur[0]} Tahun ${umur[1]} Bulan ${umur[2]} Hari"
-                                        )
+                                    bind.btnAdd.isEnabled = false
+                                    val storage = Firebase.storage.reference.child(
+                                        "Foto/${FirebaseAuth.getInstance().currentUser?.uid}/Foto Anak/${
+                                            requireActivity().intent.extras?.getString(
+                                                "namaAnak"
+                                            ).toString()
+                                        }/Data Anak/$tanggal"
+                                    )
+                                    storage.putFile(pUri).addOnSuccessListener {
+                                        storage.downloadUrl.addOnSuccessListener { task ->
+                                            val data = hashMapOf(
+                                                "id" to id,
+                                                "tanggal" to tanggal,
+                                                "beratBadan" to berat,
+                                                "tinggiBadan" to tinggi,
+                                                "fotoAnak" to task,
+                                                "jenisKelamin" to jenisKelamin,
+                                                "tanggalLahir" to tanggalLahir,
+                                                "jenisUkur" to rbItem,
+                                                "umur" to "${umur[0]} Tahun ${umur[1]} Bulan ${umur[2]} Hari"
+                                            )
 
-                                        Firebase.firestore.collection("Users")
-                                            .document(FirebaseAuth.getInstance().currentUser?.uid.toString())
-                                            .collection("DataAnak").document(
-                                                requireActivity().intent.extras?.getString("namaAnak")
-                                                    .toString()
-                                            ).collection("DataMingguan").document(tanggal).set(data)
-                                            .addOnCompleteListener {
-                                                Toast.makeText(
-                                                    context,
-                                                    "Data Berhasil Diinput!",
-                                                    Toast.LENGTH_SHORT
-                                                ).show()
-                                                activity?.let { act ->
-                                                    act.finish()
-                                                    act.startActivity(act.intent)
+                                            Firebase.firestore.collection("Users")
+                                                .document(FirebaseAuth.getInstance().currentUser?.uid.toString())
+                                                .collection("DataAnak").document(
+                                                    requireActivity().intent.extras?.getString("namaAnak")
+                                                        .toString()
+                                                ).collection("DataMingguan").document(tanggal)
+                                                .set(data)
+                                                .addOnCompleteListener {
+                                                    Toast.makeText(
+                                                        context,
+                                                        "Data Berhasil Diinput!",
+                                                        Toast.LENGTH_SHORT
+                                                    ).show()
+                                                    activity?.let { act ->
+                                                        act.finish()
+                                                        act.startActivity(act.intent)
+                                                    }
+                                                    dialog.dismiss()
                                                 }
-                                                dialog.dismiss()
-                                            }
+                                        }
                                     }
                                 }
                             }
