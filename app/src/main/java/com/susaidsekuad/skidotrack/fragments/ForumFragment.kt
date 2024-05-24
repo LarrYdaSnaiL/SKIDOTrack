@@ -118,11 +118,6 @@ class ForumFragment : Fragment() {
         return binding.root
     }
 
-    override fun onResume() {
-        super.onResume()
-        adapter.notifyDataSetChanged()
-    }
-
     @SuppressLint("NotifyDataSetChanged")
     private fun eventChangeListener() {
         dataAnak.clear()

@@ -113,7 +113,9 @@ class AddForumActivity : AppCompatActivity() {
                                     "jam" to currentTime.format(formatterTime)
                                 )
                                 db.collection("Forum").document(forumId).set(data)
-                                finish()
+                                    .addOnCompleteListener {
+                                        finish()
+                                    }
                             }
                         }
                     } else {
@@ -150,7 +152,9 @@ class AddForumActivity : AppCompatActivity() {
                                     "jam" to currentTime.format(formatterTime)
                                 )
                                 db.collection("Forum").document(forumId).set(data)
-                                finish()
+                                    .addOnCompleteListener {
+                                        finish()
+                                    }
                             }
                         }
                     } else {
