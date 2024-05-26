@@ -40,6 +40,10 @@ import com.susaidsekuad.skidotrack.functions.calculateBMIMU
 import com.susaidsekuad.skidotrack.functions.calculateBPT
 import com.susaidsekuad.skidotrack.functions.calculateBPU
 import com.susaidsekuad.skidotrack.functions.calculateTPU
+import com.susaidsekuad.skidotrack.functions.rangeBPT
+import com.susaidsekuad.skidotrack.functions.rangeBPU
+import com.susaidsekuad.skidotrack.functions.rangeIMTPU
+import com.susaidsekuad.skidotrack.functions.rangeTPU
 import com.susaidsekuad.skidotrack.functions.totalMonths
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
@@ -227,52 +231,83 @@ class GrafikFragment : Fragment() {
                     val entriesIMTMU = ArrayList<Entry>()
 
                     for (i in 0..<it.size()) {
+                        val valueTMU = calculateTPU(
+                            it.documents[i]["tinggiBadan"].toString().toFloat(),
+                            it.documents[i]["tanggalLahir"].toString(),
+                            it.documents[i]["jenisKelamin"].toString(),
+                            it.documents[i]["jenisUkur"].toString()
+                        )
+                        val valueBBMU = calculateBPU(
+                            it.documents[i]["beratBadan"].toString().toFloat(),
+                            it.documents[i]["tanggalLahir"].toString(),
+                            it.documents[i]["jenisKelamin"].toString()
+                        )
+                        val valueBBMT = calculateBPT(
+                            it.documents[i]["beratBadan"].toString().toFloat(),
+                            it.documents[i]["tinggiBadan"].toString().toFloat(),
+                            it.documents[i]["tanggalLahir"].toString(),
+                            it.documents[i]["jenisKelamin"].toString()
+                        )
+                        val valueIMTMU = calculateBMIMU(
+                            it.documents[i]["beratBadan"].toString().toFloat(),
+                            it.documents[i]["tinggiBadan"].toString().toFloat(),
+                            it.documents[i]["tanggalLahir"].toString(),
+                            it.documents[i]["jenisKelamin"].toString(),
+                            it.documents[i]["jenisUkur"].toString()
+                        )
+
                         entriesTMU.add(
                             Entry(
                                 i.toFloat(),
-                                calculateTPU(
-                                    it.documents[i]["tinggiBadan"].toString().toFloat(),
-                                    it.documents[i]["tanggalLahir"].toString(),
-                                    it.documents[i]["jenisKelamin"].toString(),
-                                    it.documents[i]["jenisUkur"].toString()
-                                )
+                                valueTMU
                             )
                         )
 
                         entriesBBMU.add(
                             Entry(
                                 i.toFloat(),
-                                calculateBPU(
-                                    it.documents[i]["beratBadan"].toString().toFloat(),
-                                    it.documents[i]["tanggalLahir"].toString(),
-                                    it.documents[i]["jenisKelamin"].toString()
-                                )
+                                valueBBMU
                             )
                         )
 
                         entriesBBMT.add(
                             Entry(
                                 i.toFloat(),
-                                calculateBPT(
-                                    it.documents[i]["beratBadan"].toString().toFloat(),
-                                    it.documents[i]["tinggiBadan"].toString().toFloat(),
-                                    it.documents[i]["tanggalLahir"].toString(),
-                                    it.documents[i]["jenisKelamin"].toString()
-                                )
+                                valueBBMT
                             )
                         )
 
                         entriesIMTMU.add(
                             Entry(
                                 i.toFloat(),
-                                calculateBMIMU(
-                                    it.documents[i]["beratBadan"].toString().toFloat(),
-                                    it.documents[i]["tinggiBadan"].toString().toFloat(),
-                                    it.documents[i]["tanggalLahir"].toString(),
-                                    it.documents[i]["jenisKelamin"].toString(),
-                                    it.documents[i]["jenisUkur"].toString()
-                                )
+                                valueIMTMU
                             )
+                        )
+
+                        binding.tvTMU.text = rangeTPU(
+                            valueTMU,
+                            it.documents[i]["tanggalLahir"].toString(),
+                            it.documents[i]["jenisKelamin"].toString(),
+                            it.documents[i]["jenisUkur"].toString()
+                        )
+
+                        binding.tvBBMU.text = rangeBPU(
+                            valueBBMU,
+                            it.documents[i]["tanggalLahir"].toString(),
+                            it.documents[i]["jenisKelamin"].toString()
+                        )
+
+                        binding.tvBBMT.text = rangeBPT(
+                            valueBBMT,
+                            it.documents[i]["tinggiBadan"].toString().toFloat(),
+                            it.documents[i]["tanggalLahir"].toString(),
+                            it.documents[i]["jenisKelamin"].toString()
+                        )
+
+                        binding.tvIMTMU.text = rangeIMTPU(
+                            valueIMTMU,
+                            it.documents[i]["tanggalLahir"].toString(),
+                            it.documents[i]["jenisKelamin"].toString(),
                         )
                     }
 
