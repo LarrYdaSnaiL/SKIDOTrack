@@ -20,6 +20,10 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.bumptech.glide.Glide
 import com.google.firebase.Firebase
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.database.DataSnapshot
+import com.google.firebase.database.DatabaseError
+import com.google.firebase.database.ValueEventListener
+import com.google.firebase.database.database
 import com.google.firebase.firestore.DocumentChange
 import com.google.firebase.firestore.Query
 import com.google.firebase.firestore.firestore
@@ -35,6 +39,7 @@ class ForumActivity : AppCompatActivity() {
 
     private var db = Firebase.firestore
     private var str = Firebase.storage.reference
+    private var dbRef = Firebase.database.reference
 
     private lateinit var pUri: Uri
     private var value = false
@@ -69,7 +74,7 @@ class ForumActivity : AppCompatActivity() {
         )
 
         binding.recyclerView.adapter = adapter
-        eventChangeListener()
+        onRealtimeDatabase()
 
         adapter.setOnClickCallback(object : CommentAdapter.OnItemClickCallback {
             override fun onItemClicked(data: Comment) {
@@ -93,52 +98,61 @@ class ForumActivity : AppCompatActivity() {
             finish()
         }
 
-        Firebase.firestore.collection("Users")
-            .document(FirebaseAuth.getInstance().currentUser!!.uid)
-            .collection("Bookmark")
-            .document(intent.extras?.getString("id").toString())
-            .addSnapshotListener { snapshot, _ ->
-                if (snapshot != null) {
-                    if (snapshot.exists()) {
-                        binding.bookmark.setImageResource(R.drawable.forum_bookmark_on)
-                    } else {
-                        binding.bookmark.setImageResource(R.drawable.forum_bookmark_off)
-                    }
-                }
+        var saved = dbRef.child("Forum")
+            .child(intent.extras?.getString("idForum").toString())
+            .child("BookmarkedBy")
+            .child(FirebaseAuth.getInstance().currentUser!!.uid)
+
+        saved.get().addOnSuccessListener {
+            if (it.exists()) {
+                binding.bookmark.setImageResource(R.drawable.forum_bookmark_on)
+            } else {
+                binding.bookmark.setImageResource(R.drawable.forum_bookmark_off)
             }
+        }
 
         binding.bookmark.setOnClickListener {
             Firebase.firestore.collection("Users")
-                .document(FirebaseAuth.getInstance().currentUser!!.uid)
-                .collection("Bookmark")
-                .document(intent.extras?.getString("id").toString())
-                .get().addOnSuccessListener {
-                    if (it.exists()) {
-                        it.reference.delete()
-                    } else {
-                        it.reference.set(
-                            hashMapOf(
-                                "id" to intent.extras?.getString("id").toString()
-                            )
+            saved = dbRef.child("Forum")
+                .child(intent.extras?.getString("idForum").toString())
+                .child("BookmarkedBy")
+                .child(FirebaseAuth.getInstance().currentUser!!.uid)
+            saved.get().addOnSuccessListener {
+                if (it.exists()) {
+                    saved.removeValue().addOnSuccessListener {
+                        binding.bookmark.setImageResource(R.drawable.forum_bookmark_off)
+                    }
+                } else {
+                    saved.setValue(
+                        hashMapOf(
+                            "id" to FirebaseAuth.getInstance().currentUser!!.uid
                         )
+                    ).addOnSuccessListener {
+                        binding.bookmark.setImageResource(R.drawable.forum_bookmark_on)
                     }
                 }
+            }
         }
 
-        val ref = Firebase.firestore.collection("Forum")
-            .document(intent.extras?.getString("idForum").toString())
-            .get()
+        dbRef.child("Forum/${intent.extras?.getString("idForum")}")
+            .get().addOnSuccessListener {
+                binding.namaOrtu.text = it.child("namaOrtu").value.toString()
+                binding.jam.text = it.child("jam").value.toString()
+                binding.tanggal.text = it.child("tanggal").value.toString()
+                binding.isiPesan.text = it.child("isiPesan").value.toString()
 
-        ref.addOnSuccessListener {
-            Glide.with(this).load(it.data?.get("fotoOrtu").toString()).into(binding.fotoOrtu)
-            binding.namaOrtu.text = it.data?.get("namaOrtu").toString()
+                Glide.with(this)
+                    .load(it.child("fotoOrtu").value.toString())
+                    .into(binding.fotoOrtu)
 
-            binding.jam.text = it.data?.get("jam").toString()
-            binding.tanggal.text = it.data?.get("tanggal").toString()
-
-            binding.isiPesan.text = it.data?.get("isiPesan").toString()
-            Glide.with(this).load(it.data?.get("fotoPesan").toString()).into(binding.fotoPesan)
-        }
+                if (it.child("fotoPesan").exists()) {
+                    Glide.with(this)
+                        .load(it.child("fotoPesan").value.toString())
+                        .into(binding.fotoPesan)
+                } else {
+                    binding.fotoPesan.visibility = View.GONE
+                }
+            }
 
         binding.comment.setOnClickListener {
             reply = false
@@ -163,6 +177,7 @@ class ForumActivity : AppCompatActivity() {
         }
 
         binding.btnSend.setOnClickListener {
+            hideKeyboard()
             binding.btnSend.isEnabled = false
             if (reply) {
                 replyComment()
@@ -175,25 +190,21 @@ class ForumActivity : AppCompatActivity() {
     @SuppressLint("NotifyDataSetChanged")
     @RequiresApi(Build.VERSION_CODES.O)
     private fun replyComment() {
-
-        val repliedIdTask = Firebase.firestore.collection("Forum")
-            .document(intent.extras?.getString("idForum").toString())
-            .collection("Comment")
-            .document(id.toString())
-            .get()
+        val repliedIdTask = Firebase.database.reference.child("Forum")
+            .child(intent.extras?.getString("idForum").toString())
+            .child("Comments")
+            .child(id.toString())
 
         val namaOrtuTask = Firebase.firestore.collection("Users")
             .document(FirebaseAuth.getInstance().currentUser!!.uid)
-            .get()
 
         val fotoOrtuTask = Firebase.firestore.collection("Users")
             .document(FirebaseAuth.getInstance().currentUser!!.uid)
-            .get()
 
-        repliedIdTask.addOnSuccessListener { rep ->
-            namaOrtuTask.addOnSuccessListener { nama ->
-                fotoOrtuTask.addOnSuccessListener { foto ->
-                    val repliedId = rep.data?.get("namaOrtu").toString()
+        repliedIdTask.get().addOnSuccessListener { rep ->
+            namaOrtuTask.get().addOnSuccessListener { nama ->
+                fotoOrtuTask.get().addOnSuccessListener { foto ->
+                    val repliedName = rep.child("namaOrtu").value.toString()
                     val namaOrtu = nama.data?.get("namaLengkap").toString()
                     val fotoOrtu = foto.data?.get("fotoOrtu").toString()
 
@@ -215,23 +226,21 @@ class ForumActivity : AppCompatActivity() {
                             "fotoComment" to null,
                             "tanggal" to currentDate.format(formatterDate),
                             "jam" to currentTime.format(formatterTime),
-                            "repliedName" to repliedId,
+                            "repliedName" to repliedName,
                         )
-                        Firebase.firestore.collection("Forum")
-                            .document(intent.extras?.getString("idForum").toString())
-                            .collection("Comment")
-                            .document(idComment)
-                            .set(data)
+                        Firebase.database.reference.child("Forum")
+                            .child(intent.extras?.getString("idForum").toString())
+                            .child("Comments")
+                            .child(idComment)
+                            .setValue(data)
                             .addOnCompleteListener {
-                                binding.inpComment.visibility = View.GONE
                                 binding.message.text.clear()
 
-                                adapter.notifyDataSetChanged()
-
-                                hideKeyboard()
+                                binding.inpComment.visibility = View.GONE
                                 binding.fotoReply.visibility = View.GONE
                                 binding.inpComment.visibility = View.GONE
                                 binding.btnSend.isEnabled = true
+                                adapter.notifyDataSetChanged()
                             }
                     } else if (comment.isNotEmpty() && value) {
                         val storage = str.child(
@@ -247,23 +256,21 @@ class ForumActivity : AppCompatActivity() {
                                     "fotoComment" to task.result.toString(),
                                     "tanggal" to currentDate.format(formatterDate),
                                     "jam" to currentTime.format(formatterTime),
-                                    "repliedId" to repliedId,
+                                    "repliedName" to repliedName,
                                 )
-                                Firebase.firestore.collection("Forum")
-                                    .document(intent.extras?.getString("idForum").toString())
-                                    .collection("Comment")
-                                    .document(idComment)
-                                    .set(data)
+                                Firebase.database.reference.child("Forum")
+                                    .child(intent.extras?.getString("idForum").toString())
+                                    .child("Comments")
+                                    .child(idComment)
+                                    .setValue(data)
                                     .addOnCompleteListener {
-                                        binding.inpComment.visibility = View.GONE
                                         binding.message.text.clear()
 
-                                        adapter.notifyDataSetChanged()
-
-                                        hideKeyboard()
+                                        binding.inpComment.visibility = View.GONE
                                         binding.fotoReply.visibility = View.GONE
                                         binding.inpComment.visibility = View.GONE
                                         binding.btnSend.isEnabled = true
+                                        adapter.notifyDataSetChanged()
                                     }
                             }
                         }
@@ -278,22 +285,19 @@ class ForumActivity : AppCompatActivity() {
     @SuppressLint("NotifyDataSetChanged")
     @RequiresApi(Build.VERSION_CODES.O)
     private fun sendComment() {
-        val repliedIdTask = Firebase.firestore.collection("Forum")
-            .document(intent.extras?.getString("idForum").toString())
-            .get()
+        val repliedIdTask = Firebase.database.reference.child("Forum")
+            .child(intent.extras?.getString("idForum").toString())
 
         val namaOrtuTask = Firebase.firestore.collection("Users")
             .document(FirebaseAuth.getInstance().currentUser!!.uid)
-            .get()
 
         val fotoOrtuTask = Firebase.firestore.collection("Users")
             .document(FirebaseAuth.getInstance().currentUser!!.uid)
-            .get()
 
-        repliedIdTask.addOnSuccessListener { rep ->
-            namaOrtuTask.addOnSuccessListener { nama ->
-                fotoOrtuTask.addOnSuccessListener { foto ->
-                    val repliedId = rep.data?.get("namaOrtu").toString()
+        repliedIdTask.get().addOnSuccessListener { rep ->
+            namaOrtuTask.get().addOnSuccessListener { nama ->
+                fotoOrtuTask.get().addOnSuccessListener { foto ->
+                    val repliedName = rep.child("namaOrtu").value.toString()
                     val namaOrtu = nama.data?.get("namaLengkap").toString()
                     val fotoOrtu = foto.data?.get("fotoOrtu").toString()
 
@@ -306,73 +310,190 @@ class ForumActivity : AppCompatActivity() {
                     val currentDate = java.time.LocalDate.now()
                     val formatterDate = java.time.format.DateTimeFormatter.ofPattern("dd MMMM yyyy")
 
-                    if (comment.isNotEmpty() && !value) {
-                        val data = hashMapOf(
-                            "idComment" to idComment,
-                            "namaOrtu" to namaOrtu,
-                            "fotoOrtu" to fotoOrtu,
-                            "isiComment" to comment,
-                            "fotoComment" to null,
-                            "tanggal" to currentDate.format(formatterDate),
-                            "jam" to currentTime.format(formatterTime),
-                            "repliedName" to repliedId,
-                        )
-                        Firebase.firestore.collection("Forum")
-                            .document(intent.extras?.getString("idForum").toString())
-                            .collection("Comment")
-                            .document(idComment)
-                            .set(data)
-                            .addOnCompleteListener {
-                                binding.inpComment.visibility = View.GONE
-                                binding.message.text.clear()
+                    Firebase.database.reference.child("Forum")
+                        .child(intent.extras?.getString("idForum").toString())
+                        .child("Comments")
+                        .addListenerForSingleValueEvent(object : ValueEventListener {
+                            override fun onDataChange(snapshot: DataSnapshot) {
+                                if (snapshot.exists()) {
+                                    val id = snapshot.childrenCount.toInt()
 
-                                adapter.notifyDataSetChanged()
+                                    if (comment.isNotEmpty() && !value) {
+                                        val data = hashMapOf(
+                                            "id" to id,
+                                            "idComment" to idComment,
+                                            "namaOrtu" to namaOrtu,
+                                            "fotoOrtu" to fotoOrtu,
+                                            "isiComment" to comment,
+                                            "fotoComment" to null,
+                                            "tanggal" to currentDate.format(formatterDate),
+                                            "jam" to currentTime.format(formatterTime),
+                                            "repliedName" to repliedName,
+                                        )
+                                        Firebase.database.reference.child("Forum")
+                                            .child(intent.extras?.getString("idForum").toString())
+                                            .child("Comments")
+                                            .child(idComment)
+                                            .setValue(data)
+                                            .addOnCompleteListener {
+                                                binding.message.text.clear()
 
-                                hideKeyboard()
-                                binding.fotoReply.visibility = View.GONE
-                                binding.inpComment.visibility = View.GONE
-                                binding.btnSend.isEnabled = true
-                            }
-                    } else if (comment.isNotEmpty() && value) {
-                        val storage = str.child(
-                            "Forum/${intent.extras?.getString("idForum")}/Comment/$namaFile"
-                        )
-                        storage.putFile(pUri).addOnCompleteListener {
-                            storage.downloadUrl.addOnCompleteListener { task ->
-                                val data = hashMapOf(
-                                    "idComment" to idComment,
-                                    "namaOrtu" to namaOrtu,
-                                    "fotoOrtu" to fotoOrtu,
-                                    "isiComment" to comment,
-                                    "fotoComment" to task.result.toString(),
-                                    "tanggal" to currentDate.format(formatterDate),
-                                    "jam" to currentTime.format(formatterTime),
-                                    "repliedId" to repliedId,
-                                )
-                                Firebase.firestore.collection("Forum")
-                                    .document(intent.extras?.getString("idForum").toString())
-                                    .collection("Comment")
-                                    .document(idComment)
-                                    .set(data)
-                                    .addOnCompleteListener {
-                                        binding.inpComment.visibility = View.GONE
-                                        binding.message.text.clear()
+                                                binding.inpComment.visibility = View.GONE
+                                                binding.fotoReply.visibility = View.GONE
+                                                binding.inpComment.visibility = View.GONE
+                                                binding.btnSend.isEnabled = true
+                                                adapter.notifyDataSetChanged()
+                                            }
+                                    } else if (comment.isNotEmpty() && value) {
+                                        val storage = str.child(
+                                            "Forum/${intent.extras?.getString("idForum")}/Comment/$namaFile"
+                                        )
+                                        storage.putFile(pUri).addOnCompleteListener {
+                                            storage.downloadUrl.addOnCompleteListener { task ->
+                                                val data = hashMapOf(
+                                                    "id" to id,
+                                                    "idComment" to idComment,
+                                                    "namaOrtu" to namaOrtu,
+                                                    "fotoOrtu" to fotoOrtu,
+                                                    "isiComment" to comment,
+                                                    "fotoComment" to task.result.toString(),
+                                                    "tanggal" to currentDate.format(formatterDate),
+                                                    "jam" to currentTime.format(formatterTime),
+                                                    "repliedName" to repliedName,
+                                                )
+                                                Firebase.database.reference.child("Forum")
+                                                    .child(
+                                                        intent.extras?.getString("idForum")
+                                                            .toString()
+                                                    )
+                                                    .child("Comments")
+                                                    .child(idComment)
+                                                    .setValue(data)
+                                                    .addOnCompleteListener {
+                                                        binding.message.text.clear()
 
-                                        adapter.notifyDataSetChanged()
-
-                                        hideKeyboard()
-                                        binding.fotoReply.visibility = View.GONE
-                                        binding.inpComment.visibility = View.GONE
-                                        binding.btnSend.isEnabled = true
+                                                        binding.inpComment.visibility = View.GONE
+                                                        binding.fotoReply.visibility = View.GONE
+                                                        binding.inpComment.visibility = View.GONE
+                                                        binding.btnSend.isEnabled = true
+                                                        adapter.notifyDataSetChanged()
+                                                    }
+                                            }
+                                        }
+                                    } else {
+                                        Toast.makeText(
+                                            applicationContext,
+                                            "Pesan Tidak Boleh Kosong!",
+                                            Toast.LENGTH_SHORT
+                                        ).show()
                                     }
+                                } else {
+                                    if (comment.isNotEmpty() && !value) {
+                                        val data = hashMapOf(
+                                            "id" to 0,
+                                            "idComment" to idComment,
+                                            "namaOrtu" to namaOrtu,
+                                            "fotoOrtu" to fotoOrtu,
+                                            "isiComment" to comment,
+                                            "fotoComment" to null,
+                                            "tanggal" to currentDate.format(formatterDate),
+                                            "jam" to currentTime.format(formatterTime),
+                                            "repliedName" to repliedName,
+                                        )
+                                        Firebase.database.reference.child("Forum")
+                                            .child(intent.extras?.getString("idForum").toString())
+                                            .child("Comments")
+                                            .child(idComment)
+                                            .setValue(data)
+                                            .addOnCompleteListener {
+                                                binding.message.text.clear()
+
+                                                binding.inpComment.visibility = View.GONE
+                                                binding.fotoReply.visibility = View.GONE
+                                                binding.inpComment.visibility = View.GONE
+                                                binding.btnSend.isEnabled = true
+                                                adapter.notifyDataSetChanged()
+                                            }
+                                    } else if (comment.isNotEmpty() && value) {
+                                        val storage = str.child(
+                                            "Forum/${intent.extras?.getString("idForum")}/Comment/$namaFile"
+                                        )
+                                        storage.putFile(pUri).addOnCompleteListener {
+                                            storage.downloadUrl.addOnCompleteListener { task ->
+                                                val data = hashMapOf(
+                                                    "id" to 0,
+                                                    "idComment" to idComment,
+                                                    "namaOrtu" to namaOrtu,
+                                                    "fotoOrtu" to fotoOrtu,
+                                                    "isiComment" to comment,
+                                                    "fotoComment" to task.result.toString(),
+                                                    "tanggal" to currentDate.format(formatterDate),
+                                                    "jam" to currentTime.format(formatterTime),
+                                                    "repliedName" to repliedName,
+                                                )
+                                                Firebase.database.reference.child("Forum")
+                                                    .child(
+                                                        intent.extras?.getString("idForum")
+                                                            .toString()
+                                                    )
+                                                    .child("Comments")
+                                                    .child(idComment)
+                                                    .setValue(data)
+                                                    .addOnCompleteListener {
+                                                        binding.message.text.clear()
+
+                                                        binding.inpComment.visibility = View.GONE
+                                                        binding.fotoReply.visibility = View.GONE
+                                                        binding.inpComment.visibility = View.GONE
+                                                        binding.btnSend.isEnabled = true
+                                                        adapter.notifyDataSetChanged()
+                                                    }
+                                            }
+                                        }
+                                    } else {
+                                        Toast.makeText(
+                                            applicationContext,
+                                            "Pesan Tidak Boleh Kosong!",
+                                            Toast.LENGTH_SHORT
+                                        ).show()
+                                    }
+                                }
                             }
-                        }
-                    } else {
-                        Toast.makeText(this, "Isi Pesan Terlebih Dahulu", Toast.LENGTH_SHORT).show()
-                    }
+
+                            override fun onCancelled(error: DatabaseError) {
+                                Log.e("DataAnak", "Error: ${error.message}")
+                            }
+
+                        })
                 }
             }
         }
+    }
+
+    @SuppressLint("NotifyDataSetChanged")
+    private fun onRealtimeDatabase() {
+        dbRef.child("Forum")
+            .child(intent.extras?.getString("idForum").toString())
+            .child("Comments")
+            .orderByChild("id")
+            .addValueEventListener(object : ValueEventListener {
+                override fun onDataChange(snapshot: DataSnapshot) {
+                    if (snapshot.exists()) {
+                        data.clear()
+                        for (postSnapshot in snapshot.children) {
+                            val message = postSnapshot.getValue(Comment::class.java)
+                            if (message != null) {
+                                data.add(message)
+                            }
+                        }
+                        adapter.notifyDataSetChanged()
+                    }
+                }
+
+                override fun onCancelled(error: DatabaseError) {
+                    Log.e("DataAnak", "Error: ${error.message}")
+                }
+            })
     }
 
     @SuppressLint("NotifyDataSetChanged")

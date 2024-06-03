@@ -118,10 +118,9 @@
             android:layout_below="@id/tinggiBadan"
             android:layout_marginStart="20dp"
             android:layout_marginEnd="20dp"
-            android:layout_marginBottom="10dp"
             android:fontFamily="@font/poppinssemibold"
             android:includeFontPadding="false"
-            android:text="Jenis Kelamin"
+            android:text="Jenis Pengukuran"
             android:textColor="@color/darkBlue"
             android:textSize="14sp" />
 

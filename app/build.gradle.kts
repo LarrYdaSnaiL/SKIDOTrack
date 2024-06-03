@@ -1,3 +1,7 @@
+import com.android.build.api.variant.BuildConfigField
+import com.android.build.gradle.internal.generators.BuildConfigData
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.androidApplication)
     alias(libs.plugins.jetbrainsKotlinAndroid)
@@ -5,6 +9,17 @@ plugins {
 }
 
 android {
+    val properties = Properties()
+    properties.load(project.rootProject.file("local.properties").inputStream())
+
+    signingConfigs {
+        create("release") {
+            storeFile = file(BuildConfigField("String", "storeFile", "\"${properties["storeFile"]}\"").value)
+            storePassword = BuildConfigField("String", "storeFile", "\"${properties["storePassword"]}\"").value
+            keyAlias = BuildConfigField("String", "storeFile", "\"${properties["keyAlias"]}\"").value
+            keyPassword = BuildConfigField("String", "storeFile", "\"${properties["keyPassword"]}\"").value
+        }
+    }
     namespace = "com.susaidsekuad.skidotrack"
     compileSdk = 34
 
@@ -12,7 +27,7 @@ android {
         applicationId = "com.susaidsekuad.skidotrack"
         minSdk = 24
         targetSdk = 34
-        versionCode = 1
+        versionCode = 5
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -28,6 +43,7 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            signingConfig = signingConfigs.getByName("release")
         }
     }
     compileOptions {
@@ -40,6 +56,7 @@ android {
     buildFeatures {
         compose = true
         viewBinding = true
+        buildConfig = true
     }
     composeOptions {
         kotlinCompilerExtensionVersion = "1.5.1"

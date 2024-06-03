@@ -69,6 +69,7 @@
             android:padding="10dp"
             android:textColor="@color/darkBlue"
             android:textColorHint="@color/darkBlue"
+            android:inputType="textMultiLine"
             android:textSize="14sp" />
 
         <com.google.android.material.imageview.ShapeableImageView

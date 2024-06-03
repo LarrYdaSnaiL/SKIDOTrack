@@ -42,19 +42,19 @@ class HomeActivity : AppCompatActivity() {
             .collection("DataAnak")
             .document(intent.extras?.getString("namaAnak").toString())
             .get().addOnSuccessListener {
-
                 Glide.with(this)
                     .load(it.data?.get("fotoAnak").toString())
                     .into(binding.foto)
-
                 binding.namaAnak.text = it.data?.get("namaLengkap").toString()
 
                 val tanggalLahir = it.data?.get("tanggalLahir").toString()
                 val umur = calculateAge(tanggalLahir)
-
                 binding.tahunAnak.text = "${umur[0]} Tahun"
                 binding.bulanAnak.text = "${umur[1]} Bulan"
                 binding.hariAnak.text = "${umur[2]} Hari"
+            }
+            .addOnFailureListener { exception ->
+                Log.w("SKiRROR", "Error getting documents: ", exception)
             }
 
         binding.botnav.setOnTabSelectListener(object : AnimatedBottomBar.OnTabSelectListener {

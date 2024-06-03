@@ -5,6 +5,7 @@ import android.app.ActionBar
 import android.app.Activity
 import android.app.DatePickerDialog
 import android.app.Dialog
+import android.content.ContentValues.TAG
 import android.content.Context
 import android.content.Intent
 import android.graphics.Color
@@ -19,17 +20,13 @@ import android.view.inputmethod.InputMethodManager
 import android.widget.RadioButton
 import android.widget.RadioGroup
 import android.widget.Toast
-import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.RequiresApi
-import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
-import androidx.documentfile.provider.DocumentFile
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.firebase.Firebase
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.auth
 import com.google.firebase.firestore.DocumentChange
 import com.google.firebase.firestore.Query
 import com.google.firebase.firestore.firestore
@@ -39,6 +36,7 @@ import com.susaidsekuad.skidotrack.adapters.DataAnakAdapter
 import com.susaidsekuad.skidotrack.databinding.ActivityDataAnakBinding
 import com.susaidsekuad.skidotrack.databinding.DialogDataAnakBinding
 import com.susaidsekuad.skidotrack.datas.DataAnak
+import com.susaidsekuad.skidotrack.functions.compareDate
 import com.susaidsekuad.skidotrack.functions.totalMonths
 import java.text.SimpleDateFormat
 import java.util.Calendar
@@ -64,15 +62,7 @@ class DataAnakActivity : AppCompatActivity() {
         binding = ActivityDataAnakBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        val ref = Firebase.firestore.collection("Users")
-            .document(FirebaseAuth.getInstance().currentUser!!.uid)
-
-        ref.get().addOnSuccessListener {
-            if (!it.data?.get("isCheck").toString().toBoolean()) {
-                val intent = Intent(this, IsiDataActivity::class.java)
-                startActivity(intent)
-            }
-        }
+        checkData()
 
         binding.recyclerView.layoutManager = LinearLayoutManager(this)
         binding.recyclerView.setHasFixedSize(true)
@@ -98,24 +88,31 @@ class DataAnakActivity : AppCompatActivity() {
                 builder.setMessage("Pilih Salah Satu dari Pilihan Dibawah!")
 
                 builder.setPositiveButton("Yakin") { _, _ ->
-                    db.collection("Users")
+                    val docRef = db.collection("Users")
                         .document(FirebaseAuth.getInstance().currentUser!!.uid)
                         .collection("DataAnak")
                         .document("${data.namaLengkap}")
-                        .delete()
+
+                    docRef.collection("DataMingguan").get()
                         .addOnSuccessListener {
-                            Toast.makeText(
-                                this@DataAnakActivity,
-                                "Data Berhasil Dihapus!",
-                                Toast.LENGTH_SHORT
-                            ).show()
-                            str.child(
-                                "Foto/${FirebaseAuth.getInstance().currentUser!!.uid}/Foto Anak/${data.namaLengkap}/${data.namaLengkap}"
-                            ).delete().addOnSuccessListener {
-                                finish()
-                                startActivity(intent)
+                            for (document in it.documents) {
+                                document.reference.delete()
                             }
                         }
+
+                    docRef.delete().addOnSuccessListener {
+                        Toast.makeText(
+                            this@DataAnakActivity,
+                            "Data Berhasil Dihapus!",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                        str.child(
+                            "Foto/${FirebaseAuth.getInstance().currentUser!!.uid}/Foto Anak/${data.namaLengkap}/${data.namaLengkap}"
+                        ).delete().addOnSuccessListener {
+                            finish()
+                            startActivity(intent)
+                        }
+                    }
                 }
 
                 builder.setNegativeButton("Batal") { _, _ ->
@@ -128,9 +125,13 @@ class DataAnakActivity : AppCompatActivity() {
         adapter.setOnCardClickCallback(object : DataAnakAdapter.OnCardClickCallback {
             override fun onCardClicked(data: DataAnak) {
                 val intent = Intent(this@DataAnakActivity, HomeActivity::class.java)
-                intent.putExtra("namaAnak", data.namaLengkap)
-                intent.putExtra("jkAnak", data.jenisKelamin)
+                intent.putExtra("namaAnak", data.namaLengkap.toString())
+                intent.putExtra("jkAnak", data.jenisKelamin.toString())
                 startActivity(intent)
+                finish()
+
+                Log.d("NamaAnak", data.namaLengkap.toString())
+                Log.d("NamaAnak", data.jenisKelamin.toString())
             }
         })
 
@@ -189,38 +190,46 @@ class DataAnakActivity : AppCompatActivity() {
                 if (namaAnak.isNotEmpty() && jkAnak!!.isNotEmpty() && tanggalLahir.isNotEmpty() && value) {
                     totalAnak.document(namaAnak).get().addOnSuccessListener {
                         if (!it.exists()) {
-                            if (totalMonths(tanggalLahir) <= 60) {
-                                bind.btnAdd.setTextColor(Color.GRAY)
-                                bind.btnAdd.isEnabled = false
-                                val storage =
-                                    str.child("Foto/${FirebaseAuth.getInstance().currentUser!!.uid}/Foto Anak/${namaAnak}/${namaAnak}")
-                                storage.putFile(pUri).addOnSuccessListener {
-                                    storage.downloadUrl
-                                        .addOnSuccessListener { uri ->
-                                            val dataAnak = hashMapOf(
-                                                "namaLengkap" to namaAnak,
-                                                "jenisKelamin" to jkAnak,
-                                                "tanggalLahir" to tanggalLahir,
-                                                "fotoAnak" to uri
-                                            )
+                            if (totalMonths(tanggalLahir) in 0..60) {
+                                if (compareDate(tanggalLahir)) {
+                                    bind.btnAdd.setTextColor(Color.GRAY)
+                                    bind.btnAdd.isEnabled = false
+                                    val storage =
+                                        str.child("Foto/${FirebaseAuth.getInstance().currentUser!!.uid}/Foto Anak/${namaAnak}/${namaAnak}")
+                                    storage.putFile(pUri).addOnSuccessListener {
+                                        storage.downloadUrl
+                                            .addOnSuccessListener { uri ->
+                                                val dataAnak = hashMapOf(
+                                                    "namaLengkap" to namaAnak,
+                                                    "jenisKelamin" to jkAnak,
+                                                    "tanggalLahir" to tanggalLahir,
+                                                    "fotoAnak" to uri
+                                                )
 
-                                            db.collection("Users")
-                                                .document(FirebaseAuth.getInstance().currentUser!!.uid)
-                                                .collection("DataAnak")
-                                                .document(namaAnak)
-                                                .set(dataAnak)
-                                                .addOnSuccessListener {
-                                                    Toast.makeText(
-                                                        this,
-                                                        "Data Berhasil Ditambahkan!",
-                                                        Toast.LENGTH_SHORT
-                                                    ).show()
-                                                    dialog.dismiss()
-                                                    finish()
-                                                    startActivity(intent)
-                                                }
-                                            bind.btnAdd.isEnabled = true
-                                        }
+                                                db.collection("Users")
+                                                    .document(FirebaseAuth.getInstance().currentUser!!.uid)
+                                                    .collection("DataAnak")
+                                                    .document(namaAnak)
+                                                    .set(dataAnak)
+                                                    .addOnSuccessListener {
+                                                        Toast.makeText(
+                                                            this,
+                                                            "Data Berhasil Ditambahkan!",
+                                                            Toast.LENGTH_SHORT
+                                                        ).show()
+                                                        dialog.dismiss()
+                                                        finish()
+                                                        startActivity(intent)
+                                                    }
+                                                bind.btnAdd.isEnabled = true
+                                            }
+                                    }
+                                } else {
+                                    Toast.makeText(
+                                        this,
+                                        "Tanggal Lahir tidak Valid!",
+                                        Toast.LENGTH_SHORT
+                                    ).show()
                                 }
                             } else {
                                 Toast.makeText(
@@ -250,20 +259,45 @@ class DataAnakActivity : AppCompatActivity() {
             }
         }
 
+    private fun checkData() {
+        db.collection("Users")
+            .document(Firebase.auth.currentUser!!.uid)
+            .get().addOnSuccessListener {
+                if (it.getBoolean("isCheck") == false) {
+                    val intent = Intent(this, IsiDataActivity::class.java)
+                    startActivity(intent)
+                    finish()
+                }
+            }
+    }
+
     @SuppressLint("NotifyDataSetChanged")
     private fun eventChangeListener() {
-        db.collection("Users").document(FirebaseAuth.getInstance().currentUser!!.uid)
-            .collection("DataAnak")
-            .orderBy("namaLengkap", Query.Direction.ASCENDING)
-            .addSnapshotListener { value, _ ->
-                for (dc: DocumentChange in value!!.documentChanges) {
-                    if (dc.type == DocumentChange.Type.ADDED) {
-                        val datas = dc.document.toObject(DataAnak::class.java)
-                        dataAnak.add(datas)
+        val currentUser = FirebaseAuth.getInstance().currentUser
+        if (currentUser != null) {
+            db.collection("Users").document(currentUser.uid)
+                .collection("DataAnak")
+                .orderBy("namaLengkap", Query.Direction.ASCENDING)
+                .addSnapshotListener { value, error ->
+                    if (error != null) {
+                        Log.w(TAG, "Listen failed.", error)
+                        return@addSnapshotListener
+                    }
+
+                    if (value != null) {
+                        val newDataList = ArrayList<DataAnak>()
+                        for (dc in value.documentChanges) {
+                            if (dc.type == DocumentChange.Type.ADDED) {
+                                val datas = dc.document.toObject(DataAnak::class.java)
+                                newDataList.add(datas)
+                            }
+                        }
+                        dataAnak.clear()
+                        dataAnak.addAll(newDataList)
+                        adapter.notifyDataSetChanged()
                     }
                 }
-                adapter.notifyDataSetChanged()
-            }
+        }
     }
 
     //    Bikin Random String

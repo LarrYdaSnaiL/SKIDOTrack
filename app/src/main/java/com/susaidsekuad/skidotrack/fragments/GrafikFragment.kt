@@ -1,6 +1,7 @@
 package com.susaidsekuad.skidotrack.fragments
 
 import android.app.ActionBar
+import android.app.DatePickerDialog
 import android.app.Dialog
 import android.content.Intent
 import android.graphics.Color
@@ -20,9 +21,6 @@ import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.RequiresApi
 import androidx.appcompat.content.res.AppCompatResources
-import androidx.core.view.isVisible
-import com.github.mikephil.charting.components.XAxis
-import com.github.mikephil.charting.components.YAxis
 import com.github.mikephil.charting.data.Entry
 import com.github.mikephil.charting.data.LineData
 import com.github.mikephil.charting.data.LineDataSet
@@ -32,7 +30,6 @@ import com.google.firebase.firestore.firestore
 import com.google.firebase.storage.storage
 import com.susaidsekuad.skidotrack.R
 import com.susaidsekuad.skidotrack.activities.GrafikHistoriActivity
-import com.susaidsekuad.skidotrack.databinding.DialogDataAnakBinding
 import com.susaidsekuad.skidotrack.databinding.DialogGrafikBinding
 import com.susaidsekuad.skidotrack.databinding.FragmentGrafikBinding
 import com.susaidsekuad.skidotrack.functions.calculateAge
@@ -40,13 +37,16 @@ import com.susaidsekuad.skidotrack.functions.calculateBMIMU
 import com.susaidsekuad.skidotrack.functions.calculateBPT
 import com.susaidsekuad.skidotrack.functions.calculateBPU
 import com.susaidsekuad.skidotrack.functions.calculateTPU
-import com.susaidsekuad.skidotrack.functions.rangeBPT
-import com.susaidsekuad.skidotrack.functions.rangeBPU
-import com.susaidsekuad.skidotrack.functions.rangeIMTPU
-import com.susaidsekuad.skidotrack.functions.rangeTPU
+import com.susaidsekuad.skidotrack.functions.getValueBBMT
+import com.susaidsekuad.skidotrack.functions.getValueBBMU
+import com.susaidsekuad.skidotrack.functions.getValueIMTMU
+import com.susaidsekuad.skidotrack.functions.getValueTMU
 import com.susaidsekuad.skidotrack.functions.totalMonths
+import java.text.SimpleDateFormat
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
+import java.util.Calendar
+import java.util.Locale
 
 class GrafikFragment : Fragment() {
     private lateinit var binding: FragmentGrafikBinding
@@ -54,6 +54,7 @@ class GrafikFragment : Fragment() {
     private lateinit var pUri: Uri
     private var value = false
     private var rbItem: String? = null
+    private lateinit var list: ArrayList<Int>
 
     @RequiresApi(Build.VERSION_CODES.O)
     override fun onCreateView(
@@ -115,11 +116,7 @@ class GrafikFragment : Fragment() {
             }
 
             bind.tanggal.setText(
-                LocalDate.now()
-                    .format(
-                        DateTimeFormatter.ofPattern("dd-MM-yyyy")
-                    )
-                    .toString()
+                SimpleDateFormat("dd-MM-yyyy", Locale.getDefault()).format(Calendar.getInstance().time)
             )
 
             bind.back.setOnClickListener {
@@ -136,6 +133,7 @@ class GrafikFragment : Fragment() {
                 .document(requireActivity().intent.extras?.getString("namaAnak").toString())
                 .get().addOnSuccessListener {
                     if (totalMonths(it.data?.get("tanggalLahir").toString()) > 24) {
+                        bind.tvUkur.visibility = View.GONE
                         bind.rgUkur.visibility = View.GONE
                         rbItem = "Berdiri"
                     } else {
@@ -223,92 +221,82 @@ class GrafikFragment : Fragment() {
             .document(FirebaseAuth.getInstance().currentUser?.uid.toString())
             .collection("DataAnak")
             .document(requireActivity().intent.extras?.getString("namaAnak").toString())
-            .collection("DataMingguan").get().addOnSuccessListener {
-                if (!it.isEmpty) {
+            .collection("DataMingguan")
+            .orderBy("id")
+            .get().addOnSuccessListener { docs ->
+                if (!docs.isEmpty) {
                     val entriesTMU = ArrayList<Entry>()
                     val entriesBBMU = ArrayList<Entry>()
                     val entriesBBMT = ArrayList<Entry>()
                     val entriesIMTMU = ArrayList<Entry>()
 
-                    for (i in 0..<it.size()) {
+                    for ((index, dc) in docs.withIndex()) {
                         val valueTMU = calculateTPU(
-                            it.documents[i]["tinggiBadan"].toString().toFloat(),
-                            it.documents[i]["tanggalLahir"].toString(),
-                            it.documents[i]["jenisKelamin"].toString(),
-                            it.documents[i]["jenisUkur"].toString()
+                            dc["tinggiBadan"].toString().toFloat(),
+                            dc["tanggalLahir"].toString(),
+                            dc["tanggal"].toString(),
+                            dc["jenisKelamin"].toString(),
+                            dc["jenisUkur"].toString()
                         )
                         val valueBBMU = calculateBPU(
-                            it.documents[i]["beratBadan"].toString().toFloat(),
-                            it.documents[i]["tanggalLahir"].toString(),
-                            it.documents[i]["jenisKelamin"].toString()
+                            dc["beratBadan"].toString().toFloat(),
+                            dc["tanggalLahir"].toString(),
+                            dc["tanggal"].toString(),
+                            dc["jenisKelamin"].toString()
                         )
                         val valueBBMT = calculateBPT(
-                            it.documents[i]["beratBadan"].toString().toFloat(),
-                            it.documents[i]["tinggiBadan"].toString().toFloat(),
-                            it.documents[i]["tanggalLahir"].toString(),
-                            it.documents[i]["jenisKelamin"].toString()
+                            dc["beratBadan"].toString().toFloat(),
+                            dc["tinggiBadan"].toString().toFloat(),
+                            dc["tanggalLahir"].toString(),
+                            dc["tanggal"].toString(),
+                            dc["jenisKelamin"].toString()
                         )
                         val valueIMTMU = calculateBMIMU(
-                            it.documents[i]["beratBadan"].toString().toFloat(),
-                            it.documents[i]["tinggiBadan"].toString().toFloat(),
-                            it.documents[i]["tanggalLahir"].toString(),
-                            it.documents[i]["jenisKelamin"].toString(),
-                            it.documents[i]["jenisUkur"].toString()
+                            dc["beratBadan"].toString().toFloat(),
+                            dc["tinggiBadan"].toString().toFloat(),
+                            dc["tanggalLahir"].toString(),
+                            dc["tanggal"].toString(),
+                            dc["jenisKelamin"].toString(),
+                            dc["jenisUkur"].toString()
                         )
 
                         entriesTMU.add(
                             Entry(
-                                i.toFloat(),
+                                index.toFloat(),
                                 valueTMU
                             )
                         )
 
                         entriesBBMU.add(
                             Entry(
-                                i.toFloat(),
+                                index.toFloat(),
                                 valueBBMU
                             )
                         )
 
                         entriesBBMT.add(
                             Entry(
-                                i.toFloat(),
+                                index.toFloat(),
                                 valueBBMT
                             )
                         )
 
                         entriesIMTMU.add(
                             Entry(
-                                i.toFloat(),
+                                index.toFloat(),
                                 valueIMTMU
                             )
                         )
 
-                        binding.tvTMU.text = rangeTPU(
-                            valueTMU,
-                            it.documents[i]["tanggalLahir"].toString(),
-                            it.documents[i]["jenisKelamin"].toString(),
-                            it.documents[i]["jenisUkur"].toString()
-                        )
+                        binding.statusTMU.text = getValueTMU(valueTMU)
+                        binding.statusBBMU.text = getValueBBMU(valueBBMU)
+                        binding.statusBBMT.text = getValueBBMT(valueBBMT)
+                        binding.statusIMTMU.text = getValueIMTMU(valueIMTMU)
 
-                        binding.tvBBMU.text = rangeBPU(
-                            valueBBMU,
-                            it.documents[i]["tanggalLahir"].toString(),
-                            it.documents[i]["jenisKelamin"].toString()
-                        )
-
-                        binding.tvBBMT.text = rangeBPT(
-                            valueBBMT,
-                            it.documents[i]["tinggiBadan"].toString().toFloat(),
-                            it.documents[i]["tanggalLahir"].toString(),
-                            it.documents[i]["jenisKelamin"].toString()
-                        )
-
-                        binding.tvIMTMU.text = rangeIMTPU(
-                            valueIMTMU,
-                            it.documents[i]["tanggalLahir"].toString(),
-                            it.documents[i]["jenisKelamin"].toString(),
-                        )
+                        Log.d("tvTMU", valueTMU.toString())
+                        Log.d("tvBBMU", valueBBMU.toString())
+                        Log.d("tvBBMT", valueBBMT.toString())
+                        Log.d("tvIMTMU", valueIMTMU.toString())
                     }
 
                     val datasetTMU = LineDataSet(entriesTMU, "Tinggi Badan menurut Umur")
@@ -404,6 +392,42 @@ class GrafikFragment : Fragment() {
                     binding.chartIMTMU.xAxis.isEnabled = false
                     //        Disable All X-Axis
 
+                    //        Disable All Right-Axis
+                    binding.chartTMU.axisRight.isEnabled = false
+                    binding.chartBBMU.axisRight.isEnabled = false
+                    binding.chartBBMT.axisRight.isEnabled = false
+                    binding.chartIMTMU.axisRight.isEnabled = false
+                    //        Disable All Right-Axis
+
+                    //        Set Y-Grid line to White
+                    binding.chartTMU.axisLeft.gridColor = requireContext().getColor(R.color.white)
+                    binding.chartBBMU.axisLeft.gridColor = requireContext().getColor(R.color.white)
+                    binding.chartBBMT.axisLeft.gridColor = requireContext().getColor(R.color.white)
+                    binding.chartIMTMU.axisLeft.gridColor = requireContext().getColor(R.color.white)
+                    //        Set Y-Grid Gridline to White
+
+                    //        Set Y-Axis Minimum and Maximum
+                    binding.chartTMU.axisLeft.textSize = 12f
+                    binding.chartTMU.axisLeft.axisLineWidth = 2f
+                    binding.chartTMU.axisLeft.axisMinimum = -10f
+                    binding.chartTMU.axisLeft.axisMaximum = 10f
+
+                    binding.chartBBMU.axisLeft.textSize = 12f
+                    binding.chartBBMU.axisLeft.axisLineWidth = 2f
+                    binding.chartBBMU.axisLeft.axisMinimum = -10f
+                    binding.chartBBMU.axisLeft.axisMaximum = 10f
+
+                    binding.chartBBMT.axisLeft.textSize = 12f
+                    binding.chartBBMT.axisLeft.axisLineWidth = 2f
+                    binding.chartBBMT.axisLeft.axisMinimum = -10f
+                    binding.chartBBMT.axisLeft.axisMaximum = 10f
+
+                    binding.chartIMTMU.axisLeft.textSize = 12f
+                    binding.chartIMTMU.axisLeft.axisLineWidth = 2f
+                    binding.chartIMTMU.axisLeft.axisMinimum = -10f
+                    binding.chartIMTMU.axisLeft.axisMaximum = 10f
+                    //        Set Y-Axis Minimum and Maximum
+
                     //        Set Data on Chart
                     binding.chartTMU.data = lineDataTMU
                     binding.chartBBMU.data = lineDataBBMU
@@ -415,6 +439,22 @@ class GrafikFragment : Fragment() {
                     binding.chartBBMU.invalidate()
                     binding.chartBBMT.invalidate()
                     binding.chartIMTMU.invalidate()
+
+                    binding.infoTMU.setOnClickListener {
+
+                    }
+
+                    binding.infoBBMU.setOnClickListener {
+
+                    }
+
+                    binding.infoBBMT.setOnClickListener {
+
+                    }
+
+                    binding.infoIMTMU.setOnClickListener {
+
+                    }
                 }
             }
         return binding.root
@@ -465,62 +505,30 @@ class GrafikFragment : Fragment() {
 
             //        Set Chart Y-Axis
             binding.chartTMU.axisLeft.textColor = requireContext().getColor(R.color.darkPink)
-            binding.chartTMU.axisLeft.gridColor = requireContext().getColor(R.color.darkPink)
             binding.chartTMU.axisLeft.axisLineColor = requireContext().getColor(R.color.darkPink)
-            binding.chartTMU.axisLeft.axisLineWidth = 1f
-            binding.chartTMU.axisLeft.axisMinimum = -3f
-            binding.chartTMU.axisLeft.axisMaximum = 3f
 
             binding.chartBBMU.axisLeft.textColor = requireContext().getColor(R.color.darkPink)
-            binding.chartBBMU.axisLeft.gridColor = requireContext().getColor(R.color.darkPink)
             binding.chartBBMU.axisLeft.axisLineColor = requireContext().getColor(R.color.darkPink)
-            binding.chartBBMU.axisLeft.axisLineWidth = 1f
-            binding.chartBBMU.axisLeft.axisMinimum = -3f
-            binding.chartBBMU.axisLeft.axisMaximum = 3f
 
             binding.chartBBMT.axisLeft.textColor = requireContext().getColor(R.color.darkPink)
-            binding.chartBBMT.axisLeft.gridColor = requireContext().getColor(R.color.darkPink)
             binding.chartBBMT.axisLeft.axisLineColor = requireContext().getColor(R.color.darkPink)
-            binding.chartBBMT.axisLeft.axisLineWidth = 1f
-            binding.chartBBMT.axisLeft.axisMinimum = -3f
-            binding.chartBBMT.axisLeft.axisMaximum = 3f
 
             binding.chartIMTMU.axisLeft.textColor = requireContext().getColor(R.color.darkPink)
-            binding.chartIMTMU.axisLeft.gridColor = requireContext().getColor(R.color.darkPink)
             binding.chartIMTMU.axisLeft.axisLineColor = requireContext().getColor(R.color.darkPink)
-            binding.chartIMTMU.axisLeft.axisLineWidth = 1f
-            binding.chartIMTMU.axisLeft.axisMinimum = -3f
-            binding.chartIMTMU.axisLeft.axisMaximum = 3f
             //        Set Chart Y-Axis
         } else {
             //        Set Chart Y-Axis
             binding.chartTMU.axisLeft.textColor = requireContext().getColor(R.color.darkBlue)
-            binding.chartTMU.axisLeft.gridColor = requireContext().getColor(R.color.darkBlue)
             binding.chartTMU.axisLeft.axisLineColor = requireContext().getColor(R.color.darkBlue)
-            binding.chartTMU.axisLeft.axisLineWidth = 1f
-            binding.chartTMU.axisLeft.axisMinimum = -3f
-            binding.chartTMU.axisLeft.axisMaximum = 3f
 
             binding.chartBBMU.axisLeft.textColor = requireContext().getColor(R.color.darkBlue)
-            binding.chartBBMU.axisLeft.gridColor = requireContext().getColor(R.color.darkBlue)
             binding.chartBBMU.axisLeft.axisLineColor = requireContext().getColor(R.color.darkBlue)
-            binding.chartBBMU.axisLeft.axisLineWidth = 1f
-            binding.chartBBMU.axisLeft.axisMinimum = -3f
-            binding.chartBBMU.axisLeft.axisMaximum = 3f
 
             binding.chartBBMT.axisLeft.textColor = requireContext().getColor(R.color.darkBlue)
-            binding.chartBBMT.axisLeft.gridColor = requireContext().getColor(R.color.darkBlue)
             binding.chartBBMT.axisLeft.axisLineColor = requireContext().getColor(R.color.darkBlue)
-            binding.chartBBMT.axisLeft.axisLineWidth = 1f
-            binding.chartBBMT.axisLeft.axisMinimum = -3f
-            binding.chartBBMT.axisLeft.axisMaximum = 3f
 
             binding.chartIMTMU.axisLeft.textColor = requireContext().getColor(R.color.darkBlue)
-            binding.chartIMTMU.axisLeft.gridColor = requireContext().getColor(R.color.darkBlue)
             binding.chartIMTMU.axisLeft.axisLineColor = requireContext().getColor(R.color.darkBlue)
-            binding.chartIMTMU.axisLeft.axisLineWidth = 1f
-            binding.chartIMTMU.axisLeft.axisMinimum = -3f
-            binding.chartIMTMU.axisLeft.axisMaximum = 3f
             //        Set Chart Y-Axis
         }
     }

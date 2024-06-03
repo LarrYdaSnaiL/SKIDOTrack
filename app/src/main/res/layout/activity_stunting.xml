@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bgCowo"
+    tools:context=".activities.StuntingActivity">
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/back"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentStart="true"
+        android:layout_alignParentTop="true"
+        android:layout_marginStart="15dp"
+        android:layout_marginTop="15dp"
+        app:cardBackgroundColor="@color/darkBlue"
+        app:cardCornerRadius="100dp"
+        app:cardElevation="0dp">
+
+        <ImageView
+            android:layout_width="35dp"
+            android:layout_height="35dp"
+            android:src="@drawable/app_back"
+            app:tint="@color/white" />
+
+    </androidx.cardview.widget.CardView>
+
+    <TextView
+        android:id="@+id/title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:layout_marginTop="15dp"
+        android:layout_marginBottom="10dp"
+        android:fontFamily="@font/poppinsbold"
+        android:includeFontPadding="false"
+        android:text="Stunting"
+        android:textAlignment="center"
+        android:textColor="@color/darkBlue"
+        android:textSize="20sp" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/title"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="10dp"
+        android:paddingStart="10dp"
+        android:paddingEnd="10dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/titleStunting"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppinssemibold"
+                android:includeFontPadding="false"
+                android:text="Apa itu Stunting?"
+                android:textColor="@color/darkBlue"
+                android:textSize="12sp" />
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <VideoView
+                    android:id="@+id/vvStunting"
+                    android:layout_width="match_parent"
+                    android:layout_height="200dp"
+                    android:layout_marginTop="10dp" />
+
+                <ImageView
+                    android:id="@+id/playStunting"
+                    android:layout_width="60dp"
+                    android:layout_height="60dp"
+                    android:layout_centerInParent="true"
+                    android:src="@drawable/edu_start_arrow"
+                    app:tint="@color/white" />
+
+            </RelativeLayout>
+
+            <TextView
+                android:id="@+id/sourceStunting"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppinsextra"
+                android:text="Sumber Youtube: BKKBN Jateng"
+                android:textColor="@color/darkBlue"
+                android:textSize="10sp" />
+
+            <TextView
+                android:id="@+id/isiStunting"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppinsregular"
+                android:includeFontPadding="false"
+                android:justificationMode="inter_word"
+                android:text="\tStunting adalah kondisi dimana anak mengalami gangguan pertumbuhan dan perkembangan karena kekurangan gizi dan infeksi berulang. Hal ini menyebabkan anak memiliki tinggi badan yang lebih pendek dari standar, tidak sesuai dengan usianya. Stunting dapat menjadi masalah serius karena dampaknya tidak bisa dikembalikan atau diubah, serta dapat mempengaruhi kemampuan anak dalam belajar dan berkembang secara optimal."
+                android:textColor="@color/darkBlue"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/titlePenyebab"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:fontFamily="@font/poppinssemibold"
+                android:includeFontPadding="false"
+                android:text="Penyebab Stunting"
+                android:textColor="@color/darkBlue"
+                android:textSize="12sp" />
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <VideoView
+                    android:id="@+id/vvPenyebab"
+                    android:layout_width="match_parent"
+                    android:layout_height="200dp"
+                    android:layout_marginTop="10dp" />
+
+                <ImageView
+                    android:id="@+id/playPenyebab"
+                    android:layout_width="60dp"
+                    android:layout_height="60dp"
+                    android:layout_centerInParent="true"
+                    android:src="@drawable/edu_start_arrow"
+                    app:tint="@color/white" />
+
+            </RelativeLayout>
+
+            <TextView
+                android:id="@+id/sourcePenyebab"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppinsextra"
+                android:text="Sumber Youtube: Genbest ID"
+                android:textColor="@color/darkBlue"
+                android:textSize="10sp" />
+
+            <TextView
+                android:id="@+id/isiPenyebab"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppinsregular"
+                android:includeFontPadding="false"
+                android:justificationMode="inter_word"
+                android:text="\tStunting menjadi masalah kesehatan yang sudah ada sejak lama dan disebabkan oleh berbagai faktor, seperti kekurangan gizi, penyakit infeksi berulang, kelahiran prematur, dan berat badan lahir rendah, namun penyebab stunting yang paling umum adalah kekurangan gizi, baik semasa anak masih dalam kandungan saat Ibu hamil maupun setelah anak dilahirkan. Hal ini menunjukkan bahwa stunting dapat terjadi saat anak masih dalam kandungan maupun setelah dilahirkan. Oleh karena itu, penting bagi ibu untuk memastikan bahwa asupan gizi selama kehamilan tercukupi, karena gizi yang mencukupi selama masa kehamilan sangat penting untuk pertumbuhan dan perkembangan janin, dan juga sebagai orang tua, penting untuk mengetahui cara mengatasi masalah susah makan pada anak, khususnya pada balita, agar dapat mencegah stunting dan memastikan anak mendapatkan nutrisi yang lengkap untuk tumbuh kembangnya.\n\nTerdapat dua poin penting yang menjadi faktor utama terjadinya stunting pada anak, di antaranya yaitu:\n"
+                android:textColor="@color/darkBlue"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/penyebabA"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppinsregular"
+                android:text="1. Kurangnya Asupan Gizi pada Ibu Selama Hamil"
+                android:textColor="@color/darkBlue"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/isiPenyebabA"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:fontFamily="@font/poppinsregular"
+                android:justificationMode="inter_word"
+                android:text="\tWHO menyatakan bahwa sekitar 20% kasus stunting terjadi sejak anak masih dalam kandungan. Hal ini dapat terjadi akibat makanan yang dikonsumsi ibu selama hamil kurang bergizi sehingga janin tidak mendapatkan cukup nutrisi dan ini bisa mempengaruhi pertumbuhan janin selama dalam kandungan menjadi terhambat dan terus berlangsung hingga setelah kelahiran. Maka dari itu, penting memastikan ibu mengonsumsi makanan yang bergizi selama hamil."
+                android:textColor="@color/darkBlue"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/penyebabB"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppinsregular"
+                android:text="2. Kebutuhan Nutrisi Anak Tidak Tercukupi"
+                android:textColor="@color/darkBlue"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/isiPenyebabB"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:fontFamily="@font/poppinsregular"
+                android:justificationMode="inter_word"
+                android:text="\tKondisi ini bisa terjadi setelah kelahiran, tepatnya saat usia anak dibawah dua tahun namun kebutuhan asupan gizinya tidak terpenuhi. Asupan yang dibutuhkan tersebut meliputi ASI dan MPASI (makanan pendamping ASI).Selain itu, kurangnya asupan makanan juga bisa menjadi salah satu faktor penyebab stunting, khususnya makanan yang kaya akan protein, mineral zinc, serta zat besi yang penting bagi anak di usia balita."
+                android:textColor="@color/darkBlue"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/penyebabC"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppinsregular"
+                android:text="2. Penyebab Lainnya"
+                android:textColor="@color/darkBlue"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/isiPenyebabC"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:fontFamily="@font/poppinsregular"
+                android:justificationMode="inter_word"
+                android:text="\tSelain dari dua poin utama di atas, beberapa faktor lain yang dapat menyebabkan stunting adalah sebagai berikut:"
+                android:textColor="@color/darkBlue"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/isiPenyebabD"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:fontFamily="@font/poppinsregular"
+                android:justificationMode="inter_word"
+                android:text="●	Kurangnya pengetahuan ibu tentang pentingnya pemenuhan gizi sebelum hamil, saat hamil, dan setelah melahirkan."
+                android:textColor="@color/darkBlue"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/isiPenyebabE"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:fontFamily="@font/poppinsregular"
+                android:justificationMode="inter_word"
+                android:text="●	Kurangnya akses terhadap air bersih dan sanitasi yang baik."
+                android:textColor="@color/darkBlue"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/isiPenyebabF"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:fontFamily="@font/poppinsregular"
+                android:justificationMode="inter_word"
+                android:text="●	Kenaikan berat badan ibu selama kehamilan yang kurang dari nilai ideal, sering kali disebabkan oleh kurangnya asupan makanan bergizi selama masa kehamilan. Hal ini dapat ditandai dengan tidak adanya peningkatan berat badan ibu selama kehamilan."
+                android:textColor="@color/darkBlue"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/isiPenyebabG"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:fontFamily="@font/poppinsregular"
+                android:justificationMode="inter_word"
+                android:text="●	Terbatasnya akses terhadap pelayanan kesehatan yang memadai."
+                android:textColor="@color/darkBlue"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/isiPenyebabH"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:fontFamily="@font/poppinsregular"
+                android:justificationMode="inter_word"
+                android:text="● Anak mengalami penyakit tertentu yang menghambat penyerapan nutrisi dari makanan yang dikonsumsi."
+                android:textColor="@color/darkBlue"
+                android:textSize="12sp" />
+
+        </LinearLayout>
+    </ScrollView>
+</RelativeLayout>

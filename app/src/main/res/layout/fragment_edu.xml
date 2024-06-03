@@ -7,7 +7,7 @@
     tools:context=".fragments.EduFragment">
 
     <androidx.cardview.widget.CardView
-        android:id="@+id/cardMalnutrisi"
+        android:id="@+id/cardStunting"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_margin="10dp"
@@ -30,7 +30,7 @@
                 android:layout_height="150dp"
                 android:layout_gravity="center"
                 android:scaleType="centerCrop"
-                android:src="@color/white"
+                android:src="@drawable/edu_malnutrisi"
                 app:shapeAppearanceOverlay="@style/roundCorner" />
 
             <LinearLayout
@@ -46,7 +46,7 @@
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/poppinssemibold"
                 android:includeFontPadding="false"
-                android:text="Malnutrisi"
+                android:text="Stunting"
                 android:textAlignment="center"
                 android:textColor="@color/white"
                 android:textSize="14sp" />
@@ -78,7 +78,7 @@
                 android:layout_height="150dp"
                 android:layout_gravity="center"
                 android:scaleType="centerCrop"
-                android:src="@color/white"
+                android:src="@drawable/edu_asi_eksklusif"
                 app:shapeAppearanceOverlay="@style/roundCorner" />
 
             <LinearLayout
@@ -126,7 +126,7 @@
                 android:layout_height="150dp"
                 android:layout_gravity="center"
                 android:scaleType="centerCrop"
-                android:src="@color/white"
+                android:src="@drawable/edu_isipiringku"
                 app:shapeAppearanceOverlay="@style/roundCorner" />
 
             <LinearLayout
@@ -174,7 +174,7 @@
                 android:layout_height="150dp"
                 android:layout_gravity="center"
                 android:scaleType="centerCrop"
-                android:src="@color/white"
+                android:src="@drawable/edu_hub"
                 app:shapeAppearanceOverlay="@style/roundCorner" />
 
             <LinearLayout

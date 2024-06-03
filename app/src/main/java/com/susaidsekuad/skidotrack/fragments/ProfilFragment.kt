@@ -13,7 +13,6 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.firebase.Firebase
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.DocumentChange
-import com.google.firebase.firestore.Query
 import com.google.firebase.firestore.firestore
 import com.susaidsekuad.skidotrack.R
 import com.susaidsekuad.skidotrack.activities.HomeActivity
@@ -87,6 +86,8 @@ class ProfilFragment : Fragment() {
             activity?.let {
                 FirebaseAuth.getInstance().signOut()
                 val intent = Intent(it, MainActivity::class.java)
+                intent.extras?.clear()
+                intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK)
                 startActivity(intent)
                 it.finish()
             }

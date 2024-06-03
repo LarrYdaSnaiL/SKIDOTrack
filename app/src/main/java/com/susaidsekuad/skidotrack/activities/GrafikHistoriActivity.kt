@@ -22,7 +22,7 @@ class GrafikHistoriActivity : AppCompatActivity() {
     private lateinit var data: ArrayList<Histori>
     private lateinit var adapter: HistoriAdapter
     override fun onCreate(savedInstanceState: Bundle?) {
-        if(intent.extras?.getString("jkAnak").toString() == "Laki-Laki") {
+        if (intent.extras?.getString("jkAnak").toString() == "Laki-Laki") {
             setTheme(R.style.Boy)
         } else {
             setTheme(R.style.Girl)
@@ -63,7 +63,7 @@ class GrafikHistoriActivity : AppCompatActivity() {
     }
 
     private fun theme() {
-        if(intent.extras?.getString("jkAnak").toString() != "Laki-Laki") {
+        if (intent.extras?.getString("jkAnak").toString() != "Laki-Laki") {
             binding.back.setCardBackgroundColor(getColor(R.color.pink))
             binding.main.setBackgroundColor(getColor(R.color.bgCewe))
         }

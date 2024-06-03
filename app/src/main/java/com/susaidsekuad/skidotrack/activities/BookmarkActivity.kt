@@ -11,6 +11,10 @@ import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.firebase.Firebase
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.database.DataSnapshot
+import com.google.firebase.database.DatabaseError
+import com.google.firebase.database.ValueEventListener
+import com.google.firebase.database.database
 import com.google.firebase.firestore.DocumentChange
 import com.google.firebase.firestore.Query
 import com.google.firebase.firestore.firestore
@@ -65,13 +69,16 @@ class BookmarkActivity : AppCompatActivity() {
         adapter.setBookmarkCallback(object : BookmarkAdapter.OnBookmarkClickCallback {
             @SuppressLint("NotifyDataSetChanged")
             override fun onBookmarkClicked(data: Bookmark) {
-                val saved = Firebase.firestore.collection("Users")
-                    .document(FirebaseAuth.getInstance().currentUser!!.uid)
-                    .collection("Bookmark").document(data.id.toString())
+                val saved = Firebase.database.reference.child("Forum")
+                    .child(data.idForum.toString())
+                    .child("BookmarkedBy")
+                    .child(FirebaseAuth.getInstance().currentUser!!.uid)
                 saved.get().addOnSuccessListener {
-                    saved.delete().addOnSuccessListener {
-                        dataAnak.removeAt(dataAnak.indexOf(data))
-                        adapter.notifyDataSetChanged()
+                    if (it.exists()) {
+                        saved.removeValue().addOnSuccessListener {
+                            dataAnak.removeAt(dataAnak.indexOf(data))
+                            adapter.notifyDataSetChanged()
+                        }
                     }
                 }
             }
@@ -87,33 +94,30 @@ class BookmarkActivity : AppCompatActivity() {
 
     @SuppressLint("NotifyDataSetChanged")
     private fun eventChangeListener() {
-        Firebase.firestore.collection("Users")
-            .document(FirebaseAuth.getInstance().currentUser!!.uid)
-            .collection("Bookmark").get().addOnSuccessListener { docs ->
-                for (document in docs) {
-                    idForum.add(document.id)
-                }
-
-                if (idForum.isNotEmpty()) {
-                    db.collection("Forum")
-                        .orderBy("id", Query.Direction.DESCENDING)
-                        .addSnapshotListener { value, error ->
-                            if (error != null) {
-                                Log.e("Error", error.message.toString())
-                                return@addSnapshotListener
-                            }
-
-                            for (dc in value!!.documentChanges) {
-                                if (dc.document["id"].toString() in idForum) {
-                                    if (dc.type == DocumentChange.Type.ADDED) {
-                                        dataAnak.add(dc.document.toObject(Bookmark::class.java))
+        Firebase.database.reference.child("Forum")
+            .addValueEventListener(object : ValueEventListener {
+                override fun onDataChange(snapshot: DataSnapshot) {
+                    if (snapshot.exists()) {
+                        for (dc in snapshot.children) {
+                            Firebase.database.reference.child("Forum")
+                                .child(dc.key.toString())
+                                .child("BookmarkedBy")
+                                .child(FirebaseAuth.getInstance().currentUser!!.uid)
+                                .get().addOnSuccessListener {
+                                    if (it.exists()) {
+                                        dataAnak.add(dc.getValue(Bookmark::class.java)!!)
+                                        adapter.notifyDataSetChanged()
                                     }
                                 }
-                            }
-                            adapter.notifyDataSetChanged()
                         }
+                    }
                 }
-            }
+
+                override fun onCancelled(error: DatabaseError) {
+                    Log.d("DataAnak", "Error: ${error.message}")
+                }
+
+            })
     }
 
     private fun theme() {

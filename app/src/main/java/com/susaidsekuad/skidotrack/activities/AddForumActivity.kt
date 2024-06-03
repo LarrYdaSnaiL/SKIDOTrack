@@ -9,7 +9,6 @@ import android.os.Bundle
 import android.util.Log
 import android.view.View
 import android.view.inputmethod.InputMethodManager
-import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
@@ -17,6 +16,10 @@ import androidx.appcompat.content.res.AppCompatResources
 import androidx.documentfile.provider.DocumentFile
 import com.google.firebase.Firebase
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.database.DataSnapshot
+import com.google.firebase.database.DatabaseError
+import com.google.firebase.database.ValueEventListener
+import com.google.firebase.database.database
 import com.google.firebase.firestore.firestore
 import com.google.firebase.storage.storage
 import com.susaidsekuad.skidotrack.R
@@ -29,6 +32,7 @@ class AddForumActivity : AppCompatActivity() {
     private lateinit var binding: ActivityAddForumBinding
 
     private var db = Firebase.firestore
+    private var dbRef = Firebase.database.reference
     private var str = Firebase.storage.reference
 
     private var namaFile: String? = null
@@ -67,101 +71,202 @@ class AddForumActivity : AppCompatActivity() {
         }
 
         binding.kirim.setOnClickListener {
-            Firebase.firestore.collection("Forum").get().addOnSuccessListener { forum ->
-                hideKeyboard()
+            hideKeyboard()
 
-                val pesan = binding.isiPesan.text.toString()
+            val pesan = binding.isiPesan.text.toString()
 
-                val currentTime = LocalTime.now()
-                val formatterTime = DateTimeFormatter.ofPattern("HH:mm")
+            val currentTime = LocalTime.now()
+            val formatterTime = DateTimeFormatter.ofPattern("HH:mm")
 
-                val currentDate = LocalDate.now()
-                val formatterDate = DateTimeFormatter.ofPattern("dd MMMM yyyy")
+            val currentDate = LocalDate.now()
+            val formatterDate = DateTimeFormatter.ofPattern("dd MMMM yyyy")
 
-                val forumId = getRandomString()
+            val forumId = getRandomString()
+            dbRef.child("Forum").addListenerForSingleValueEvent(object : ValueEventListener {
+                override fun onDataChange(snapshot: DataSnapshot) {
+                    if (snapshot.exists() && forumId.isNotEmpty()) {
+                        val size = snapshot.childrenCount.toInt()
 
-                if (forum != null && !forum.isEmpty && forumId.isNotEmpty()) {
-                    val forumSize = forum.size()
-
-                    if (pesan.isNotEmpty() && !value) {
-                        val data = hashMapOf(
-                            "id" to forumSize,
-                            "idForum" to forumId,
-                            "isiPesan" to pesan,
-                            "fotoOrtu" to foto,
-                            "namaOrtu" to nama,
-                            "fotoPesan" to null,
-                            "tanggal" to currentDate.format(formatterDate),
-                            "jam" to currentTime.format(formatterTime)
-                        )
-                        db.collection("Forum").document(forumId).set(data)
-                            .addOnCompleteListener {
-                                finish()
+                        if (pesan.isNotEmpty() && !value) {
+                            val data = hashMapOf(
+                                "id" to size,
+                                "idForum" to forumId,
+                                "isiPesan" to pesan,
+                                "fotoOrtu" to foto,
+                                "namaOrtu" to nama,
+                                "fotoPesan" to null,
+                                "tanggal" to currentDate.format(formatterDate),
+                                "jam" to currentTime.format(formatterTime)
+                            )
+                            dbRef.child("Forum").child(forumId).setValue(data)
+                                .addOnCompleteListener {
+                                    finish()
+                                }
+                        } else if (pesan.isNotEmpty() && value) {
+                            val storage = str.child("Forum/${forumId}/$namaFile")
+                            storage.putFile(pUri).addOnCompleteListener {
+                                storage.downloadUrl.addOnCompleteListener { task ->
+                                    val data = hashMapOf(
+                                        "id" to size,
+                                        "idForum" to forumId,
+                                        "namaOrtu" to nama,
+                                        "fotoOrtu" to foto,
+                                        "isiPesan" to pesan,
+                                        "fotoPesan" to task.result.toString(),
+                                        "tanggal" to currentDate.format(formatterDate),
+                                        "jam" to currentTime.format(formatterTime)
+                                    )
+                                    dbRef.child("Forum").child(forumId).setValue(data)
+                                        .addOnCompleteListener {
+                                            finish()
+                                        }
+                                }
                             }
-                    } else if (pesan.isNotEmpty() && value) {
-                        val storage = str.child("Forum/${forumId}/$namaFile")
-                        storage.putFile(pUri).addOnCompleteListener {
-                            storage.downloadUrl.addOnCompleteListener { task ->
-                                val data = hashMapOf(
-                                    "id" to forumSize,
-                                    "idForum" to forumId,
-                                    "namaOrtu" to nama,
-                                    "fotoOrtu" to foto,
-                                    "isiPesan" to pesan,
-                                    "fotoPesan" to task.result.toString(),
-                                    "tanggal" to currentDate.format(formatterDate),
-                                    "jam" to currentTime.format(formatterTime)
-                                )
-                                db.collection("Forum").document(forumId).set(data)
-                                    .addOnCompleteListener {
-                                        finish()
-                                    }
-                            }
+                        } else {
+                            binding.isiPesan.error = "Pesan Tidak Boleh Kosong!"
                         }
                     } else {
-                        binding.isiPesan.error = "Pesan Tidak Boleh Kosong!"
-                    }
-                } else {
-                    if (pesan.isNotEmpty() && !value) {
-                        val data = hashMapOf(
-                            "id" to 0,
-                            "idForum" to forumId,
-                            "isiPesan" to pesan,
-                            "fotoOrtu" to foto,
-                            "namaOrtu" to nama,
-                            "fotoPesan" to null,
-                            "tanggal" to currentDate.format(formatterDate),
-                            "jam" to currentTime.format(formatterTime)
-                        )
-                        db.collection("Forum").document(forumId).set(data)
-                            .addOnCompleteListener {
-                                finish()
+                        if (pesan.isNotEmpty() && !value) {
+                            val data = hashMapOf(
+                                "id" to 0,
+                                "idForum" to forumId,
+                                "isiPesan" to pesan,
+                                "fotoOrtu" to foto,
+                                "namaOrtu" to nama,
+                                "fotoPesan" to null,
+                                "tanggal" to currentDate.format(formatterDate),
+                                "jam" to currentTime.format(formatterTime)
+                            )
+                            dbRef.child("Forum").child(forumId).setValue(data)
+                                .addOnCompleteListener {
+                                    finish()
+                                }
+                        } else if (pesan.isNotEmpty() && value) {
+                            val storage = str.child("Forum/${forumId}/$namaFile")
+                            storage.putFile(pUri).addOnCompleteListener {
+                                storage.downloadUrl.addOnCompleteListener { task ->
+                                    val data = hashMapOf(
+                                        "id" to 0,
+                                        "idForum" to forumId,
+                                        "namaOrtu" to nama,
+                                        "fotoOrtu" to foto,
+                                        "isiPesan" to pesan,
+                                        "fotoPesan" to task.result.toString(),
+                                        "tanggal" to currentDate.format(formatterDate),
+                                        "jam" to currentTime.format(formatterTime)
+                                    )
+                                    dbRef.child("Forum").child(forumId).setValue(data)
+                                        .addOnCompleteListener {
+                                            finish()
+                                        }
+                                }
                             }
-                    } else if (pesan.isNotEmpty() && value) {
-                        val storage = str.child("Forum/${forumId}/$namaFile")
-                        storage.putFile(pUri).addOnCompleteListener {
-                            storage.downloadUrl.addOnCompleteListener { task ->
-                                val data = hashMapOf(
-                                    "id" to 0,
-                                    "idForum" to forumId,
-                                    "namaOrtu" to nama,
-                                    "fotoOrtu" to foto,
-                                    "isiPesan" to pesan,
-                                    "fotoPesan" to task.result.toString(),
-                                    "tanggal" to currentDate.format(formatterDate),
-                                    "jam" to currentTime.format(formatterTime)
-                                )
-                                db.collection("Forum").document(forumId).set(data)
-                                    .addOnCompleteListener {
-                                        finish()
-                                    }
-                            }
+                        } else {
+                            binding.isiPesan.error = "Pesan Tidak Boleh Kosong!"
                         }
-                    } else {
-                        binding.isiPesan.error = "Pesan Tidak Boleh Kosong!"
                     }
                 }
-            }
+
+                override fun onCancelled(error: DatabaseError) {
+                    // Handle the error
+                    Log.e("DataAnak", "Error: ${error.message}")
+                }
+            })
+//            Firebase.firestore.collection("Forum").get().addOnSuccessListener { forum ->
+//                hideKeyboard()
+//
+//                val pesan = binding.isiPesan.text.toString()
+//
+//                val currentTime = LocalTime.now()
+//                val formatterTime = DateTimeFormatter.ofPattern("HH:mm")
+//
+//                val currentDate = LocalDate.now()
+//                val formatterDate = DateTimeFormatter.ofPattern("dd MMMM yyyy")
+//
+//                val forumId = getRandomString()
+//
+//                if (forum != null && !forum.isEmpty && forumId.isNotEmpty()) {
+//                    val forumSize = forum.size()
+//
+//                    if (pesan.isNotEmpty() && !value) {
+//                        val data = hashMapOf(
+//                            "id" to forumSize,
+//                            "idForum" to forumId,
+//                            "isiPesan" to pesan,
+//                            "fotoOrtu" to foto,
+//                            "namaOrtu" to nama,
+//                            "fotoPesan" to null,
+//                            "tanggal" to currentDate.format(formatterDate),
+//                            "jam" to currentTime.format(formatterTime)
+//                        )
+//                        db.collection("Forum").document(forumId).set(data)
+//                            .addOnCompleteListener {
+//                                finish()
+//                            }
+//                    } else if (pesan.isNotEmpty() && value) {
+//                        val storage = str.child("Forum/${forumId}/$namaFile")
+//                        storage.putFile(pUri).addOnCompleteListener {
+//                            storage.downloadUrl.addOnCompleteListener { task ->
+//                                val data = hashMapOf(
+//                                    "id" to forumSize,
+//                                    "idForum" to forumId,
+//                                    "namaOrtu" to nama,
+//                                    "fotoOrtu" to foto,
+//                                    "isiPesan" to pesan,
+//                                    "fotoPesan" to task.result.toString(),
+//                                    "tanggal" to currentDate.format(formatterDate),
+//                                    "jam" to currentTime.format(formatterTime)
+//                                )
+//                                db.collection("Forum").document(forumId).set(data)
+//                                    .addOnCompleteListener {
+//                                        finish()
+//                                    }
+//                            }
+//                        }
+//                    } else {
+//                        binding.isiPesan.error = "Pesan Tidak Boleh Kosong!"
+//                    }
+//                } else {
+//                    if (pesan.isNotEmpty() && !value) {
+//                        val data = hashMapOf(
+//                            "id" to 0,
+//                            "idForum" to forumId,
+//                            "isiPesan" to pesan,
+//                            "fotoOrtu" to foto,
+//                            "namaOrtu" to nama,
+//                            "fotoPesan" to null,
+//                            "tanggal" to currentDate.format(formatterDate),
+//                            "jam" to currentTime.format(formatterTime)
+//                        )
+//                        db.collection("Forum").document(forumId).set(data)
+//                            .addOnCompleteListener {
+//                                finish()
+//                            }
+//                    } else if (pesan.isNotEmpty() && value) {
+//                        val storage = str.child("Forum/${forumId}/$namaFile")
+//                        storage.putFile(pUri).addOnCompleteListener {
+//                            storage.downloadUrl.addOnCompleteListener { task ->
+//                                val data = hashMapOf(
+//                                    "id" to 0,
+//                                    "idForum" to forumId,
+//                                    "namaOrtu" to nama,
+//                                    "fotoOrtu" to foto,
+//                                    "isiPesan" to pesan,
+//                                    "fotoPesan" to task.result.toString(),
+//                                    "tanggal" to currentDate.format(formatterDate),
+//                                    "jam" to currentTime.format(formatterTime)
+//                                )
+//                                db.collection("Forum").document(forumId).set(data)
+//                                    .addOnCompleteListener {
+//                                        finish()
+//                                    }
+//                            }
+//                        }
+//                    } else {
+//                        binding.isiPesan.error = "Pesan Tidak Boleh Kosong!"
+//                    }
+//                }
+//            }
         }
     }
 

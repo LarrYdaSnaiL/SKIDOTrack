@@ -43,7 +43,7 @@
         android:layout_below="@+id/logo"
         android:layout_centerHorizontal="true"
         android:fontFamily="@font/poppinsbold"
-        android:text="SKIDOTrack"
+        android:text="SKiDOTrack"
         android:textColor="@color/black"
         android:textSize="20sp" />
 
@@ -76,6 +76,7 @@
                 android:fontFamily="@font/poppinssemibold"
                 android:hint="Nama Lengkap"
                 android:includeFontPadding="false"
+                android:inputType="text"
                 android:paddingStart="5dp"
                 android:textColor="@color/black"
                 android:textCursorDrawable="@null"

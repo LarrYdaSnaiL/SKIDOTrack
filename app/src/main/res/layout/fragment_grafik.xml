@@ -73,11 +73,11 @@
                     <com.github.mikephil.charting.charts.LineChart
                         android:id="@+id/chartTMU"
                         android:layout_width="match_parent"
-                        android:layout_height="150dp"
+                        android:layout_height="200dp"
                         android:layout_alignParentStart="true"
                         android:layout_alignParentTop="true"
-                        android:layout_alignParentBottom="true"
-                        android:layout_toStartOf="@id/infoTMU" />
+                        android:layout_alignParentEnd="true"
+                        android:layout_alignParentBottom="true" />
 
                     <ImageView
                         android:id="@+id/infoTMU"
@@ -138,11 +138,11 @@
                     <com.github.mikephil.charting.charts.LineChart
                         android:id="@+id/chartBBMU"
                         android:layout_width="match_parent"
-                        android:layout_height="150dp"
+                        android:layout_height="200dp"
                         android:layout_alignParentStart="true"
                         android:layout_alignParentTop="true"
-                        android:layout_alignParentBottom="true"
-                        android:layout_toStartOf="@id/infoBBMU" />
+                        android:layout_alignParentEnd="true"
+                        android:layout_alignParentBottom="true" />
 
                     <ImageView
                         android:id="@+id/infoBBMU"
@@ -204,11 +204,11 @@
                     <com.github.mikephil.charting.charts.LineChart
                         android:id="@+id/chartBBMT"
                         android:layout_width="match_parent"
-                        android:layout_height="150dp"
+                        android:layout_height="200dp"
                         android:layout_alignParentStart="true"
                         android:layout_alignParentTop="true"
-                        android:layout_alignParentBottom="true"
-                        android:layout_toStartOf="@id/infoBBMT" />
+                        android:layout_alignParentEnd="true"
+                        android:layout_alignParentBottom="true" />
 
                     <ImageView
                         android:id="@+id/infoBBMT"
@@ -269,11 +269,11 @@
                     <com.github.mikephil.charting.charts.LineChart
                         android:id="@+id/chartIMTMU"
                         android:layout_width="match_parent"
-                        android:layout_height="150dp"
+                        android:layout_height="200dp"
                         android:layout_alignParentStart="true"
                         android:layout_alignParentTop="true"
-                        android:layout_alignParentBottom="true"
-                        android:layout_toStartOf="@id/infoIMTMU" />
+                        android:layout_alignParentEnd="true"
+                        android:layout_alignParentBottom="true" />
 
                     <ImageView
                         android:id="@+id/infoIMTMU"

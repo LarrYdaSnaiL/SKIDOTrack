@@ -43,7 +43,7 @@
         android:layout_below="@+id/logo"
         android:layout_centerHorizontal="true"
         android:fontFamily="@font/poppinsbold"
-        android:text="SKIDOTrack"
+        android:text="SKiDOTrack"
         android:textColor="@color/black"
         android:textSize="20sp" />
 

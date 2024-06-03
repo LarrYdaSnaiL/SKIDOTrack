@@ -3,23 +3,14 @@ package com.susaidsekuad.skidotrack.activities
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
-import android.graphics.drawable.Drawable
 import android.os.Bundle
 import android.text.InputType
-import android.util.Log
 import android.view.View
 import android.view.inputmethod.InputMethodManager
 import android.widget.Toast
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.content.res.ResourcesCompat
-import androidx.core.graphics.drawable.toDrawable
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
-import com.google.firebase.Firebase
 import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.firestore.firestore
 import com.susaidsekuad.skidotrack.R
 import com.susaidsekuad.skidotrack.databinding.ActivityMasukBinding
 
@@ -53,6 +44,7 @@ class MasukActivity : AppCompatActivity() {
                                 Toast.LENGTH_SHORT
                             ).show()
                             startActivity(Intent(this, DataAnakActivity::class.java))
+                            finish()
                         } else {
                             Toast.makeText(
                                 this,

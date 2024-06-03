@@ -19,227 +19,227 @@ fun calculateBMIMU(
     weight: Float,
     height: Float,
     birthDate: String,
+    dateInserted: String,
     jkAnak: String,
     jenisUkur: String
 ): Float {
     val bmi = bmi(weight, height)
-
-    return when (jkAnak) {
+    val number = when (jkAnak) {
         "Laki-Laki" -> {
-            when (totalMonths(birthDate)) {
+            when (insertedMonths(birthDate, dateInserted)) {
                 0 -> {
                     val median = 13.4f
                     if (bmi < median) {
-                        (bmi - median) / (12.2f - bmi)
+                        (bmi - median) / (median - 12.2f)
                     } else {
-                        (bmi - median) / (14.8f - bmi)
+                        (bmi - median) / (14.8f - median)
                     }
                 }
 
                 1 -> {
                     val median = 14.9f
                     if (bmi < median) {
-                        (bmi - median) / (13.6f - bmi)
+                        (bmi - median) / (median - 13.6f)
                     } else {
-                        (bmi - median) / (16.3f - bmi)
+                        (bmi - median) / (16.3f - median)
                     }
                 }
 
                 2 -> {
                     val median = 16.3f
                     if (bmi < median) {
-                        (bmi - median) / (15.0f - bmi)
+                        (bmi - median) / (median - 15.0f)
                     } else {
-                        (bmi - median) / (17.8f - bmi)
+                        (bmi - median) / (17.8f - median)
                     }
                 }
 
                 3 -> {
                     val median = 16.9f
                     if (bmi < median) {
-                        (bmi - median) / (15.5f - bmi)
+                        (bmi - median) / (median - 15.5f)
                     } else {
-                        (bmi - median) / (18.4f - bmi)
+                        (bmi - median) / (18.4f - median)
                     }
                 }
 
                 4 -> {
                     val median = 17.2f
                     if (bmi < median) {
-                        (bmi - median) / (15.8f - bmi)
+                        (bmi - median) / (median - 15.8f)
                     } else {
-                        (bmi - median) / (18.7f - bmi)
+                        (bmi - median) / (18.7f - median)
                     }
                 }
 
                 5 -> {
                     val median = 17.3f
                     if (bmi < median) {
-                        (bmi - median) / (15.9f - bmi)
+                        (bmi - median) / (median - 15.9f)
                     } else {
-                        (bmi - median) / (18.8f - bmi)
+                        (bmi - median) / (18.8f - median)
                     }
                 }
 
                 6 -> {
                     val median = 17.3f
                     if (bmi < median) {
-                        (bmi - median) / (16.0f - bmi)
+                        (bmi - median) / (median - 16.0f)
                     } else {
-                        (bmi - median) / (18.8f - bmi)
+                        (bmi - median) / (18.8f - median)
                     }
                 }
 
                 7 -> {
                     val median = 17.3f
                     if (bmi < median) {
-                        (bmi - median) / (16.0f - bmi)
+                        (bmi - median) / (median - 16.0f)
                     } else {
-                        (bmi - median) / (18.8f - bmi)
+                        (bmi - median) / (18.8f - median)
                     }
                 }
 
                 8 -> {
                     val median = 17.3f
                     if (bmi < median) {
-                        (bmi - median) / (15.9f - bmi)
+                        (bmi - median) / (median - 15.9f)
                     } else {
-                        (bmi - median) / (18.6f - bmi)
+                        (bmi - median) / (18.6f - median)
                     }
                 }
 
                 9 -> {
                     val median = 17.2f
                     if (bmi < median) {
-                        (bmi - median) / (15.8f - bmi)
+                        (bmi - median) / (median - 15.8f)
                     } else {
-                        (bmi - median) / (18.6f - bmi)
+                        (bmi - median) / (18.6f - median)
                     }
                 }
 
                 10 -> {
                     val median = 17.0f
                     if (bmi < median) {
-                        (bmi - median) / (15.7f - bmi)
+                        (bmi - median) / (median - 15.7f)
                     } else {
-                        (bmi - median) / (18.5f - bmi)
+                        (bmi - median) / (18.5f - median)
                     }
                 }
 
                 11 -> {
                     val median = 16.9f
                     if (bmi < median) {
-                        (bmi - median) / (15.6f - bmi)
+                        (bmi - median) / (median - 15.6f)
                     } else {
-                        (bmi - median) / (18.4f - bmi)
+                        (bmi - median) / (18.4f - median)
                     }
                 }
 
                 12 -> {
                     val median = 16.8f
                     if (bmi < median) {
-                        (bmi - median) / (15.5f - bmi)
+                        (bmi - median) / (median - 15.5f)
                     } else {
-                        (bmi - median) / (18.2f - bmi)
+                        (bmi - median) / (18.2f - median)
                     }
                 }
 
                 13 -> {
                     val median = 16.7f
                     if (bmi < median) {
-                        (bmi - median) / (15.4f - bmi)
+                        (bmi - median) / (median - 15.4f)
                     } else {
-                        (bmi - median) / (18.1f - bmi)
+                        (bmi - median) / (18.1f - median)
                     }
                 }
 
                 14 -> {
                     val median = 16.6f
                     if (bmi < median) {
-                        (bmi - median) / (15.3f - bmi)
+                        (bmi - median) / (median - 15.3f)
                     } else {
-                        (bmi - median) / (18.0f - bmi)
+                        (bmi - median) / (18.0f - median)
                     }
                 }
 
                 15 -> {
                     val median = 16.4f
                     if (bmi < median) {
-                        (bmi - median) / (15.2f - bmi)
+                        (bmi - median) / (median - 15.2f)
                     } else {
-                        (bmi - median) / (17.8f - bmi)
+                        (bmi - median) / (17.8f - median)
                     }
                 }
 
                 16 -> {
                     val median = 16.3f
                     if (bmi < median) {
-                        (bmi - median) / (15.1f - bmi)
+                        (bmi - median) / (median - 15.1f)
                     } else {
-                        (bmi - median) / (17.7f - bmi)
+                        (bmi - median) / (17.7f - median)
                     }
                 }
 
                 17 -> {
                     val median = 16.2f
                     if (bmi < median) {
-                        (bmi - median) / (15.0f - bmi)
+                        (bmi - median) / (median - 15.0f)
                     } else {
-                        (bmi - median) / (17.6f - bmi)
+                        (bmi - median) / (17.6f - median)
                     }
                 }
 
                 18 -> {
                     val median = 16.1f
                     if (bmi < median) {
-                        (bmi - median) / (14.9f - bmi)
+                        (bmi - median) / (median - 14.9f)
                     } else {
-                        (bmi - median) / (17.5f - bmi)
+                        (bmi - median) / (17.5f - median)
                     }
                 }
 
                 19 -> {
                     val median = 16.1f
                     if (bmi < median) {
-                        (bmi - median) / (14.9f - bmi)
+                        (bmi - median) / (median - 14.9f)
                     } else {
-                        (bmi - median) / (17.4f - bmi)
+                        (bmi - median) / (17.4f - median)
                     }
                 }
 
                 20 -> {
                     val median = 16.0f
                     if (bmi < median) {
-                        (bmi - median) / (14.8f - bmi)
+                        (bmi - median) / (median - 14.8f)
                     } else {
-                        (bmi - median) / (17.3f - bmi)
+                        (bmi - median) / (17.3f - median)
                     }
                 }
 
                 21 -> {
                     val median = 15.9f
                     if (bmi < median) {
-                        (bmi - median) / (14.7f - bmi)
+                        (bmi - median) / (median - 14.7f)
                     } else {
-                        (bmi - median) / (17.2f - bmi)
+                        (bmi - median) / (17.2f - median)
                     }
                 }
 
                 22 -> {
                     val median = 15.8f
                     if (bmi < median) {
-                        (bmi - median) / (14.7f - bmi)
+                        (bmi - median) / (median - 14.7f)
                     } else {
-                        (bmi - median) / (17.2f - bmi)
+                        (bmi - median) / (17.2f - median)
                     }
                 }
 
                 23 -> {
                     val median = 15.8f
                     if (bmi < median) {
-                        (bmi - median) / (14.6f - bmi)
+                        (bmi - median) / (median - 14.6f)
                     } else {
-                        (bmi - median) / (17.1f - bmi)
+                        (bmi - median) / (17.1f - median)
                     }
                 }
 
@@ -247,16 +247,16 @@ fun calculateBMIMU(
                     if (jenisUkur == "Telentang") {
                         val median = 15.7f
                         if (bmi < median) {
-                            (bmi - median) / (14.6f - bmi)
+                            (bmi - median) / (median - 14.6f)
                         } else {
-                            (bmi - median) / (17.1f - bmi)
+                            (bmi - median) / (17.1f - median)
                         }
                     } else {
                         val median = 16.0f
                         if (bmi < median) {
-                            (bmi - median) / (14.8f - bmi)
+                            (bmi - median) / (median - 14.8f)
                         } else {
-                            (bmi - median) / (17.3f - bmi)
+                            (bmi - median) / (17.3f - median)
                         }
                     }
                 }
@@ -264,324 +264,324 @@ fun calculateBMIMU(
                 25 -> {
                     val median = 16.0f
                     if (bmi < median) {
-                        (bmi - median) / (14.8f - bmi)
+                        (bmi - median) / (median - 14.8f)
                     } else {
-                        (bmi - median) / (17.3f - bmi)
+                        (bmi - median) / (17.3f - median)
                     }
                 }
 
                 26 -> {
                     val median = 15.9f
                     if (bmi < median) {
-                        (bmi - median) / (14.8f - bmi)
+                        (bmi - median) / (median - 14.8f)
                     } else {
-                        (bmi - median) / (17.3f - bmi)
+                        (bmi - median) / (17.3f - median)
                     }
                 }
 
                 27 -> {
                     val median = 15.9f
                     if (bmi < median) {
-                        (bmi - median) / (14.7f - bmi)
+                        (bmi - median) / (median - 14.7f)
                     } else {
-                        (bmi - median) / (17.2f - bmi)
+                        (bmi - median) / (17.2f - median)
                     }
                 }
 
                 28 -> {
                     val median = 15.9f
                     if (bmi < median) {
-                        (bmi - median) / (14.7f - bmi)
+                        (bmi - median) / (median - 14.7f)
                     } else {
-                        (bmi - median) / (17.2f - bmi)
+                        (bmi - median) / (17.2f - median)
                     }
                 }
 
                 29 -> {
                     val median = 15.8f
                     if (bmi < median) {
-                        (bmi - median) / (14.7f - bmi)
+                        (bmi - median) / (median - 14.7f)
                     } else {
-                        (bmi - median) / (17.1f - bmi)
+                        (bmi - median) / (17.1f - median)
                     }
                 }
 
                 30 -> {
                     val median = 15.8f
                     if (bmi < median) {
-                        (bmi - median) / (14.6f - bmi)
+                        (bmi - median) / (median - 14.6f)
                     } else {
-                        (bmi - median) / (17.1f - bmi)
+                        (bmi - median) / (17.1f - median)
                     }
                 }
 
                 31 -> {
                     val median = 15.8f
                     if (bmi < median) {
-                        (bmi - median) / (14.6f - bmi)
+                        (bmi - median) / (median - 14.6f)
                     } else {
-                        (bmi - median) / (17.1f - bmi)
+                        (bmi - median) / (17.1f - median)
                     }
                 }
 
                 32 -> {
                     val median = 15.7f
                     if (bmi < median) {
-                        (bmi - median) / (14.6f - bmi)
+                        (bmi - median) / (median - 14.6f)
                     } else {
-                        (bmi - median) / (17.0f - bmi)
+                        (bmi - median) / (17.0f - median)
                     }
                 }
 
                 33 -> {
                     val median = 15.7f
                     if (bmi < median) {
-                        (bmi - median) / (14.5f - bmi)
+                        (bmi - median) / (median - 14.5f)
                     } else {
-                        (bmi - median) / (17.0f - bmi)
+                        (bmi - median) / (17.0f - median)
                     }
                 }
 
                 34 -> {
                     val median = 15.7f
                     if (bmi < median) {
-                        (bmi - median) / (14.5f - bmi)
+                        (bmi - median) / (median - 14.5f)
                     } else {
-                        (bmi - median) / (17.0f - bmi)
+                        (bmi - median) / (17.0f - median)
                     }
                 }
 
                 35 -> {
                     val median = 15.6f
                     if (bmi < median) {
-                        (bmi - median) / (14.5f - bmi)
+                        (bmi - median) / (median - 14.5f)
                     } else {
-                        (bmi - median) / (16.9f - bmi)
+                        (bmi - median) / (16.9f - median)
                     }
                 }
 
                 36 -> {
                     val median = 15.6f
                     if (bmi < median) {
-                        (bmi - median) / (14.4f - bmi)
+                        (bmi - median) / (median - 14.4f)
                     } else {
-                        (bmi - median) / (16.9f - bmi)
+                        (bmi - median) / (16.9f - median)
                     }
                 }
 
                 37 -> {
                     val median = 15.6f
                     if (bmi < median) {
-                        (bmi - median) / (14.4f - bmi)
+                        (bmi - median) / (median - 14.4f)
                     } else {
-                        (bmi - median) / (16.9f - bmi)
+                        (bmi - median) / (16.9f - median)
                     }
                 }
 
                 38 -> {
                     val median = 15.5f
                     if (bmi < median) {
-                        (bmi - median) / (14.4f - bmi)
+                        (bmi - median) / (median - 14.4f)
                     } else {
-                        (bmi - median) / (16.8f - bmi)
+                        (bmi - median) / (16.8f - median)
                     }
                 }
 
                 39 -> {
                     val median = 15.5f
                     if (bmi < median) {
-                        (bmi - median) / (14.3f - bmi)
+                        (bmi - median) / (median - 14.3f)
                     } else {
-                        (bmi - median) / (16.8f - bmi)
+                        (bmi - median) / (16.8f - median)
                     }
                 }
 
                 40 -> {
                     val median = 15.5f
                     if (bmi < median) {
-                        (bmi - median) / (14.3f - bmi)
+                        (bmi - median) / (median - 14.3f)
                     } else {
-                        (bmi - median) / (16.8f - bmi)
+                        (bmi - median) / (16.8f - median)
                     }
                 }
 
                 41 -> {
                     val median = 15.5f
                     if (bmi < median) {
-                        (bmi - median) / (14.3f - bmi)
+                        (bmi - median) / (median - 14.3f)
                     } else {
-                        (bmi - median) / (16.8f - bmi)
+                        (bmi - median) / (16.8f - median)
                     }
                 }
 
                 42 -> {
                     val median = 15.4f
                     if (bmi < median) {
-                        (bmi - median) / (14.3f - bmi)
+                        (bmi - median) / (median - 14.3f)
                     } else {
-                        (bmi - median) / (16.8f - bmi)
+                        (bmi - median) / (16.8f - median)
                     }
                 }
 
                 43 -> {
                     val median = 15.4f
                     if (bmi < median) {
-                        (bmi - median) / (14.2f - bmi)
+                        (bmi - median) / (median - 14.2f)
                     } else {
-                        (bmi - median) / (16.7f - bmi)
+                        (bmi - median) / (16.7f - median)
                     }
                 }
 
                 44 -> {
                     val median = 15.4f
                     if (bmi < median) {
-                        (bmi - median) / (14.2f - bmi)
+                        (bmi - median) / (median - 14.2f)
                     } else {
-                        (bmi - median) / (16.7f - bmi)
+                        (bmi - median) / (16.7f - median)
                     }
                 }
 
                 45 -> {
                     val median = 15.4f
                     if (bmi < median) {
-                        (bmi - median) / (14.2f - bmi)
+                        (bmi - median) / (median - 14.2f)
                     } else {
-                        (bmi - median) / (16.7f - bmi)
+                        (bmi - median) / (16.7f - median)
                     }
                 }
 
                 46 -> {
                     val median = 15.4f
                     if (bmi < median) {
-                        (bmi - median) / (14.2f - bmi)
+                        (bmi - median) / (median - 14.2f)
                     } else {
-                        (bmi - median) / (16.7f - bmi)
+                        (bmi - median) / (16.7f - median)
                     }
                 }
 
                 47 -> {
                     val median = 15.3f
                     if (bmi < median) {
-                        (bmi - median) / (14.2f - bmi)
+                        (bmi - median) / (median - 14.2f)
                     } else {
-                        (bmi - median) / (16.7f - bmi)
+                        (bmi - median) / (16.7f - median)
                     }
                 }
 
                 48 -> {
                     val median = 15.3f
                     if (bmi < median) {
-                        (bmi - median) / (14.1f - bmi)
+                        (bmi - median) / (median - 14.1f)
                     } else {
-                        (bmi - median) / (16.7f - bmi)
+                        (bmi - median) / (16.7f - median)
                     }
                 }
 
                 49 -> {
                     val median = 15.3f
                     if (bmi < median) {
-                        (bmi - median) / (14.1f - bmi)
+                        (bmi - median) / (median - 14.1f)
                     } else {
-                        (bmi - median) / (16.7f - bmi)
+                        (bmi - median) / (16.7f - median)
                     }
                 }
 
                 50 -> {
                     val median = 15.3f
                     if (bmi < median) {
-                        (bmi - median) / (14.1f - bmi)
+                        (bmi - median) / (median - 14.1f)
                     } else {
-                        (bmi - median) / (16.7f - bmi)
+                        (bmi - median) / (16.7f - median)
                     }
                 }
 
                 51 -> {
                     val median = 15.3f
                     if (bmi < median) {
-                        (bmi - median) / (14.1f - bmi)
+                        (bmi - median) / (median - 14.1f)
                     } else {
-                        (bmi - median) / (16.6f - bmi)
+                        (bmi - median) / (16.6f - median)
                     }
                 }
 
                 52 -> {
                     val median = 15.3f
                     if (bmi < median) {
-                        (bmi - median) / (14.1f - bmi)
+                        (bmi - median) / (median - 14.1f)
                     } else {
-                        (bmi - median) / (16.6f - bmi)
+                        (bmi - median) / (16.6f - median)
                     }
                 }
 
                 53 -> {
                     val median = 15.3f
                     if (bmi < median) {
-                        (bmi - median) / (14.1f - bmi)
+                        (bmi - median) / (median - 14.1f)
                     } else {
-                        (bmi - median) / (16.6f - bmi)
+                        (bmi - median) / (16.6f - median)
                     }
                 }
 
                 54 -> {
                     val median = 15.3f
                     if (bmi < median) {
-                        (bmi - median) / (14.0f - bmi)
+                        (bmi - median) / (median - 14.0f)
                     } else {
-                        (bmi - median) / (16.6f - bmi)
+                        (bmi - median) / (16.6f - median)
                     }
                 }
 
                 55 -> {
                     val median = 15.2f
                     if (bmi < median) {
-                        (bmi - median) / (14.0f - bmi)
+                        (bmi - median) / (median - 14.0f)
                     } else {
-                        (bmi - median) / (16.6f - bmi)
+                        (bmi - median) / (16.6f - median)
                     }
                 }
 
                 56 -> {
                     val median = 15.2f
                     if (bmi < median) {
-                        (bmi - median) / (14.0f - bmi)
+                        (bmi - median) / (median - 14.0f)
                     } else {
-                        (bmi - median) / (16.6f - bmi)
+                        (bmi - median) / (16.6f - median)
                     }
                 }
 
                 57 -> {
                     val median = 15.2f
                     if (bmi < median) {
-                        (bmi - median) / (14.0f - bmi)
+                        (bmi - median) / (median - 14.0f)
                     } else {
-                        (bmi - median) / (16.6f - bmi)
+                        (bmi - median) / (16.6f - median)
                     }
                 }
 
                 58 -> {
                     val median = 15.2f
                     if (bmi < median) {
-                        (bmi - median) / (14.0f - bmi)
+                        (bmi - median) / (median - 14.0f)
                     } else {
-                        (bmi - median) / (16.6f - bmi)
+                        (bmi - median) / (16.6f - median)
                     }
                 }
 
                 59 -> {
                     val median = 15.2f
                     if (bmi < median) {
-                        (bmi - median) / (14.0f - bmi)
+                        (bmi - median) / (median - 14.0f)
                     } else {
-                        (bmi - median) / (16.6f - bmi)
+                        (bmi - median) / (16.6f - median)
                     }
                 }
 
                 60 -> {
                     val median = 15.2f
                     if (bmi < median) {
-                        (bmi - median) / (14.0f - bmi)
+                        (bmi - median) / (median - 14.0f)
                     } else {
-                        (bmi - median) / (16.6f - bmi)
+                        (bmi - median) / (16.6f - median)
                     }
                 }
 
@@ -592,220 +592,220 @@ fun calculateBMIMU(
         }
 
         "Perempuan" -> {
-            when (totalMonths(birthDate)) {
+            when (insertedMonths(birthDate, dateInserted)) {
                 0 -> {
                     val median = 13.3f
                     if (bmi < median) {
-                        (bmi - median) / (12.2f - bmi)
+                        (bmi - median) / (median - 12.2f)
                     } else {
-                        (bmi - median) / (14.6f - bmi)
+                        (bmi - median) / (14.6f - median)
                     }
                 }
 
                 1 -> {
                     val median = 14.6f
                     if (bmi < median) {
-                        (bmi - median) / (13.2f - bmi)
+                        (bmi - median) / (median - 13.2f)
                     } else {
-                        (bmi - median) / (16.0f - bmi)
+                        (bmi - median) / (16.0f - median)
                     }
                 }
 
                 2 -> {
                     val median = 15.8f
                     if (bmi < median) {
-                        (bmi - median) / (14.3f - bmi)
+                        (bmi - median) / (median - 14.3f)
                     } else {
-                        (bmi - median) / (17.3f - bmi)
+                        (bmi - median) / (17.3f - median)
                     }
                 }
 
                 3 -> {
                     val median = 16.4f
                     if (bmi < median) {
-                        (bmi - median) / (14.9f - bmi)
+                        (bmi - median) / (median - 14.9f)
                     } else {
-                        (bmi - median) / (17.8f - bmi)
+                        (bmi - median) / (17.8f - median)
                     }
                 }
 
                 4 -> {
                     val median = 16.7f
                     if (bmi < median) {
-                        (bmi - median) / (15.2f - bmi)
+                        (bmi - median) / (median - 15.2f)
                     } else {
-                        (bmi - median) / (18.3f - bmi)
+                        (bmi - median) / (18.3f - median)
                     }
                 }
 
                 5 -> {
                     val median = 16.8f
                     if (bmi < median) {
-                        (bmi - median) / (15.4f - bmi)
+                        (bmi - median) / (median - 15.4f)
                     } else {
-                        (bmi - median) / (18.4f - bmi)
+                        (bmi - median) / (18.4f - median)
                     }
                 }
 
                 6 -> {
                     val median = 16.9f
                     if (bmi < median) {
-                        (bmi - median) / (15.5f - bmi)
+                        (bmi - median) / (median - 15.5f)
                     } else {
-                        (bmi - median) / (18.5f - bmi)
+                        (bmi - median) / (18.5f - median)
                     }
                 }
 
                 7 -> {
                     val median = 16.9f
                     if (bmi < median) {
-                        (bmi - median) / (15.5f - bmi)
+                        (bmi - median) / (median - 15.5f)
                     } else {
-                        (bmi - median) / (18.5f - bmi)
+                        (bmi - median) / (18.5f - median)
                     }
                 }
 
                 8 -> {
                     val median = 16.8f
                     if (bmi < median) {
-                        (bmi - median) / (15.4f - bmi)
+                        (bmi - median) / (median - 15.4f)
                     } else {
-                        (bmi - median) / (18.4f - bmi)
+                        (bmi - median) / (18.4f - median)
                     }
                 }
 
                 9 -> {
                     val median = 16.7f
                     if (bmi < median) {
-                        (bmi - median) / (15.3f - bmi)
+                        (bmi - median) / (median - 15.3f)
                     } else {
-                        (bmi - median) / (18.3f - bmi)
+                        (bmi - median) / (18.3f - median)
                     }
                 }
 
                 10 -> {
                     val median = 16.6f
                     if (bmi < median) {
-                        (bmi - median) / (15.2f - bmi)
+                        (bmi - median) / (median - 15.2f)
                     } else {
-                        (bmi - median) / (18.2f - bmi)
+                        (bmi - median) / (18.2f - median)
                     }
                 }
 
                 11 -> {
                     val median = 16.5f
                     if (bmi < median) {
-                        (bmi - median) / (15.1f - bmi)
+                        (bmi - median) / (median - 15.1f)
                     } else {
-                        (bmi - median) / (18.0f - bmi)
+                        (bmi - median) / (18.0f - median)
                     }
                 }
 
                 12 -> {
                     val median = 16.4f
                     if (bmi < median) {
-                        (bmi - median) / (15.0f - bmi)
+                        (bmi - median) / (median - 15.0f)
                     } else {
-                        (bmi - median) / (17.9f - bmi)
+                        (bmi - median) / (17.9f - median)
                     }
                 }
 
                 13 -> {
                     val median = 16.3f
                     if (bmi < median) {
-                        (bmi - median) / (14.9f - bmi)
+                        (bmi - median) / (median - 14.9f)
                     } else {
-                        (bmi - median) / (17.7f - bmi)
+                        (bmi - median) / (17.7f - median)
                     }
                 }
 
                 14 -> {
                     val median = 16.1f
                     if (bmi < median) {
-                        (bmi - median) / (14.8f - bmi)
+                        (bmi - median) / (median - 14.8f)
                     } else {
-                        (bmi - median) / (17.6f - bmi)
+                        (bmi - median) / (17.6f - median)
                     }
                 }
 
                 15 -> {
                     val median = 16.0f
                     if (bmi < median) {
-                        (bmi - median) / (14.7f - bmi)
+                        (bmi - median) / (median - 14.7f)
                     } else {
-                        (bmi - median) / (17.5f - bmi)
+                        (bmi - median) / (17.5f - median)
                     }
                 }
 
                 16 -> {
                     val median = 15.9f
                     if (bmi < median) {
-                        (bmi - median) / (14.6f - bmi)
+                        (bmi - median) / (median - 14.6f)
                     } else {
-                        (bmi - median) / (17.4f - bmi)
+                        (bmi - median) / (17.4f - median)
                     }
                 }
 
                 17 -> {
                     val median = 15.8f
                     if (bmi < median) {
-                        (bmi - median) / (14.5f - bmi)
+                        (bmi - median) / (median - 14.5f)
                     } else {
-                        (bmi - median) / (17.3f - bmi)
+                        (bmi - median) / (17.3f - median)
                     }
                 }
 
                 18 -> {
                     val median = 15.7f
                     if (bmi < median) {
-                        (bmi - median) / (14.4f - bmi)
+                        (bmi - median) / (median - 14.4f)
                     } else {
-                        (bmi - median) / (17.2f - bmi)
+                        (bmi - median) / (17.2f - median)
                     }
                 }
 
                 19 -> {
                     val median = 15.7f
                     if (bmi < median) {
-                        (bmi - median) / (14.4f - bmi)
+                        (bmi - median) / (median - 14.4f)
                     } else {
-                        (bmi - median) / (17.1f - bmi)
+                        (bmi - median) / (17.1f - median)
                     }
                 }
 
                 20 -> {
                     val median = 15.6f
                     if (bmi < median) {
-                        (bmi - median) / (14.3f - bmi)
+                        (bmi - median) / (median - 14.3f)
                     } else {
-                        (bmi - median) / (17.0f - bmi)
+                        (bmi - median) / (17.0f - median)
                     }
                 }
 
                 21 -> {
                     val median = 15.5f
                     if (bmi < median) {
-                        (bmi - median) / (14.3f - bmi)
+                        (bmi - median) / (median - 14.3f)
                     } else {
-                        (bmi - median) / (17.0f - bmi)
+                        (bmi - median) / (17.0f - median)
                     }
                 }
 
                 22 -> {
                     val median = 15.5f
                     if (bmi < median) {
-                        (bmi - median) / (14.2f - bmi)
+                        (bmi - median) / (median - 14.2f)
                     } else {
-                        (bmi - median) / (16.9f - bmi)
+                        (bmi - median) / (16.9f - median)
                     }
                 }
 
                 23 -> {
                     val median = 15.4f
                     if (bmi < median) {
-                        (bmi - median) / (14.2f - bmi)
+                        (bmi - median) / (median - 14.2f)
                     } else {
-                        (bmi - median) / (16.9f - bmi)
+                        (bmi - median) / (16.9f - median)
                     }
                 }
 
@@ -813,16 +813,16 @@ fun calculateBMIMU(
                     if (jenisUkur == "Telentang") {
                         val median = 15.4f
                         if (bmi < median) {
-                            (bmi - median) / (14.2f - bmi)
+                            (bmi - median) / (median - 14.2f)
                         } else {
-                            (bmi - median) / (16.9f - bmi)
+                            (bmi - median) / (16.9f - median)
                         }
                     } else {
                         val median = 15.7f
                         if (bmi < median) {
-                            (bmi - median) / (14.4f - bmi)
+                            (bmi - median) / (median - 14.4f)
                         } else {
-                            (bmi - median) / (17.1f - bmi)
+                            (bmi - median) / (17.1f - median)
                         }
                     }
                 }
@@ -830,324 +830,324 @@ fun calculateBMIMU(
                 25 -> {
                     val median = 15.7f
                     if (bmi < median) {
-                        (bmi - median) / (14.4f - bmi)
+                        (bmi - median) / (median - 14.4f)
                     } else {
-                        (bmi - median) / (17.1f - bmi)
+                        (bmi - median) / (17.1f - median)
                     }
                 }
 
                 26 -> {
                     val median = 15.6f
                     if (bmi < median) {
-                        (bmi - median) / (14.4f - bmi)
+                        (bmi - median) / (median - 14.4f)
                     } else {
-                        (bmi - median) / (17.0f - bmi)
+                        (bmi - median) / (17.0f - median)
                     }
                 }
 
                 27 -> {
                     val median = 15.6f
                     if (bmi < median) {
-                        (bmi - median) / (14.4f - bmi)
+                        (bmi - median) / (median - 14.4f)
                     } else {
-                        (bmi - median) / (17.0f - bmi)
+                        (bmi - median) / (17.0f - median)
                     }
                 }
 
                 28 -> {
                     val median = 15.6f
                     if (bmi < median) {
-                        (bmi - median) / (14.3f - bmi)
+                        (bmi - median) / (median - 14.3f)
                     } else {
-                        (bmi - median) / (17.0f - bmi)
+                        (bmi - median) / (17.0f - median)
                     }
                 }
 
                 29 -> {
                     val median = 15.6f
                     if (bmi < median) {
-                        (bmi - median) / (14.3f - bmi)
+                        (bmi - median) / (median - 14.3f)
                     } else {
-                        (bmi - median) / (17.0f - bmi)
+                        (bmi - median) / (17.0f - median)
                     }
                 }
 
                 30 -> {
                     val median = 15.5f
                     if (bmi < median) {
-                        (bmi - median) / (14.3f - bmi)
+                        (bmi - median) / (median - 14.3f)
                     } else {
-                        (bmi - median) / (16.9f - bmi)
+                        (bmi - median) / (16.9f - median)
                     }
                 }
 
                 31 -> {
                     val median = 15.5f
                     if (bmi < median) {
-                        (bmi - median) / (14.3f - bmi)
+                        (bmi - median) / (median - 14.3f)
                     } else {
-                        (bmi - median) / (16.9f - bmi)
+                        (bmi - median) / (16.9f - median)
                     }
                 }
 
                 32 -> {
                     val median = 15.5f
                     if (bmi < median) {
-                        (bmi - median) / (14.3f - bmi)
+                        (bmi - median) / (median - 14.3f)
                     } else {
-                        (bmi - median) / (16.9f - bmi)
+                        (bmi - median) / (16.9f - median)
                     }
                 }
 
                 33 -> {
                     val median = 15.5f
                     if (bmi < median) {
-                        (bmi - median) / (14.2f - bmi)
+                        (bmi - median) / (median - 14.2f)
                     } else {
-                        (bmi - median) / (16.9f - bmi)
+                        (bmi - median) / (16.9f - median)
                     }
                 }
 
                 34 -> {
                     val median = 15.4f
                     if (bmi < median) {
-                        (bmi - median) / (14.2f - bmi)
+                        (bmi - median) / (median - 14.2f)
                     } else {
-                        (bmi - median) / (16.8f - bmi)
+                        (bmi - median) / (16.8f - median)
                     }
                 }
 
                 35 -> {
                     val median = 15.4f
                     if (bmi < median) {
-                        (bmi - median) / (14.2f - bmi)
+                        (bmi - median) / (median - 14.2f)
                     } else {
-                        (bmi - median) / (16.8f - bmi)
+                        (bmi - median) / (16.8f - median)
                     }
                 }
 
                 36 -> {
                     val median = 15.4f
                     if (bmi < median) {
-                        (bmi - median) / (14.2f - bmi)
+                        (bmi - median) / (median - 14.2f)
                     } else {
-                        (bmi - median) / (16.8f - bmi)
+                        (bmi - median) / (16.8f - median)
                     }
                 }
 
                 37 -> {
                     val median = 15.4f
                     if (bmi < median) {
-                        (bmi - median) / (14.1f - bmi)
+                        (bmi - median) / (median - 14.1f)
                     } else {
-                        (bmi - median) / (16.8f - bmi)
+                        (bmi - median) / (16.8f - median)
                     }
                 }
 
                 38 -> {
                     val median = 15.4f
                     if (bmi < median) {
-                        (bmi - median) / (14.1f - bmi)
+                        (bmi - median) / (median - 14.1f)
                     } else {
-                        (bmi - median) / (16.8f - bmi)
+                        (bmi - median) / (16.8f - median)
                     }
                 }
 
                 39 -> {
                     val median = 15.3f
                     if (bmi < median) {
-                        (bmi - median) / (14.1f - bmi)
+                        (bmi - median) / (median - 14.1f)
                     } else {
-                        (bmi - median) / (16.8f - bmi)
+                        (bmi - median) / (16.8f - median)
                     }
                 }
 
                 40 -> {
                     val median = 15.3f
                     if (bmi < median) {
-                        (bmi - median) / (14.1f - bmi)
+                        (bmi - median) / (median - 14.1f)
                     } else {
-                        (bmi - median) / (16.8f - bmi)
+                        (bmi - median) / (16.8f - median)
                     }
                 }
 
                 41 -> {
                     val median = 15.3f
                     if (bmi < median) {
-                        (bmi - median) / (14.1f - bmi)
+                        (bmi - median) / (median - 14.1f)
                     } else {
-                        (bmi - median) / (16.8f - bmi)
+                        (bmi - median) / (16.8f - median)
                     }
                 }
 
                 42 -> {
                     val median = 15.3f
                     if (bmi < median) {
-                        (bmi - median) / (14.0f - bmi)
+                        (bmi - median) / (median - 14.0f)
                     } else {
-                        (bmi - median) / (16.8f - bmi)
+                        (bmi - median) / (16.8f - median)
                     }
                 }
 
                 43 -> {
                     val median = 15.3f
                     if (bmi < median) {
-                        (bmi - median) / (14.0f - bmi)
+                        (bmi - median) / (median - 14.0f)
                     } else {
-                        (bmi - median) / (16.8f - bmi)
+                        (bmi - median) / (16.8f - median)
                     }
                 }
 
                 44 -> {
                     val median = 15.3f
                     if (bmi < median) {
-                        (bmi - median) / (14.0f - bmi)
+                        (bmi - median) / (median - 14.0f)
                     } else {
-                        (bmi - median) / (16.8f - bmi)
+                        (bmi - median) / (16.8f - median)
                     }
                 }
 
                 45 -> {
                     val median = 15.3f
                     if (bmi < median) {
-                        (bmi - median) / (14.0f - bmi)
+                        (bmi - median) / (median - 14.0f)
                     } else {
-                        (bmi - median) / (16.8f - bmi)
+                        (bmi - median) / (16.8f - median)
                     }
                 }
 
                 46 -> {
                     val median = 15.3f
                     if (bmi < median) {
-                        (bmi - median) / (14.0f - bmi)
+                        (bmi - median) / (median - 14.0f)
                     } else {
-                        (bmi - median) / (16.8f - bmi)
+                        (bmi - median) / (16.8f - median)
                     }
                 }
 
                 47 -> {
                     val median = 15.3f
                     if (bmi < median) {
-                        (bmi - median) / (14.0f - bmi)
+                        (bmi - median) / (median - 14.0f)
                     } else {
-                        (bmi - median) / (16.8f - bmi)
+                        (bmi - median) / (16.8f - median)
                     }
                 }
 
                 48 -> {
                     val median = 15.3f
                     if (bmi < median) {
-                        (bmi - median) / (14.0f - bmi)
+                        (bmi - median) / (median - 14.0f)
                     } else {
-                        (bmi - median) / (16.8f - bmi)
+                        (bmi - median) / (16.8f - median)
                     }
                 }
 
                 49 -> {
                     val median = 15.3f
                     if (bmi < median) {
-                        (bmi - median) / (13.9f - bmi)
+                        (bmi - median) / (median - 13.9f)
                     } else {
-                        (bmi - median) / (16.8f - bmi)
+                        (bmi - median) / (16.8f - median)
                     }
                 }
 
                 50 -> {
                     val median = 15.3f
                     if (bmi < median) {
-                        (bmi - median) / (13.9f - bmi)
+                        (bmi - median) / (median - 13.9f)
                     } else {
-                        (bmi - median) / (16.8f - bmi)
+                        (bmi - median) / (16.8f - median)
                     }
                 }
 
                 51 -> {
                     val median = 15.3f
                     if (bmi < median) {
-                        (bmi - median) / (13.9f - bmi)
+                        (bmi - median) / (median - 13.9f)
                     } else {
-                        (bmi - median) / (16.8f - bmi)
+                        (bmi - median) / (16.8f - median)
                     }
                 }
 
                 52 -> {
                     val median = 15.2f
                     if (bmi < median) {
-                        (bmi - median) / (13.9f - bmi)
+                        (bmi - median) / (median - 13.9f)
                     } else {
-                        (bmi - median) / (16.8f - bmi)
+                        (bmi - median) / (16.8f - median)
                     }
                 }
 
                 53 -> {
                     val median = 15.3f
                     if (bmi < median) {
-                        (bmi - median) / (13.9f - bmi)
+                        (bmi - median) / (median - 13.9f)
                     } else {
-                        (bmi - median) / (16.8f - bmi)
+                        (bmi - median) / (16.8f - median)
                     }
                 }
 
                 54 -> {
                     val median = 15.3f
                     if (bmi < median) {
-                        (bmi - median) / (13.9f - bmi)
+                        (bmi - median) / (median - 13.9f)
                     } else {
-                        (bmi - median) / (16.8f - bmi)
+                        (bmi - median) / (16.8f - median)
                     }
                 }
 
                 55 -> {
                     val median = 15.3f
                     if (bmi < median) {
-                        (bmi - median) / (13.9f - bmi)
+                        (bmi - median) / (median - 13.9f)
                     } else {
-                        (bmi - median) / (16.8f - bmi)
+                        (bmi - median) / (16.8f - median)
                     }
                 }
 
                 56 -> {
                     val median = 15.3f
                     if (bmi < median) {
-                        (bmi - median) / (13.9f - bmi)
+                        (bmi - median) / (median - 13.9f)
                     } else {
-                        (bmi - median) / (16.8f - bmi)
+                        (bmi - median) / (16.8f - median)
                     }
                 }
 
                 57 -> {
                     val median = 15.3f
                     if (bmi < median) {
-                        (bmi - median) / (13.9f - bmi)
+                        (bmi - median) / (median - 13.9f)
                     } else {
-                        (bmi - median) / (16.8f - bmi)
+                        (bmi - median) / (16.8f - median)
                     }
                 }
 
                 58 -> {
                     val median = 15.3f
                     if (bmi < median) {
-                        (bmi - median) / (13.9f - bmi)
+                        (bmi - median) / (median - 13.9f)
                     } else {
-                        (bmi - median) / (16.8f - bmi)
+                        (bmi - median) / (16.8f - median)
                     }
                 }
 
                 59 -> {
                     val median = 15.3f
                     if (bmi < median) {
-                        (bmi - median) / (13.9f - bmi)
+                        (bmi - median) / (median - 13.9f)
                     } else {
-                        (bmi - median) / (16.8f - bmi)
+                        (bmi - median) / (16.8f - median)
                     }
                 }
 
                 60 -> {
                     val median = 15.3f
                     if (bmi < median) {
-                        (bmi - median) / (13.9f - bmi)
+                        (bmi - median) / (median - 13.9f)
                     } else {
-                        (bmi - median) / (16.8f - bmi)
+                        (bmi - median) / (16.8f - median)
                     }
                 }
 
@@ -1161,4422 +1161,17 @@ fun calculateBMIMU(
             0f
         }
     }
+
+    val rounded = String.format("%.1f", number)
+    return rounded.toFloat()
 }
 
-@RequiresApi(Build.VERSION_CODES.O)
-fun rangeIMTPU(value: Float, birthDate: String, jkAnak: String): String {
-    return when (jkAnak) {
-        "Laki-Laki" -> {
-            when (totalMonths(birthDate)) {
-                0 -> {
-                    val m3SD = 10.2f
-                    val m2SD = 11.1f
-                    val m1SD = 12.2f
-                    val median = 13.4f
-                    val p1SD = 14.8f
-                    val p2SD = 16.3f
-                    val p3SD = 18.1f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                1 -> {
-                    val m3SD = 11.3f
-                    val m2SD = 12.4f
-                    val m1SD = 13.6f
-                    val median = 14.9f
-                    val p1SD = 16.3f
-                    val p2SD = 17.8f
-                    val p3SD = 19.4f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                2 -> {
-                    val m3SD = 12.5f
-                    val m2SD = 13.7f
-                    val m1SD = 15.0f
-                    val median = 16.3f
-                    val p1SD = 17.8f
-                    val p2SD = 19.4f
-                    val p3SD = 21.1f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                3 -> {
-                    val m3SD = 13.1f
-                    val m2SD = 14.3f
-                    val m1SD = 15.5f
-                    val median = 16.9f
-                    val p1SD = 18.4f
-                    val p2SD = 20.0f
-                    val p3SD = 21.8f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                4 -> {
-                    val m3SD = 13.4f
-                    val m2SD = 14.5f
-                    val m1SD = 15.8f
-                    val median = 17.2f
-                    val p1SD = 18.7f
-                    val p2SD = 20.3f
-                    val p3SD = 22.1f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                5 -> {
-                    val m3SD = 13.5f
-                    val m2SD = 14.7f
-                    val m1SD = 15.9f
-                    val median = 17.3f
-                    val p1SD = 18.8f
-                    val p2SD = 20.5f
-                    val p3SD = 22.3f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                6 -> {
-                    val m3SD = 13.6f
-                    val m2SD = 14.7f
-                    val m1SD = 16.0f
-                    val median = 17.3f
-                    val p1SD = 18.8f
-                    val p2SD = 20.5f
-                    val p3SD = 22.3f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                7 -> {
-                    val m3SD = 13.7f
-                    val m2SD = 14.8f
-                    val m1SD = 16.0f
-                    val median = 17.3f
-                    val p1SD = 18.8f
-                    val p2SD = 20.5f
-                    val p3SD = 22.3f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                8 -> {
-                    val m3SD = 13.6f
-                    val m2SD = 14.7f
-                    val m1SD = 15.9f
-                    val median = 17.3f
-                    val p1SD = 18.7f
-                    val p2SD = 20.4f
-                    val p3SD = 22.2f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                9 -> {
-                    val m3SD = 13.6f
-                    val m2SD = 14.7f
-                    val m1SD = 15.8f
-                    val median = 17.2f
-                    val p1SD = 18.6f
-                    val p2SD = 20.3f
-                    val p3SD = 22.1f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                10 -> {
-                    val m3SD = 13.5f
-                    val m2SD = 14.6f
-                    val m1SD = 15.7f
-                    val median = 17.0f
-                    val p1SD = 18.5f
-                    val p2SD = 20.1f
-                    val p3SD = 22.0f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                11 -> {
-                    val m3SD = 13.4f
-                    val m2SD = 14.5f
-                    val m1SD = 15.6f
-                    val median = 16.9f
-                    val p1SD = 18.4f
-                    val p2SD = 20.0f
-                    val p3SD = 21.8f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                12 -> {
-                    val m3SD = 13.4f
-                    val m2SD = 14.4f
-                    val m1SD = 15.5f
-                    val median = 16.8f
-                    val p1SD = 18.2f
-                    val p2SD = 19.8f
-                    val p3SD = 21.6f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                13 -> {
-                    val m3SD = 13.3f
-                    val m2SD = 14.3f
-                    val m1SD = 15.4f
-                    val median = 16.7f
-                    val p1SD = 18.1f
-                    val p2SD = 19.7f
-                    val p3SD = 21.5f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                14 -> {
-                    val m3SD = 13.2f
-                    val m2SD = 14.2f
-                    val m1SD = 15.3f
-                    val median = 16.6f
-                    val p1SD = 18.0f
-                    val p2SD = 19.5f
-                    val p3SD = 21.3f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                15 -> {
-                    val m3SD = 13.1f
-                    val m2SD = 14.1f
-                    val m1SD = 15.2f
-                    val median = 16.4f
-                    val p1SD = 17.8f
-                    val p2SD = 19.4f
-                    val p3SD = 21.2f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                16 -> {
-                    val m3SD = 13.1f
-                    val m2SD = 14.0f
-                    val m1SD = 15.1f
-                    val median = 16.3f
-                    val p1SD = 17.7f
-                    val p2SD = 19.3f
-                    val p3SD = 21.0f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                17 -> {
-                    val m3SD = 13.0f
-                    val m2SD = 13.9f
-                    val m1SD = 15.0f
-                    val median = 16.2f
-                    val p1SD = 17.6f
-                    val p2SD = 19.1f
-                    val p3SD = 20.9f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                18 -> {
-                    val m3SD = 12.9f
-                    val m2SD = 13.9f
-                    val m1SD = 14.9f
-                    val median = 16.1f
-                    val p1SD = 17.5f
-                    val p2SD = 19.0f
-                    val p3SD = 20.8f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                19 -> {
-                    val m3SD = 12.9f
-                    val m2SD = 13.8f
-                    val m1SD = 14.9f
-                    val median = 16.1f
-                    val p1SD = 17.4f
-                    val p2SD = 18.9f
-                    val p3SD = 20.7f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                20 -> {
-                    val m3SD = 12.8f
-                    val m2SD = 13.7f
-                    val m1SD = 14.8f
-                    val median = 16.0f
-                    val p1SD = 17.3f
-                    val p2SD = 18.8f
-                    val p3SD = 20.6f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                21 -> {
-                    val m3SD = 12.8f
-                    val m2SD = 13.7f
-                    val m1SD = 14.7f
-                    val median = 15.9f
-                    val p1SD = 17.2f
-                    val p2SD = 18.7f
-                    val p3SD = 20.5f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                22 -> {
-                    val m3SD = 12.7f
-                    val m2SD = 13.6f
-                    val m1SD = 14.7f
-                    val median = 15.8f
-                    val p1SD = 17.2f
-                    val p2SD = 18.7f
-                    val p3SD = 20.4f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                23 -> {
-                    val m3SD = 12.7f
-                    val m2SD = 13.6f
-                    val m1SD = 14.6f
-                    val median = 15.8f
-                    val p1SD = 17.1f
-                    val p2SD = 18.6f
-                    val p3SD = 20.3f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                //ini yang terlentang aja, yang berdiri engga
-                24 -> {
-                    val m3SD = 12.7f
-                    val m2SD = 13.6f
-                    val m1SD = 14.6f
-                    val median = 15.7f
-                    val p1SD = 17.0f
-                    val p2SD = 18.5f
-                    val p3SD = 20.3f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                25 -> {
-                    val m3SD = 12.8f
-                    val m2SD = 13.8f
-                    val m1SD = 14.8f
-                    val median = 16.0f
-                    val p1SD = 17.3f
-                    val p2SD = 18.8f
-                    val p3SD = 20.5f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                26 -> {
-                    val m3SD = 12.8f
-                    val m2SD = 13.7f
-                    val m1SD = 14.8f
-                    val median = 15.9f
-                    val p1SD = 17.3f
-                    val p2SD = 18.8f
-                    val p3SD = 20.5f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                27 -> {
-                    val m3SD = 12.7f
-                    val m2SD = 13.7f
-                    val m1SD = 14.7f
-                    val median = 15.9f
-                    val p1SD = 17.2f
-                    val p2SD = 18.7f
-                    val p3SD = 20.4f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                28 -> {
-                    val m3SD = 12.7f
-                    val m2SD = 13.6f
-                    val m1SD = 14.7f
-                    val median = 15.9f
-                    val p1SD = 17.2f
-                    val p2SD = 18.7f
-                    val p3SD = 20.4f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                29 -> {
-                    val m3SD = 12.7f
-                    val m2SD = 13.6f
-                    val m1SD = 14.7f
-                    val median = 15.8f
-                    val p1SD = 17.1f
-                    val p2SD = 18.6f
-                    val p3SD = 20.3f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                30 -> {
-                    val m3SD = 12.6f
-                    val m2SD = 13.6f
-                    val m1SD = 14.6f
-                    val median = 15.8f
-                    val p1SD = 17.1f
-                    val p2SD = 18.6f
-                    val p3SD = 20.2f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                31 -> {
-                    val m3SD = 12.6f
-                    val m2SD = 13.5f
-                    val m1SD = 14.6f
-                    val median = 15.8f
-                    val p1SD = 17.1f
-                    val p2SD = 18.5f
-                    val p3SD = 20.2f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                32 -> {
-                    val m3SD = 12.5f
-                    val m2SD = 13.5f
-                    val m1SD = 14.6f
-                    val median = 15.7f
-                    val p1SD = 17.0f
-                    val p2SD = 18.5f
-                    val p3SD = 20.1f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                33 -> {
-                    val m3SD = 12.5f
-                    val m2SD = 13.5f
-                    val m1SD = 14.5f
-                    val median = 15.7f
-                    val p1SD = 17.0f
-                    val p2SD = 18.5f
-                    val p3SD = 20.1f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                34 -> {
-                    val m3SD = 12.5f
-                    val m2SD = 13.4f
-                    val m1SD = 14.5f
-                    val median = 15.7f
-                    val p1SD = 17.0f
-                    val p2SD = 18.4f
-                    val p3SD = 20.0f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                35 -> {
-                    val m3SD = 12.4f
-                    val m2SD = 13.4f
-                    val m1SD = 14.5f
-                    val median = 15.6f
-                    val p1SD = 16.9f
-                    val p2SD = 18.4f
-                    val p3SD = 20.0f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                36 -> {
-                    val m3SD = 12.4f
-                    val m2SD = 13.4f
-                    val m1SD = 14.4f
-                    val median = 15.6f
-                    val p1SD = 16.9f
-                    val p2SD = 18.4f
-                    val p3SD = 20.0f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                37 -> {
-                    val m3SD = 12.4f
-                    val m2SD = 13.3f
-                    val m1SD = 14.4f
-                    val median = 15.6f
-                    val p1SD = 16.9f
-                    val p2SD = 18.3f
-                    val p3SD = 19.9f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                38 -> {
-                    val m3SD = 12.3f
-                    val m2SD = 13.3f
-                    val m1SD = 14.4f
-                    val median = 15.5f
-                    val p1SD = 16.8f
-                    val p2SD = 18.3f
-                    val p3SD = 19.9f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                39 -> {
-                    val m3SD = 12.3f
-                    val m2SD = 13.3f
-                    val m1SD = 14.3f
-                    val median = 15.5f
-                    val p1SD = 16.8f
-                    val p2SD = 18.3f
-                    val p3SD = 19.9f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                40 -> {
-                    val m3SD = 12.3f
-                    val m2SD = 13.2f
-                    val m1SD = 14.3f
-                    val median = 15.5f
-                    val p1SD = 16.8f
-                    val p2SD = 18.2f
-                    val p3SD = 19.9f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                41 -> {
-                    val m3SD = 12.2f
-                    val m2SD = 13.2f
-                    val m1SD = 14.3f
-                    val median = 15.5f
-                    val p1SD = 16.8f
-                    val p2SD = 18.2f
-                    val p3SD = 19.9f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                42 -> {
-                    val m3SD = 12.2f
-                    val m2SD = 13.2f
-                    val m1SD = 14.3f
-                    val median = 15.4f
-                    val p1SD = 16.8f
-                    val p2SD = 18.2f
-                    val p3SD = 19.8f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                43 -> {
-                    val m3SD = 12.2f
-                    val m2SD = 13.2f
-                    val m1SD = 14.2f
-                    val median = 15.4f
-                    val p1SD = 16.7f
-                    val p2SD = 18.2f
-                    val p3SD = 19.8f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                44 -> {
-                    val m3SD = 12.2f
-                    val m2SD = 13.1f
-                    val m1SD = 14.2f
-                    val median = 15.4f
-                    val p1SD = 16.7f
-                    val p2SD = 18.2f
-                    val p3SD = 19.8f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                45 -> {
-                    val m3SD = 12.2f
-                    val m2SD = 13.1f
-                    val m1SD = 14.2f
-                    val median = 15.4f
-                    val p1SD = 16.7f
-                    val p2SD = 18.2f
-                    val p3SD = 19.8f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                46 -> {
-                    val m3SD = 12.1f
-                    val m2SD = 13.1f
-                    val m1SD = 14.2f
-                    val median = 15.4f
-                    val p1SD = 16.7f
-                    val p2SD = 18.2f
-                    val p3SD = 19.8f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                47 -> {
-                    val m3SD = 12.1f
-                    val m2SD = 13.1f
-                    val m1SD = 14.2f
-                    val median = 15.3f
-                    val p1SD = 16.7f
-                    val p2SD = 18.2f
-                    val p3SD = 19.9f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                48 -> {
-                    val m3SD = 12.1f
-                    val m2SD = 13.1f
-                    val m1SD = 14.1f
-                    val median = 15.3f
-                    val p1SD = 16.7f
-                    val p2SD = 18.2f
-                    val p3SD = 19.9f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                49 -> {
-                    val m3SD = 12.1f
-                    val m2SD = 13.0f
-                    val m1SD = 14.1f
-                    val median = 15.3f
-                    val p1SD = 16.7f
-                    val p2SD = 18.2f
-                    val p3SD = 19.9f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                50 -> {
-                    val m3SD = 12.1f
-                    val m2SD = 13.0f
-                    val m1SD = 14.1f
-                    val median = 15.3f
-                    val p1SD = 16.7f
-                    val p2SD = 18.2f
-                    val p3SD = 19.9f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                51 -> {
-                    val m3SD = 12.1f
-                    val m2SD = 13.0f
-                    val m1SD = 14.1f
-                    val median = 15.3f
-                    val p1SD = 16.6f
-                    val p2SD = 18.2f
-                    val p3SD = 19.9f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                52 -> {
-                    val m3SD = 12.0f
-                    val m2SD = 13.0f
-                    val m1SD = 14.1f
-                    val median = 15.3f
-                    val p1SD = 16.6f
-                    val p2SD = 18.2f
-                    val p3SD = 19.9f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                53 -> {
-                    val m3SD = 12.0f
-                    val m2SD = 13.0f
-                    val m1SD = 14.1f
-                    val median = 15.3f
-                    val p1SD = 16.6f
-                    val p2SD = 18.2f
-                    val p3SD = 20.0f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                54 -> {
-                    val m3SD = 12.0f
-                    val m2SD = 13.0f
-                    val m1SD = 14.0f
-                    val median = 15.3f
-                    val p1SD = 16.6f
-                    val p2SD = 18.2f
-                    val p3SD = 20.0f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                55 -> {
-                    val m3SD = 12.0f
-                    val m2SD = 13.0f
-                    val m1SD = 14.0f
-                    val median = 15.2f
-                    val p1SD = 16.6f
-                    val p2SD = 18.2f
-                    val p3SD = 20.0f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                56 -> {
-                    val m3SD = 12.0f
-                    val m2SD = 12.9f
-                    val m1SD = 14.0f
-                    val median = 15.2f
-                    val p1SD = 16.6f
-                    val p2SD = 18.2f
-                    val p3SD = 20.1f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                57 -> {
-                    val m3SD = 12.0f
-                    val m2SD = 12.9f
-                    val m1SD = 14.0f
-                    val median = 15.2f
-                    val p1SD = 16.6f
-                    val p2SD = 18.2f
-                    val p3SD = 20.1f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                58 -> {
-                    val m3SD = 12.0f
-                    val m2SD = 12.9f
-                    val m1SD = 14.0f
-                    val median = 15.2f
-                    val p1SD = 16.6f
-                    val p2SD = 18.3f
-                    val p3SD = 20.2f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                59 -> {
-                    val m3SD = 12.0f
-                    val m2SD = 12.9f
-                    val m1SD = 14.0f
-                    val median = 15.2f
-                    val p1SD = 16.6f
-                    val p2SD = 18.3f
-                    val p3SD = 20.2f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                60 -> {
-                    val m3SD = 12.0f
-                    val m2SD = 12.9f
-                    val m1SD = 14.0f
-                    val median = 15.2f
-                    val p1SD = 16.6f
-                    val p2SD = 18.3f
-                    val p3SD = 20.3f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                else -> {
-                    "Tidak Diketahui"
-                }
-            }
-        }
-
-        "Perempuan" -> {
-            when (totalMonths(birthDate)) {
-                0 -> {
-                    val m3SD = 10.1f
-                    val m2SD = 11.1f
-                    val m1SD = 12.2f
-                    val median = 13.3f
-                    val p1SD = 14.6f
-                    val p2SD = 16.1f
-                    val p3SD = 17.7f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                1 -> {
-                    val m3SD = 10.8f
-                    val m2SD = 12.0f
-                    val m1SD = 13.2f
-                    val median = 14.6f
-                    val p1SD = 16.0f
-                    val p2SD = 17.5f
-                    val p3SD = 19.1f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                2 -> {
-                    val m3SD = 11.8f
-                    val m2SD = 13.0f
-                    val m1SD = 14.3f
-                    val median = 15.8f
-                    val p1SD = 17.3f
-                    val p2SD = 19.0f
-                    val p3SD = 20.7f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                3 -> {
-                    val m3SD = 12.4f
-                    val m2SD = 13.6f
-                    val m1SD = 14.9f
-                    val median = 16.4f
-                    val p1SD = 17.9f
-                    val p2SD = 19.7f
-                    val p3SD = 21.5f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                4 -> {
-                    val m3SD = 12.7f
-                    val m2SD = 13.9f
-                    val m1SD = 15.2f
-                    val median = 16.7f
-                    val p1SD = 18.3f
-                    val p2SD = 20.0f
-                    val p3SD = 22.0f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                5 -> {
-                    val m3SD = 12.9f
-                    val m2SD = 14.1f
-                    val m1SD = 15.4f
-                    val median = 16.8f
-                    val p1SD = 18.4f
-                    val p2SD = 20.2f
-                    val p3SD = 22.2f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                6 -> {
-                    val m3SD = 13.0f
-                    val m2SD = 14.1f
-                    val m1SD = 15.5f
-                    val median = 16.9f
-                    val p1SD = 18.5f
-                    val p2SD = 20.3f
-                    val p3SD = 22.3f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                7 -> {
-                    val m3SD = 13.0f
-                    val m2SD = 14.2f
-                    val m1SD = 15.5f
-                    val median = 16.9f
-                    val p1SD = 18.5f
-                    val p2SD = 20.3f
-                    val p3SD = 22.3f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                8 -> {
-                    val m3SD = 13.0f
-                    val m2SD = 14.1f
-                    val m1SD = 15.4f
-                    val median = 16.8f
-                    val p1SD = 18.4f
-                    val p2SD = 20.2f
-                    val p3SD = 22.2f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                9 -> {
-                    val m3SD = 12.9f
-                    val m2SD = 14.1f
-                    val m1SD = 15.3f
-                    val median = 16.7f
-                    val p1SD = 18.3f
-                    val p2SD = 20.1f
-                    val p3SD = 22.1f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                10 -> {
-                    val m3SD = 12.9f
-                    val m2SD = 14.0f
-                    val m1SD = 15.2f
-                    val median = 16.6f
-                    val p1SD = 18.2f
-                    val p2SD = 19.9f
-                    val p3SD = 21.9f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                11 -> {
-                    val m3SD = 12.8f
-                    val m2SD = 13.9f
-                    val m1SD = 15.1f
-                    val median = 16.5f
-                    val p1SD = 18.0f
-                    val p2SD = 19.8f
-                    val p3SD = 21.8f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                12 -> {
-                    val m3SD = 12.7f
-                    val m2SD = 13.8f
-                    val m1SD = 15.0f
-                    val median = 16.4f
-                    val p1SD = 17.9f
-                    val p2SD = 19.6f
-                    val p3SD = 21.6f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                13 -> {
-                    val m3SD = 12.6f
-                    val m2SD = 13.7f
-                    val m1SD = 14.9f
-                    val median = 16.2f
-                    val p1SD = 17.7f
-                    val p2SD = 19.5f
-                    val p3SD = 21.4f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                14 -> {
-                    val m3SD = 12.6f
-                    val m2SD = 13.6f
-                    val m1SD = 14.8f
-                    val median = 16.1f
-                    val p1SD = 17.6f
-                    val p2SD = 19.3f
-                    val p3SD = 21.3f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                15 -> {
-                    val m3SD = 12.5f
-                    val m2SD = 13.5f
-                    val m1SD = 14.7f
-                    val median = 16.0f
-                    val p1SD = 17.5f
-                    val p2SD = 19.2f
-                    val p3SD = 21.1f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                16 -> {
-                    val m3SD = 12.4f
-                    val m2SD = 13.5f
-                    val m1SD = 14.6f
-                    val median = 15.9f
-                    val p1SD = 17.4f
-                    val p2SD = 19.1f
-                    val p3SD = 21.0f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                17 -> {
-                    val m3SD = 12.4f
-                    val m2SD = 13.4f
-                    val m1SD = 14.5f
-                    val median = 15.8f
-                    val p1SD = 17.3f
-                    val p2SD = 18.9f
-                    val p3SD = 20.9f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                18 -> {
-                    val m3SD = 12.3f
-                    val m2SD = 13.3f
-                    val m1SD = 14.4f
-                    val median = 15.7f
-                    val p1SD = 17.2f
-                    val p2SD = 18.8f
-                    val p3SD = 20.8f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                19 -> {
-                    val m3SD = 12.3f
-                    val m2SD = 13.3f
-                    val m1SD = 14.4f
-                    val median = 15.7f
-                    val p1SD = 17.1f
-                    val p2SD = 18.8f
-                    val p3SD = 20.7f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                20 -> {
-                    val m3SD = 12.2f
-                    val m2SD = 13.2f
-                    val m1SD = 14.3f
-                    val median = 15.6f
-                    val p1SD = 17.0f
-                    val p2SD = 18.7f
-                    val p3SD = 20.6f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                21 -> {
-                    val m3SD = 12.2f
-                    val m2SD = 13.2f
-                    val m1SD = 14.3f
-                    val median = 15.5f
-                    val p1SD = 17.0f
-                    val p2SD = 18.6f
-                    val p3SD = 20.5f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                22 -> {
-                    val m3SD = 12.2f
-                    val m2SD = 13.1f
-                    val m1SD = 14.2f
-                    val median = 15.5f
-                    val p1SD = 16.9f
-                    val p2SD = 18.5f
-                    val p3SD = 20.4f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                23 -> {
-                    val m3SD = 12.2f
-                    val m2SD = 13.1f
-                    val m1SD = 14.2f
-                    val median = 15.4f
-                    val p1SD = 16.9f
-                    val p2SD = 18.5f
-                    val p3SD = 20.4f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                24 -> {
-                    val m3SD = 12.1f
-                    val m2SD = 13.1f
-                    val m1SD = 14.2f
-                    val median = 15.4f
-                    val p1SD = 16.8f
-                    val p2SD = 18.4f
-                    val p3SD = 20.3f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                25 -> {
-                    val m3SD = 12.4f
-                    val m2SD = 13.3f
-                    val m1SD = 14.4f
-                    val median = 15.7f
-                    val p1SD = 17.1f
-                    val p2SD = 18.7f
-                    val p3SD = 20.6f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                26 -> {
-                    val m3SD = 12.3f
-                    val m2SD = 13.3f
-                    val m1SD = 14.4f
-                    val median = 15.6f
-                    val p1SD = 17.0f
-                    val p2SD = 18.7f
-                    val p3SD = 20.6f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                27 -> {
-                    val m3SD = 12.3f
-                    val m2SD = 13.3f
-                    val m1SD = 14.4f
-                    val median = 15.6f
-                    val p1SD = 17.0f
-                    val p2SD = 18.6f
-                    val p3SD = 20.5f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                28 -> {
-                    val m3SD = 12.3f
-                    val m2SD = 13.3f
-                    val m1SD = 14.3f
-                    val median = 15.6f
-                    val p1SD = 17.0f
-                    val p2SD = 18.6f
-                    val p3SD = 20.5f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                29 -> {
-                    val m3SD = 12.3f
-                    val m2SD = 13.2f
-                    val m1SD = 14.3f
-                    val median = 15.6f
-                    val p1SD = 17.0f
-                    val p2SD = 18.6f
-                    val p3SD = 20.4f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                30 -> {
-                    val m3SD = 12.3f
-                    val m2SD = 13.2f
-                    val m1SD = 14.3f
-                    val median = 15.5f
-                    val p1SD = 16.9f
-                    val p2SD = 18.5f
-                    val p3SD = 20.4f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                31 -> {
-                    val m3SD = 12.2f
-                    val m2SD = 13.2f
-                    val m1SD = 14.3f
-                    val median = 15.5f
-                    val p1SD = 16.9f
-                    val p2SD = 18.5f
-                    val p3SD = 20.4f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                32 -> {
-                    val m3SD = 12.2f
-                    val m2SD = 13.2f
-                    val m1SD = 14.3f
-                    val median = 15.5f
-                    val p1SD = 16.9f
-                    val p2SD = 18.5f
-                    val p3SD = 20.4f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                33 -> {
-                    val m3SD = 12.2f
-                    val m2SD = 13.1f
-                    val m1SD = 14.2f
-                    val median = 15.4f
-                    val p1SD = 16.8f
-                    val p2SD = 18.5f
-                    val p3SD = 20.3f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                34 -> {
-                    val m3SD = 12.2f
-                    val m2SD = 13.1f
-                    val m1SD = 14.2f
-                    val median = 15.4f
-                    val p1SD = 16.8f
-                    val p2SD = 18.5f
-                    val p3SD = 20.3f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                35 -> {
-                    val m3SD = 12.1f
-                    val m2SD = 13.1f
-                    val m1SD = 14.2f
-                    val median = 15.4f
-                    val p1SD = 16.8f
-                    val p2SD = 18.4f
-                    val p3SD = 20.3f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                36 -> {
-                    val m3SD = 12.1f
-                    val m2SD = 13.1f
-                    val m1SD = 14.2f
-                    val median = 15.4f
-                    val p1SD = 16.8f
-                    val p2SD = 18.4f
-                    val p3SD = 20.3f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                37 -> {
-                    val m3SD = 12.1f
-                    val m2SD = 13.1f
-                    val m1SD = 14.2f
-                    val median = 15.4f
-                    val p1SD = 16.8f
-                    val p2SD = 18.4f
-                    val p3SD = 20.3f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                38 -> {
-                    val m3SD = 12.1f
-                    val m2SD = 13.0f
-                    val m1SD = 14.1f
-                    val median = 15.3f
-                    val p1SD = 16.8f
-                    val p2SD = 18.4f
-                    val p3SD = 20.3f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                39 -> {
-                    val m3SD = 12.0f
-                    val m2SD = 13.0f
-                    val m1SD = 14.1f
-                    val median = 15.3f
-                    val p1SD = 16.8f
-                    val p2SD = 18.4f
-                    val p3SD = 20.3f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                40 -> {
-                    val m3SD = 12.0f
-                    val m2SD = 13.0f
-                    val m1SD = 14.1f
-                    val median = 15.3f
-                    val p1SD = 16.8f
-                    val p2SD = 18.4f
-                    val p3SD = 20.3f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                41 -> {
-                    val m3SD = 12.0f
-                    val m2SD = 13.0f
-                    val m1SD = 14.1f
-                    val median = 15.3f
-                    val p1SD = 16.8f
-                    val p2SD = 18.4f
-                    val p3SD = 20.3f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                42 -> {
-                    val m3SD = 12.0f
-                    val m2SD = 12.9f
-                    val m1SD = 14.0f
-                    val median = 15.3f
-                    val p1SD = 16.8f
-                    val p2SD = 18.4f
-                    val p3SD = 20.4f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                43 -> {
-                    val m3SD = 11.9f
-                    val m2SD = 12.9f
-                    val m1SD = 14.0f
-                    val median = 15.3f
-                    val p1SD = 16.8f
-                    val p2SD = 18.4f
-                    val p3SD = 20.4f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                44 -> {
-                    val m3SD = 11.9f
-                    val m2SD = 12.9f
-                    val m1SD = 14.0f
-                    val median = 15.3f
-                    val p1SD = 16.8f
-                    val p2SD = 18.5f
-                    val p3SD = 20.4f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                45 -> {
-                    val m3SD = 11.9f
-                    val m2SD = 12.9f
-                    val m1SD = 14.0f
-                    val median = 15.3f
-                    val p1SD = 16.8f
-                    val p2SD = 18.5f
-                    val p3SD = 20.5f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                46 -> {
-                    val m3SD = 11.9f
-                    val m2SD = 12.9f
-                    val m1SD = 14.0f
-                    val median = 15.3f
-                    val p1SD = 16.8f
-                    val p2SD = 18.5f
-                    val p3SD = 20.5f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                47 -> {
-                    val m3SD = 11.8f
-                    val m2SD = 12.8f
-                    val m1SD = 14.0f
-                    val median = 15.3f
-                    val p1SD = 16.8f
-                    val p2SD = 18.5f
-                    val p3SD = 20.5f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                48 -> {
-                    val m3SD = 11.8f
-                    val m2SD = 12.8f
-                    val m1SD = 14.0f
-                    val median = 15.3f
-                    val p1SD = 16.8f
-                    val p2SD = 18.5f
-                    val p3SD = 20.6f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                49 -> {
-                    val m3SD = 11.8f
-                    val m2SD = 12.8f
-                    val m1SD = 13.9f
-                    val median = 15.3f
-                    val p1SD = 16.8f
-                    val p2SD = 18.5f
-                    val p3SD = 20.6f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                50 -> {
-                    val m3SD = 11.8f
-                    val m2SD = 12.8f
-                    val m1SD = 13.9f
-                    val median = 15.3f
-                    val p1SD = 16.8f
-                    val p2SD = 18.6f
-                    val p3SD = 20.7f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                51 -> {
-                    val m3SD = 11.8f
-                    val m2SD = 12.8f
-                    val m1SD = 13.9f
-                    val median = 15.3f
-                    val p1SD = 16.8f
-                    val p2SD = 18.6f
-                    val p3SD = 20.7f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                52 -> {
-                    val m3SD = 11.7f
-                    val m2SD = 12.8f
-                    val m1SD = 13.9f
-                    val median = 15.2f
-                    val p1SD = 16.8f
-                    val p2SD = 18.6f
-                    val p3SD = 20.7f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                53 -> {
-                    val m3SD = 11.7f
-                    val m2SD = 12.7f
-                    val m1SD = 13.9f
-                    val median = 15.3f
-                    val p1SD = 16.8f
-                    val p2SD = 18.6f
-                    val p3SD = 20.8f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                54 -> {
-                    val m3SD = 11.7f
-                    val m2SD = 12.7f
-                    val m1SD = 13.9f
-                    val median = 15.3f
-                    val p1SD = 16.8f
-                    val p2SD = 18.7f
-                    val p3SD = 20.8f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                55 -> {
-                    val m3SD = 11.7f
-                    val m2SD = 12.7f
-                    val m1SD = 13.9f
-                    val median = 15.3f
-                    val p1SD = 16.8f
-                    val p2SD = 18.7f
-                    val p3SD = 20.9f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                56 -> {
-                    val m3SD = 11.7f
-                    val m2SD = 12.7f
-                    val m1SD = 13.9f
-                    val median = 15.3f
-                    val p1SD = 16.8f
-                    val p2SD = 18.7f
-                    val p3SD = 20.9f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                57 -> {
-                    val m3SD = 11.7f
-                    val m2SD = 12.7f
-                    val m1SD = 13.9f
-                    val median = 15.3f
-                    val p1SD = 16.9f
-                    val p2SD = 18.7f
-                    val p3SD = 21.0f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                58 -> {
-                    val m3SD = 11.7f
-                    val m2SD = 12.7f
-                    val m1SD = 13.9f
-                    val median = 15.3f
-                    val p1SD = 16.9f
-                    val p2SD = 18.8f
-                    val p3SD = 21.0f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                59 -> {
-                    val m3SD = 11.6f
-                    val m2SD = 12.7f
-                    val m1SD = 13.9f
-                    val median = 15.3f
-                    val p1SD = 16.9f
-                    val p2SD = 18.8f
-                    val p3SD = 21.0f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                60 -> {
-                    val m3SD = 11.6f
-                    val m2SD = 12.7f
-                    val m1SD = 13.9f
-                    val median = 15.3f
-                    val p1SD = 16.9f
-                    val p2SD = 18.8f
-                    val p3SD = 21.1f
-
-                    when {
-                        value < m3SD -> {
-                            "Gizi Buruk"
-                        }
-
-                        value in m3SD..<m2SD -> {
-                            "Gizi Kurang"
-                        }
-
-                        value in m2SD..p1SD -> {
-                            "Normal"
-                        }
-
-                        value in (p1SD + 0.01f)..p2SD -> {
-                            "Gizi Lebih"
-                        }
-
-                        value > p2SD -> {
-                            "Obesitas"
-                        }
-
-                        else -> {
-                            "Tidak Terdefinisi"
-                        }
-                    }
-                }
-
-                else -> {
-                    "Tidak Diketahui"
-                }
-            }
-        }
-
-        else -> {
-            "Tidak Diketahui"
-        }
+fun getValueIMTMU(value: Float): String {
+    return when {
+        value < -3.0f -> "Gizi Buruk"
+        value in -3.0f..<-2.0f -> "Gizi Kurang"
+        value in -2.0f..1.0f -> "Normal"
+        value in 1.01f..2.0f -> "Gizi Lebih"
+        else -> "Obesitas"
     }
 }

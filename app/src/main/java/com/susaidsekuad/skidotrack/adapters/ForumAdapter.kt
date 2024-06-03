@@ -1,6 +1,7 @@
 package com.susaidsekuad.skidotrack.adapters
 
 import android.content.Context
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -12,6 +13,10 @@ import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.google.firebase.Firebase
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.database.DataSnapshot
+import com.google.firebase.database.DatabaseError
+import com.google.firebase.database.ValueEventListener
+import com.google.firebase.database.database
 import com.google.firebase.firestore.DocumentChange
 import com.google.firebase.firestore.firestore
 import com.susaidsekuad.skidotrack.R
@@ -63,23 +68,16 @@ class ForumAdapter(
             onItemClickCallback.onItemClicked(forumList[holder.bindingAdapterPosition])
         }
 
-        Firebase.firestore.collection("Forum").addSnapshotListener { snapshot, _ ->
-            if (snapshot != null) {
-                for (dc in snapshot.documentChanges) {
-                    if (dc.type == DocumentChange.Type.ADDED) {
-                        val id = snapshot.documents[holder.bindingAdapterPosition].id
-                        val saved = Firebase.firestore.collection("Users")
-                            .document(FirebaseAuth.getInstance().currentUser!!.uid)
-                            .collection("Bookmark").document(forum.id.toString())
-                        saved.get().addOnSuccessListener {
-                            if (it.exists()) {
-                                v.bookmark.setImageResource(R.drawable.forum_bookmark_on)
-                            } else {
-                                v.bookmark.setImageResource(R.drawable.forum_bookmark_off)
-                            }
-                        }
-                    }
-                }
+        val saved = Firebase.database.reference.child("Forum")
+            .child(forum.idForum.toString())
+            .child("BookmarkedBy")
+            .child(FirebaseAuth.getInstance().currentUser!!.uid)
+
+        saved.get().addOnSuccessListener {
+            if (it.exists()) {
+                v.bookmark.setImageResource(R.drawable.forum_bookmark_on)
+            } else {
+                v.bookmark.setImageResource(R.drawable.forum_bookmark_off)
             }
         }
 

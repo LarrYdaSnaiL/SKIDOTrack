@@ -2,10 +2,12 @@ package com.susaidsekuad.skidotrack.activities
 
 import android.app.Activity
 import android.content.Context
+import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.view.View
 import android.view.inputmethod.InputMethodManager
+import android.widget.EditText
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
@@ -28,7 +30,7 @@ class PengaturanAkunActivity : AppCompatActivity() {
     private var value = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        if (intent.extras?.getString("jkAnak").toString() == "Laki-laki") {
+        if (intent.extras?.getString("jkAnak").toString() == "Laki-Laki") {
             setTheme(R.style.Boy)
         } else {
             setTheme(R.style.Girl)
@@ -42,6 +44,7 @@ class PengaturanAkunActivity : AppCompatActivity() {
             .addOnSuccessListener {
                 binding.dataNama.setText(it.getString("namaLengkap"))
                 binding.alamat.setText(it.getString("alamat"))
+                binding.noHp.setText(it.getString("nomorTelepon").toString())
                 binding.pekerjaan.setText(it.getString("pekerjaan"))
                 binding.email.setText(it.getString("email"))
                 Glide.with(this)
@@ -62,28 +65,50 @@ class PengaturanAkunActivity : AppCompatActivity() {
             val alamat = binding.alamat.text.toString().capitalizeWord()
             val pekerjaan = binding.pekerjaan.text.toString().capitalizeWord()
             val email = binding.email.text.toString()
-            val nomor = binding.noHp.text.toString().toInt()
+            val nomor = binding.noHp.text.toString()
 
-            val fileName = "fotoProfil"
-            val storage = Firebase.storage.reference
-                .child("Foto/${FirebaseAuth.getInstance().currentUser?.uid!!}/$fileName")
-            storage.putFile(pUri)
-            storage.downloadUrl.addOnCompleteListener { task ->
+            if (nama.isNotEmpty() && alamat.isNotEmpty() && pekerjaan.isNotEmpty() && email.isNotEmpty() && nomor.isNotEmpty()) {
                 val data = hashMapOf(
                     "namaLengkap" to nama,
                     "alamat" to alamat,
                     "pekerjaan" to pekerjaan,
                     "email" to email,
-                    "nomorTelepon" to nomor,
-                    "fotoOrtu" to task.result.toString()
+                    "nomorTelepon" to nomor
                 )
 
-                db.collection("Users").document(intent.extras?.getString("id").toString())
+                db.collection("Users").document(FirebaseAuth.getInstance().currentUser!!.uid)
                     .set(data, SetOptions.merge())
                     .addOnSuccessListener {
                         Toast.makeText(this, "Data Berhasil Diubah!", Toast.LENGTH_SHORT).show()
                         finish()
                     }
+            } else if (nama.isNotEmpty() && alamat.isNotEmpty() && pekerjaan.isNotEmpty() && nomor.isNotEmpty() && value) {
+                val fileName = "fotoProfil"
+                val storage = Firebase.storage.reference
+                    .child("Foto/${FirebaseAuth.getInstance().currentUser?.uid!!}/$fileName")
+                storage.putFile(pUri).addOnSuccessListener {
+                    storage.downloadUrl.addOnCompleteListener { task ->
+                        val data = hashMapOf(
+                            "namaLengkap" to nama,
+                            "alamat" to alamat,
+                            "pekerjaan" to pekerjaan,
+                            "email" to email,
+                            "nomorTelepon" to nomor,
+                            "fotoOrtu" to task.result.toString()
+                        )
+
+                        db.collection("Users")
+                            .document(FirebaseAuth.getInstance().currentUser!!.uid)
+                            .set(data, SetOptions.merge())
+                            .addOnSuccessListener {
+                                Toast.makeText(this, "Data Berhasil Diubah!", Toast.LENGTH_SHORT)
+                                    .show()
+                                finish()
+                            }
+                    }
+                }
+            } else {
+                Toast.makeText(this, "Data Tidak Boleh Kosong!", Toast.LENGTH_SHORT).show()
             }
         }
     }

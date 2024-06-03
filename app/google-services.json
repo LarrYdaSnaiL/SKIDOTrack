@@ -1,6 +1,7 @@
 {
   "project_info": {
     "project_number": "743518516680",
+    "firebase_url": "https://skidotracck-default-rtdb.asia-southeast1.firebasedatabase.app",
     "project_id": "skidotracck",
     "storage_bucket": "skidotracck.appspot.com"
   },
@@ -14,11 +15,27 @@
       },
       "oauth_client": [
         {
-          "client_id": "743518516680-bi7t1qd6i91hg8njfrn5efmkahurml8m.apps.googleusercontent.com",
+          "client_id": "743518516680-bu8p9ba5pt7lsjt8abqbkakfii4bg9i4.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "com.susaidsekuad.skidotrack",
-            "certificate_hash": "84bd1fd95ab2ed1c7ad8b47a44628c28ecb8af70"
+            "certificate_hash": "dc5ff3b9f59dbc878b39844b6d0bbe15003735b9"
+          }
+        },
+        {
+          "client_id": "743518516680-hp7hs48p5pk2b5626qo9eaqo0q96hgfq.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.susaidsekuad.skidotrack",
+            "certificate_hash": "4797f3dfaeba073369449e725a99c24c979019d0"
+          }
+        },
+        {
+          "client_id": "743518516680-npr7ej3fbpkj6kojqatv1ram9cbpj2t5.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.susaidsekuad.skidotrack",
+            "certificate_hash": "96094761513daf50eb257c837ea054d1852ee277"
           }
         },
         {
