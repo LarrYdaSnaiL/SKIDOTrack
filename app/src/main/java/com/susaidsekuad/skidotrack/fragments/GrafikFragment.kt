@@ -1,7 +1,6 @@
 package com.susaidsekuad.skidotrack.fragments
 
 import android.app.ActionBar
-import android.app.DatePickerDialog
 import android.app.Dialog
 import android.content.Intent
 import android.graphics.Color
@@ -43,8 +42,6 @@ import com.susaidsekuad.skidotrack.functions.getValueIMTMU
 import com.susaidsekuad.skidotrack.functions.getValueTMU
 import com.susaidsekuad.skidotrack.functions.totalMonths
 import java.text.SimpleDateFormat
-import java.time.LocalDate
-import java.time.format.DateTimeFormatter
 import java.util.Calendar
 import java.util.Locale
 

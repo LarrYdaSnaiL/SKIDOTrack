@@ -10,7 +10,6 @@ import android.widget.Toast
 import androidx.core.content.ContextCompat
 import com.susaidsekuad.skidotrack.R
 import com.susaidsekuad.skidotrack.activities.AsiActivity
-import com.susaidsekuad.skidotrack.activities.HubActivity
 import com.susaidsekuad.skidotrack.activities.IpActivity
 import com.susaidsekuad.skidotrack.activities.StuntingActivity
 import com.susaidsekuad.skidotrack.databinding.FragmentEduBinding

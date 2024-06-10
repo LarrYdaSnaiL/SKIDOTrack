@@ -1,8 +1,6 @@
 <resources>
     <string name="app_name">SKiDOTrack</string>
     <string name="web_client_id">743518516680-bu8p9ba5pt7lsjt8abqbkakfii4bg9i4.apps.googleusercontent.com</string>
-    <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="hapus_akun"><u>Hapus Akun</u></string>
     <string name="asset_statements">
         [{

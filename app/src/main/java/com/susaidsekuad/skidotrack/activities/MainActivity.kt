@@ -2,21 +2,12 @@ package com.susaidsekuad.skidotrack.activities
 
 import android.content.Intent
 import android.os.Bundle
-import android.util.Log
-import android.widget.Toast
-import androidx.activity.result.ActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
-import com.google.android.gms.auth.api.signin.GoogleSignIn
 import com.google.android.gms.auth.api.signin.GoogleSignInClient
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions
-import com.google.android.gms.common.api.ApiException
-import com.google.firebase.FirebaseApp
+import com.google.firebase.Firebase
 import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.auth.GoogleAuthProvider
-import com.susaidsekuad.skidotrack.R
+import com.google.firebase.firestore.firestore
 import com.susaidsekuad.skidotrack.databinding.ActivityMainBinding
-
 
 class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
@@ -98,9 +89,19 @@ class MainActivity : AppCompatActivity() {
 
     private fun checkCurrentUser() {
         if (auth.currentUser != null) {
-            val intent = Intent(this, DataAnakActivity::class.java)
-            startActivity(intent)
-            finish()
+            Firebase.firestore.collection("Users")
+                .document(FirebaseAuth.getInstance().currentUser!!.uid)
+                .get().addOnSuccessListener {
+                    if (it.data?.get("isUser").toString().toBoolean()) {
+                        val intent = Intent(this, DataAnakActivity::class.java)
+                        startActivity(intent)
+                        finish()
+                    } else {
+                        val intent = Intent(this, HomeActivity::class.java)
+                        startActivity(intent)
+                        finish()
+                    }
+                }
         }
     }
 

@@ -50,6 +50,7 @@ class ForumAdapter(
         v.idForum.text = forum.idForum
         v.namaOrtu.text = forum.namaOrtu
         v.jam.text = forum.jam
+        v.status.text = forum.status
         v.tanggal.text = forum.tanggal
         v.isiPesan.text = forum.isiPesan
         Glide.with(context)
@@ -117,6 +118,7 @@ class ForumAdapter(
         val tanggal: TextView = itemView.findViewById(R.id.tanggal)
         val isiPesan: TextView = itemView.findViewById(R.id.isiPesan)
         val fotoPesan: ImageView = itemView.findViewById(R.id.fotoPesan)
+        val status: TextView = itemView.findViewById(R.id.status)
 
         val comment: ImageView = itemView.findViewById(R.id.comment)
         val bookmark: ImageView = itemView.findViewById(R.id.bookmark)

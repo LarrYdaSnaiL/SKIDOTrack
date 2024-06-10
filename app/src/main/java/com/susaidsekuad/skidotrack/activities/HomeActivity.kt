@@ -18,7 +18,6 @@ import com.susaidsekuad.skidotrack.fragments.GrafikFragment
 import com.susaidsekuad.skidotrack.fragments.ProfilFragment
 import com.susaidsekuad.skidotrack.functions.calculateAge
 import nl.joery.animatedbottombar.AnimatedBottomBar
-import java.util.Calendar
 
 class HomeActivity : AppCompatActivity() {
     private lateinit var binding: ActivityHomeBinding

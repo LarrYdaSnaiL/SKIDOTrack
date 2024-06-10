@@ -5,6 +5,7 @@ data class Forum(
     val idForum: String? = null,
     val fotoOrtu: String? = null,
     val namaOrtu: String? = null,
+    val status: String? = null,
     val jam: String? = null,
     val tanggal: String? = null,
     val isiPesan: String? = null,

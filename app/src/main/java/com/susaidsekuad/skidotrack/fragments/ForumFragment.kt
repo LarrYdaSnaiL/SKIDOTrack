@@ -23,10 +23,7 @@ import com.google.firebase.database.DataSnapshot
 import com.google.firebase.database.DatabaseError
 import com.google.firebase.database.ValueEventListener
 import com.google.firebase.database.database
-import com.google.firebase.firestore.DocumentChange
-import com.google.firebase.firestore.Query
 import com.google.firebase.firestore.firestore
-import com.google.firebase.storage.storage
 import com.susaidsekuad.skidotrack.R
 import com.susaidsekuad.skidotrack.activities.AddForumActivity
 import com.susaidsekuad.skidotrack.activities.BookmarkActivity

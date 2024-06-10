@@ -10,7 +10,9 @@ import android.view.inputmethod.InputMethodManager
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.res.ResourcesCompat
+import com.google.firebase.Firebase
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.firestore
 import com.susaidsekuad.skidotrack.R
 import com.susaidsekuad.skidotrack.databinding.ActivityMasukBinding
 
@@ -38,13 +40,28 @@ class MasukActivity : AppCompatActivity() {
                 auth.signInWithEmailAndPassword(email, password)
                     .addOnCompleteListener { login ->
                         if (login.isSuccessful) {
-                            Toast.makeText(
-                                this,
-                                "Berhasil Masuk!",
-                                Toast.LENGTH_SHORT
-                            ).show()
-                            startActivity(Intent(this, DataAnakActivity::class.java))
-                            finish()
+                            Firebase.firestore.collection("Users")
+                                .document(FirebaseAuth.getInstance().currentUser!!.uid)
+                                .get().addOnSuccessListener {
+                                    if (it.data?.get("isUser").toString().toBoolean()) {
+                                        Toast.makeText(
+                                            this,
+                                            "Berhasil Masuk!",
+                                            Toast.LENGTH_SHORT
+                                        ).show()
+                                        startActivity(Intent(this, DataAnakActivity::class.java))
+                                        finish()
+                                    } else {
+                                        Toast.makeText(
+                                            this,
+                                            "Selamat Datang kembali ${
+                                                it.data?.get("namaLengkap").toString()
+                                            }!",
+                                            Toast.LENGTH_SHORT
+                                        ).show()
+                                        startActivity(Intent(this, HomeActivity::class.java))
+                                    }
+                                }
                         } else {
                             Toast.makeText(
                                 this,
