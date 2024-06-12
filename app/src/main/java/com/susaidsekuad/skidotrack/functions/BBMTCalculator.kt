@@ -1,5 +1,6 @@
 package com.susaidsekuad.skidotrack.functions
 
+import android.content.Context
 import android.os.Build
 import androidx.annotation.RequiresApi
 
@@ -9,11 +10,17 @@ fun calculateBPT(
     height: Float,
     birthDate: String,
     dateInserted: String,
-    jkAnak: String
+    jkAnak: String,
+    context: Context
 ): Float {
+    val insertedMonths = if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
+        insertedMonths24(birthDate, dateInserted, context)
+    } else {
+        insertedMonths(birthDate, dateInserted)
+    }
     val number = when (jkAnak) {
         "Laki-Laki" -> {
-            when (insertedMonths(birthDate, dateInserted)) {
+            when (insertedMonths) {
                 in 0..24 -> {
                     when (height) {
                         in 0f..45.0f -> {
@@ -2215,7 +2222,7 @@ fun calculateBPT(
         }
 
         "Perempuan" -> {
-            when (insertedMonths(birthDate, dateInserted)) {
+            when (insertedMonths) {
                 in 0..24 -> {
                     when (height) {
                         in 0f..45f -> {
@@ -4432,6 +4439,6 @@ fun getValueBBMT(value: Float): String {
         value in -2.0f..1.0f -> "Normal"
         value in 1.01f..2.0f -> "Berisiko Gizi Lebih"
         value in 2.01f..3.0f -> "Gizi Lebih"
-        else -> "Obesitsa"
+        else -> "Obesitas"
     }
 }

@@ -38,6 +38,7 @@ import com.susaidsekuad.skidotrack.databinding.DialogDataAnakBinding
 import com.susaidsekuad.skidotrack.datas.DataAnak
 import com.susaidsekuad.skidotrack.functions.compareDate
 import com.susaidsekuad.skidotrack.functions.totalMonths
+import com.susaidsekuad.skidotrack.functions.totalMonths24
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
@@ -190,53 +191,104 @@ class DataAnakActivity : AppCompatActivity() {
                 if (namaAnak.isNotEmpty() && jkAnak!!.isNotEmpty() && tanggalLahir.isNotEmpty() && value) {
                     totalAnak.document(namaAnak).get().addOnSuccessListener {
                         if (!it.exists()) {
-                            if (totalMonths(tanggalLahir) in 0..60) {
-                                if (compareDate(tanggalLahir)) {
-                                    bind.btnAdd.setTextColor(Color.GRAY)
-                                    bind.btnAdd.isEnabled = false
-                                    val storage =
-                                        str.child("Foto/${FirebaseAuth.getInstance().currentUser!!.uid}/Foto Anak/${namaAnak}/${namaAnak}")
-                                    storage.putFile(pUri).addOnSuccessListener {
-                                        storage.downloadUrl
-                                            .addOnSuccessListener { uri ->
-                                                val dataAnak = hashMapOf(
-                                                    "namaLengkap" to namaAnak,
-                                                    "jenisKelamin" to jkAnak,
-                                                    "tanggalLahir" to tanggalLahir,
-                                                    "fotoAnak" to uri
-                                                )
+                            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
+                                if (totalMonths24(tanggalLahir, this) in 0..60) {
+                                    if (compareDate(tanggalLahir)) {
+                                        bind.btnAdd.setTextColor(Color.GRAY)
+                                        bind.btnAdd.isEnabled = false
+                                        val storage =
+                                            str.child("Foto/${FirebaseAuth.getInstance().currentUser!!.uid}/Foto Anak/${namaAnak}/${namaAnak}")
+                                        storage.putFile(pUri).addOnSuccessListener {
+                                            storage.downloadUrl
+                                                .addOnSuccessListener { uri ->
+                                                    val dataAnak = hashMapOf(
+                                                        "namaLengkap" to namaAnak,
+                                                        "jenisKelamin" to jkAnak,
+                                                        "tanggalLahir" to tanggalLahir,
+                                                        "fotoAnak" to uri
+                                                    )
 
-                                                db.collection("Users")
-                                                    .document(FirebaseAuth.getInstance().currentUser!!.uid)
-                                                    .collection("DataAnak")
-                                                    .document(namaAnak)
-                                                    .set(dataAnak)
-                                                    .addOnSuccessListener {
-                                                        Toast.makeText(
-                                                            this,
-                                                            "Data Berhasil Ditambahkan!",
-                                                            Toast.LENGTH_SHORT
-                                                        ).show()
-                                                        dialog.dismiss()
-                                                        finish()
-                                                        startActivity(intent)
-                                                    }
-                                                bind.btnAdd.isEnabled = true
-                                            }
+                                                    db.collection("Users")
+                                                        .document(FirebaseAuth.getInstance().currentUser!!.uid)
+                                                        .collection("DataAnak")
+                                                        .document(namaAnak)
+                                                        .set(dataAnak)
+                                                        .addOnSuccessListener {
+                                                            Toast.makeText(
+                                                                this,
+                                                                "Data Berhasil Ditambahkan!",
+                                                                Toast.LENGTH_SHORT
+                                                            ).show()
+                                                            dialog.dismiss()
+                                                            finish()
+                                                            startActivity(intent)
+                                                        }
+                                                    bind.btnAdd.isEnabled = true
+                                                }
+                                        }
+                                    } else {
+                                        Toast.makeText(
+                                            this,
+                                            "Tanggal Lahir tidak Valid!",
+                                            Toast.LENGTH_SHORT
+                                        ).show()
                                     }
                                 } else {
                                     Toast.makeText(
                                         this,
-                                        "Tanggal Lahir tidak Valid!",
+                                        "Usia Anak Tidak Boleh Lebih Dari 5 Tahun!",
                                         Toast.LENGTH_SHORT
                                     ).show()
                                 }
                             } else {
-                                Toast.makeText(
-                                    this,
-                                    "Usia Anak Tidak Boleh Lebih Dari 5 Tahun!",
-                                    Toast.LENGTH_SHORT
-                                ).show()
+                                if (totalMonths(tanggalLahir) in 0..60) {
+                                    if (compareDate(tanggalLahir)) {
+                                        bind.btnAdd.setTextColor(Color.GRAY)
+                                        bind.btnAdd.isEnabled = false
+                                        val storage =
+                                            str.child("Foto/${FirebaseAuth.getInstance().currentUser!!.uid}/Foto Anak/${namaAnak}/${namaAnak}")
+                                        storage.putFile(pUri).addOnSuccessListener {
+                                            storage.downloadUrl
+                                                .addOnSuccessListener { uri ->
+                                                    val dataAnak = hashMapOf(
+                                                        "namaLengkap" to namaAnak,
+                                                        "jenisKelamin" to jkAnak,
+                                                        "tanggalLahir" to tanggalLahir,
+                                                        "fotoAnak" to uri
+                                                    )
+
+                                                    db.collection("Users")
+                                                        .document(FirebaseAuth.getInstance().currentUser!!.uid)
+                                                        .collection("DataAnak")
+                                                        .document(namaAnak)
+                                                        .set(dataAnak)
+                                                        .addOnSuccessListener {
+                                                            Toast.makeText(
+                                                                this,
+                                                                "Data Berhasil Ditambahkan!",
+                                                                Toast.LENGTH_SHORT
+                                                            ).show()
+                                                            dialog.dismiss()
+                                                            finish()
+                                                            startActivity(intent)
+                                                        }
+                                                    bind.btnAdd.isEnabled = true
+                                                }
+                                        }
+                                    } else {
+                                        Toast.makeText(
+                                            this,
+                                            "Tanggal Lahir tidak Valid!",
+                                            Toast.LENGTH_SHORT
+                                        ).show()
+                                    }
+                                } else {
+                                    Toast.makeText(
+                                        this,
+                                        "Usia Anak Tidak Boleh Lebih Dari 5 Tahun!",
+                                        Toast.LENGTH_SHORT
+                                    ).show()
+                                }
                             }
                         } else {
                             Toast.makeText(this, "Data Sudah Ada!", Toast.LENGTH_SHORT).show()

@@ -1,13 +1,25 @@
 package com.susaidsekuad.skidotrack.functions
 
+import android.content.Context
 import android.os.Build
 import androidx.annotation.RequiresApi
 
 @RequiresApi(Build.VERSION_CODES.O)
-fun calculateBPU(weight: Float, birthDate: String, dateInserted: String, jkAnak: String): Float {
+fun calculateBPU(
+    weight: Float,
+    birthDate: String,
+    dateInserted: String,
+    jkAnak: String,
+    context: Context
+): Float {
+    val insertedMonths = if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
+        insertedMonths24(birthDate, dateInserted, context)
+    } else {
+        insertedMonths(birthDate, dateInserted)
+    }
     val number = when (jkAnak) {
         "Laki-Laki" -> {
-            when (insertedMonths(birthDate, dateInserted)) {
+            when (insertedMonths) {
                 0 -> {
                     val median = 3.3f
                     if (weight < median) {
@@ -564,7 +576,7 @@ fun calculateBPU(weight: Float, birthDate: String, dateInserted: String, jkAnak:
         }
 
         "Perempuan" -> {
-            when (insertedMonths(birthDate, dateInserted)) {
+            when (insertedMonths) {
                 0 -> {
                     val median = 3.2f
                     if (weight < median) {

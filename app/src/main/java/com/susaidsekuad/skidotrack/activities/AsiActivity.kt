@@ -109,6 +109,7 @@ class AsiActivity : AppCompatActivity() {
     }
 
     override fun onBackPressed() {
-        //        Do Nothing
+        super.onBackPressed()
+        finish()
     }
 }

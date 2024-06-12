@@ -1,5 +1,6 @@
 package com.susaidsekuad.skidotrack.functions
 
+import android.content.Context
 import android.os.Build
 import androidx.annotation.RequiresApi
 
@@ -10,11 +11,17 @@ fun calculateTPU(
     birthDate: String,
     dateInserted: String,
     jkAnak: String,
-    jenisUkur: String
+    jenisUkur: String,
+    context: Context
 ): Float {
+    val insertedMonths = if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
+        insertedMonths24(birthDate, dateInserted, context)
+    } else {
+        insertedMonths(birthDate, dateInserted)
+    }
     val number = when (jkAnak) {
         "Laki-Laki" -> {
-            when (insertedMonths(birthDate, dateInserted)) {
+            when (insertedMonths) {
                 0 -> {
                     val median = 49.9f
                     if (height < median) {
@@ -580,7 +587,7 @@ fun calculateTPU(
         }
 
         "Perempuan" -> {
-            when (insertedMonths(birthDate, dateInserted)) {
+            when (insertedMonths) {
                 0 -> {
                     val median = 49.1f
                     if (height < median) {

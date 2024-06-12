@@ -16,6 +16,7 @@ import com.bumptech.glide.Glide
 import com.susaidsekuad.skidotrack.R
 import com.susaidsekuad.skidotrack.datas.DataAnak
 import com.susaidsekuad.skidotrack.functions.calculateAge
+import com.susaidsekuad.skidotrack.functions.calculateAge24
 import java.util.Calendar
 
 class DataAnakAdapter(private val context: Context, private val dataAnakList: ArrayList<DataAnak>) :
@@ -37,7 +38,11 @@ class DataAnakAdapter(private val context: Context, private val dataAnakList: Ar
         val viewHolder = holder as DataAnakAdapter.ViewHolder
 
         val tanggalLahir = anak.tanggalLahir.toString()
-        val arrayUmur = calculateAge(tanggalLahir)
+        val arrayUmur = if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
+            calculateAge24(tanggalLahir, context)
+        } else {
+            calculateAge(tanggalLahir)
+        }
         val year = arrayUmur[0].toString() + " Tahun"
 
         holder.namaLengkap.text = anak.namaLengkap

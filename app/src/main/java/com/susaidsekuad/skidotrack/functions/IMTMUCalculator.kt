@@ -1,5 +1,6 @@
 package com.susaidsekuad.skidotrack.functions
 
+import android.content.Context
 import android.os.Build
 import androidx.annotation.RequiresApi
 import java.time.LocalDate
@@ -21,12 +22,18 @@ fun calculateBMIMU(
     birthDate: String,
     dateInserted: String,
     jkAnak: String,
-    jenisUkur: String
+    jenisUkur: String,
+    context: Context
 ): Float {
+    val insertedMonths = if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
+        insertedMonths24(birthDate, dateInserted, context)
+    } else {
+        insertedMonths(birthDate, dateInserted)
+    }
     val bmi = bmi(weight, height)
     val number = when (jkAnak) {
         "Laki-Laki" -> {
-            when (insertedMonths(birthDate, dateInserted)) {
+            when (insertedMonths) {
                 0 -> {
                     val median = 13.4f
                     if (bmi < median) {
@@ -592,7 +599,7 @@ fun calculateBMIMU(
         }
 
         "Perempuan" -> {
-            when (insertedMonths(birthDate, dateInserted)) {
+            when (insertedMonths) {
                 0 -> {
                     val median = 13.3f
                     if (bmi < median) {

@@ -17,6 +17,7 @@ import com.susaidsekuad.skidotrack.fragments.ForumFragment
 import com.susaidsekuad.skidotrack.fragments.GrafikFragment
 import com.susaidsekuad.skidotrack.fragments.ProfilFragment
 import com.susaidsekuad.skidotrack.functions.calculateAge
+import com.susaidsekuad.skidotrack.functions.calculateAge24
 import nl.joery.animatedbottombar.AnimatedBottomBar
 
 class HomeActivity : AppCompatActivity() {
@@ -47,7 +48,11 @@ class HomeActivity : AppCompatActivity() {
                 binding.namaAnak.text = it.data?.get("namaLengkap").toString()
 
                 val tanggalLahir = it.data?.get("tanggalLahir").toString()
-                val umur = calculateAge(tanggalLahir)
+                val umur = if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
+                    calculateAge24(tanggalLahir, this)
+                } else {
+                    calculateAge(tanggalLahir)
+                }
                 binding.tahunAnak.text = "${umur[0]} Tahun"
                 binding.bulanAnak.text = "${umur[1]} Bulan"
                 binding.hariAnak.text = "${umur[2]} Hari"

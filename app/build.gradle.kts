@@ -14,10 +14,19 @@ android {
 
     signingConfigs {
         create("release") {
-            storeFile = file(BuildConfigField("String", "storeFile", "\"${properties["storeFile"]}\"").value)
-            storePassword = BuildConfigField("String", "storeFile", "\"${properties["storePassword"]}\"").value
-            keyAlias = BuildConfigField("String", "storeFile", "\"${properties["keyAlias"]}\"").value
-            keyPassword = BuildConfigField("String", "storeFile", "\"${properties["keyPassword"]}\"").value
+            storeFile = file(
+                BuildConfigField(
+                    "String",
+                    "storeFile",
+                    "\"${properties["storeFile"]}\""
+                ).value
+            )
+            storePassword =
+                BuildConfigField("String", "storeFile", "\"${properties["storePassword"]}\"").value
+            keyAlias =
+                BuildConfigField("String", "storeFile", "\"${properties["keyAlias"]}\"").value
+            keyPassword =
+                BuildConfigField("String", "storeFile", "\"${properties["keyPassword"]}\"").value
         }
     }
     namespace = "com.susaidsekuad.skidotrack"
@@ -104,7 +113,8 @@ dependencies {
     implementation(libs.core)
     implementation(libs.views)
     implementation(libs.mpandroidchart)
-    implementation (libs.androidx.credentials)
-    implementation (libs.androidx.credentials.play.services.auth)
-    implementation (libs.googleid)
+    implementation(libs.androidx.credentials)
+    implementation(libs.androidx.credentials.play.services.auth)
+    implementation(libs.googleid)
+    implementation(libs.threetenabp)
 }

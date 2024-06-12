@@ -12,6 +12,11 @@ import com.susaidsekuad.skidotrack.databinding.ActivityIpBinding
 class IpActivity : AppCompatActivity() {
     private lateinit var binding: ActivityIpBinding
     override fun onCreate(savedInstanceState: Bundle?) {
+        if(intent.extras?.getString("jkAnak") == "Laki-Laki") {
+            setTheme(R.style.Boy)
+        } else {
+            setTheme(R.style.Girl)
+        }
         super.onCreate(savedInstanceState)
         binding = ActivityIpBinding.inflate(layoutInflater)
         setContentView(binding.root)
@@ -68,6 +73,7 @@ class IpActivity : AppCompatActivity() {
     }
 
     override fun onBackPressed() {
-        //        Do Nothing
+        super.onBackPressed()
+        finish()
     }
 }

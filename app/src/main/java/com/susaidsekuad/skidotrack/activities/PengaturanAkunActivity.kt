@@ -218,4 +218,9 @@ class PengaturanAkunActivity : AppCompatActivity() {
             binding.btnSimpanData.setBackgroundResource(R.drawable.profil_button_cewe)
         }
     }
+
+    override fun onBackPressed() {
+        super.onBackPressed()
+        finish()
+    }
 }

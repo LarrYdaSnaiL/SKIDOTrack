@@ -68,4 +68,9 @@ class GrafikHistoriActivity : AppCompatActivity() {
             binding.main.setBackgroundColor(getColor(R.color.bgCewe))
         }
     }
+
+    override fun onBackPressed() {
+        super.onBackPressed()
+        finish()
+    }
 }

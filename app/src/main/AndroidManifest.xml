@@ -26,7 +26,7 @@
         android:theme="@style/Theme.SKIDOTrack"
         tools:targetApi="34">
         <activity
-            android:name=".activities.admins.HomeActivity"
+            android:name=".activities.HomeAdminActivity"
             android:exported="false" />
         <activity
             android:name=".activities.HubActivity"

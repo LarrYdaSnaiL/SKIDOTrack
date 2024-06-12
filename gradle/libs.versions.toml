@@ -1,11 +1,11 @@
 [versions]
-agp = "8.4.1"
+agp = "8.4.2"
 chipNavigationBar = "1.4.0"
 compose = "2.0.0-alpha.19"
 credentials = "1.2.2"
-credentialsPlayServicesAuth = "1.3.0-alpha04"
-credentialsVersion = "1.3.0-alpha04"
-firebaseBom = "33.0.0"
+credentialsPlayServicesAuth = "1.3.0-beta01"
+credentialsVersion = "1.3.0-beta01"
+firebaseBom = "33.1.0"
 glide = "4.16.0"
 googleApiClient = "2.3.0"
 googleid = "1.1.0"
@@ -17,20 +17,21 @@ junit = "4.13.2"
 junitVersion = "1.1.5"
 espressoCore = "3.5.1"
 library = "1.1.0"
-lifecycleRuntimeKtx = "2.8.0"
+lifecycleRuntimeKtx = "2.8.1"
 activityCompose = "1.9.0"
 composeBom = "2024.05.00"
-appcompat = "1.6.1"
+appcompat = "1.7.0"
 material = "1.12.0"
 activity = "1.9.0"
 constraintlayout = "2.1.4"
-googleServices = "4.4.1"
+googleServices = "4.4.2"
 firebaseAuth = "23.0.0"
 firebaseDatabase = "21.0.0"
 firebaseFirestore = "25.0.0"
 firebaseStorage = "21.0.0"
 mpandroidchart = "3.1.0"
 playServicesAuth = "21.2.0"
+threetenabp = "1.4.6"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -69,6 +70,7 @@ firebase-firestore = { group = "com.google.firebase", name = "firebase-firestore
 firebase-storage = { group = "com.google.firebase", name = "firebase-storage", version.ref = "firebaseStorage" }
 mpandroidchart = { module = "com.github.PhilJay:MPAndroidChart", version.ref = "mpandroidchart" }
 play-services-auth = { module = "com.google.android.gms:play-services-auth", version.ref = "playServicesAuth" }
+threetenabp = { module = "com.jakewharton.threetenabp:threetenabp", version.ref = "threetenabp" }
 views = { module = "com.patrykandpatrick.vico:views", version.ref = "compose" }
 
 [plugins]

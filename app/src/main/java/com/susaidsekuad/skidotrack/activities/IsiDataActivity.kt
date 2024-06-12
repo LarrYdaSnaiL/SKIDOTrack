@@ -131,4 +131,8 @@ class IsiDataActivity : AppCompatActivity() {
                 binding.foto.setImageURI(pUri)
             }
         }
+
+    override fun onBackPressed() {
+        //        Do Nothing
+    }
 }

@@ -313,6 +313,7 @@ class AddForumActivity : AppCompatActivity() {
     }
 
     override fun onBackPressed() {
-        //        Do Nothing
+        super.onBackPressed()
+        finish()
     }
 }

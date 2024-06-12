@@ -576,6 +576,7 @@ class ForumActivity : AppCompatActivity() {
     }
 
     override fun onBackPressed() {
-        //        Do Nothing
+        super.onBackPressed()
+        finish()
     }
 }

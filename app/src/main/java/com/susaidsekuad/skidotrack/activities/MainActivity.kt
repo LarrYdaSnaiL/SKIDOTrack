@@ -13,7 +13,6 @@ class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
 
     private var auth = FirebaseAuth.getInstance()
-    private lateinit var googleSignInClient: GoogleSignInClient
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -38,54 +37,8 @@ class MainActivity : AppCompatActivity() {
             finish()
         }
 
-//        FirebaseApp.initializeApp(this)
-//        val options = GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
-//            .requestIdToken(getString(R.string.web_client_id))
-//            .requestEmail()
-//            .build()
-//        googleSignInClient = GoogleSignIn.getClient(this, options)
-//
-//        auth = FirebaseAuth.getInstance()
-
-        binding.btnGoogle.setOnClickListener {
-//            val intent = googleSignInClient.signInIntent
-//            activityResultLauncher.launch(intent)
-        }
-
         checkCurrentUser()
     }
-
-//    private val activityResultLauncher =
-//        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result: ActivityResult ->
-//            if (result.resultCode == RESULT_OK) {
-//                val accountTask = GoogleSignIn.getSignedInAccountFromIntent(result.data)
-//                try {
-//                    val signInAccount = accountTask.getResult(ApiException::class.java)
-//                    val authCredential =
-//                        GoogleAuthProvider.getCredential(signInAccount.idToken, null)
-//                    auth.signInWithCredential(authCredential).addOnCompleteListener { task ->
-//                        if (task.isSuccessful) {
-//                            auth = FirebaseAuth.getInstance()
-//                            Log.d("GoogleSignIn", "Success")
-//                            Toast.makeText(
-//                                this@MainActivity,
-//                                "Signed in successfully!",
-//                                Toast.LENGTH_SHORT
-//                            ).show()
-//                        } else {
-//                            Log.d("GoogleSignIn", "Failed")
-//                            Toast.makeText(
-//                                this@MainActivity,
-//                                "Failed to sign in: ${task.exception}",
-//                                Toast.LENGTH_SHORT
-//                            ).show()
-//                        }
-//                    }
-//                } catch (e: ApiException) {
-//                    e.printStackTrace()
-//                }
-//            }
-//        }
 
     private fun checkCurrentUser() {
         if (auth.currentUser != null) {
@@ -97,7 +50,7 @@ class MainActivity : AppCompatActivity() {
                         startActivity(intent)
                         finish()
                     } else {
-                        val intent = Intent(this, HomeActivity::class.java)
+                        val intent = Intent(this, HomeAdminActivity::class.java)
                         startActivity(intent)
                         finish()
                     }

@@ -32,6 +32,7 @@ import com.susaidsekuad.skidotrack.activities.GrafikHistoriActivity
 import com.susaidsekuad.skidotrack.databinding.DialogGrafikBinding
 import com.susaidsekuad.skidotrack.databinding.FragmentGrafikBinding
 import com.susaidsekuad.skidotrack.functions.calculateAge
+import com.susaidsekuad.skidotrack.functions.calculateAge24
 import com.susaidsekuad.skidotrack.functions.calculateBMIMU
 import com.susaidsekuad.skidotrack.functions.calculateBPT
 import com.susaidsekuad.skidotrack.functions.calculateBPU
@@ -41,6 +42,7 @@ import com.susaidsekuad.skidotrack.functions.getValueBBMU
 import com.susaidsekuad.skidotrack.functions.getValueIMTMU
 import com.susaidsekuad.skidotrack.functions.getValueTMU
 import com.susaidsekuad.skidotrack.functions.totalMonths
+import com.susaidsekuad.skidotrack.functions.totalMonths24
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
@@ -75,8 +77,18 @@ class GrafikFragment : Fragment() {
             .collection("DataAnak")
             .document(requireActivity().intent.extras?.getString("namaAnak").toString())
             .get().addOnSuccessListener {
-                if (totalMonths(it.data?.get("tanggalLahir").toString()) > 60) {
-                    binding.fab.visibility = View.GONE
+                if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
+                    if (totalMonths24(
+                            it.data?.get("tanggalLahir").toString(),
+                            requireActivity()
+                        ) > 60
+                    ) {
+                        binding.fab.visibility = View.GONE
+                    }
+                } else {
+                    if (totalMonths(it.data?.get("tanggalLahir").toString()) > 60) {
+                        binding.fab.visibility = View.GONE
+                    }
                 }
             }
 
@@ -113,7 +125,10 @@ class GrafikFragment : Fragment() {
             }
 
             bind.tanggal.setText(
-                SimpleDateFormat("dd-MM-yyyy", Locale.getDefault()).format(Calendar.getInstance().time)
+                SimpleDateFormat(
+                    "dd-MM-yyyy",
+                    Locale.getDefault()
+                ).format(Calendar.getInstance().time)
             )
 
             bind.back.setOnClickListener {
@@ -129,17 +144,32 @@ class GrafikFragment : Fragment() {
                 .collection("DataAnak")
                 .document(requireActivity().intent.extras?.getString("namaAnak").toString())
                 .get().addOnSuccessListener {
-                    if (totalMonths(it.data?.get("tanggalLahir").toString()) > 24) {
-                        bind.tvUkur.visibility = View.GONE
-                        bind.rgUkur.visibility = View.GONE
-                        rbItem = "Berdiri"
+                    if(Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
+                        if (totalMonths24(it.data?.get("tanggalLahir").toString(), requireActivity()) > 24) {
+                            bind.tvUkur.visibility = View.GONE
+                            bind.rgUkur.visibility = View.GONE
+                            rbItem = "Berdiri"
+                        } else {
+                            bind.rgUkur.setOnCheckedChangeListener(
+                                RadioGroup.OnCheckedChangeListener { _, checkedId ->
+                                    val radio: RadioButton = dialog.findViewById(checkedId)
+                                    rbItem = radio.text.toString()
+                                }
+                            )
+                        }
                     } else {
-                        bind.rgUkur.setOnCheckedChangeListener(
-                            RadioGroup.OnCheckedChangeListener { _, checkedId ->
-                                val radio: RadioButton = dialog.findViewById(checkedId)
-                                rbItem = radio.text.toString()
-                            }
-                        )
+                        if (totalMonths(it.data?.get("tanggalLahir").toString()) > 24) {
+                            bind.tvUkur.visibility = View.GONE
+                            bind.rgUkur.visibility = View.GONE
+                            rbItem = "Berdiri"
+                        } else {
+                            bind.rgUkur.setOnCheckedChangeListener(
+                                RadioGroup.OnCheckedChangeListener { _, checkedId ->
+                                    val radio: RadioButton = dialog.findViewById(checkedId)
+                                    rbItem = radio.text.toString()
+                                }
+                            )
+                        }
                     }
                 }
 
@@ -158,7 +188,11 @@ class GrafikFragment : Fragment() {
                             .get().addOnSuccessListener {
                                 val jenisKelamin = it.data?.get("jenisKelamin").toString()
                                 val tanggalLahir = it.data?.get("tanggalLahir").toString()
-                                val umur = calculateAge(tanggalLahir)
+                                val umur = if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
+                                    calculateAge24(tanggalLahir, requireContext())
+                                } else {
+                                    calculateAge(tanggalLahir)
+                                }
                                 val id = task.size()
                                 val tanggal = bind.tanggal.text.toString()
                                 val berat = bind.beratBadan.text.toString()
@@ -233,20 +267,23 @@ class GrafikFragment : Fragment() {
                             dc["tanggalLahir"].toString(),
                             dc["tanggal"].toString(),
                             dc["jenisKelamin"].toString(),
-                            dc["jenisUkur"].toString()
+                            dc["jenisUkur"].toString(),
+                            requireActivity()
                         )
                         val valueBBMU = calculateBPU(
                             dc["beratBadan"].toString().toFloat(),
                             dc["tanggalLahir"].toString(),
                             dc["tanggal"].toString(),
-                            dc["jenisKelamin"].toString()
+                            dc["jenisKelamin"].toString(),
+                            requireActivity()
                         )
                         val valueBBMT = calculateBPT(
                             dc["beratBadan"].toString().toFloat(),
                             dc["tinggiBadan"].toString().toFloat(),
                             dc["tanggalLahir"].toString(),
                             dc["tanggal"].toString(),
-                            dc["jenisKelamin"].toString()
+                            dc["jenisKelamin"].toString(),
+                            requireActivity()
                         )
                         val valueIMTMU = calculateBMIMU(
                             dc["beratBadan"].toString().toFloat(),
@@ -254,7 +291,8 @@ class GrafikFragment : Fragment() {
                             dc["tanggalLahir"].toString(),
                             dc["tanggal"].toString(),
                             dc["jenisKelamin"].toString(),
-                            dc["jenisUkur"].toString()
+                            dc["jenisUkur"].toString(),
+                            requireActivity()
                         )
 
                         entriesTMU.add(
