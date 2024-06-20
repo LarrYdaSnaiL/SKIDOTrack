@@ -98,6 +98,17 @@
                         android:textColor="@color/darkBlue"
                         android:textSize="12sp" />
                 </LinearLayout>
+
+                <TextView
+                    android:id="@+id/status"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ems="15"
+                    android:fontFamily="@font/poppinsbold"
+                    android:includeFontPadding="false"
+                    android:textColor="@color/darkBlue"
+                    android:textSize="14sp" />
+
             </LinearLayout>
         </LinearLayout>
 

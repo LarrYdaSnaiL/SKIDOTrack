@@ -6,6 +6,7 @@ data class Bookmark(
     val fotoOrtu: String? = null,
     val namaOrtu: String? = null,
     val jam: String? = null,
+    val status: String? = null,
     val tanggal: String? = null,
     val isiPesan: String? = null,
     val fotoPesan: String? = null,

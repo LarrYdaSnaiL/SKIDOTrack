@@ -50,7 +50,13 @@ class ForumAdapter(
         v.idForum.text = forum.idForum
         v.namaOrtu.text = forum.namaOrtu
         v.jam.text = forum.jam
-        v.status.text = forum.status
+
+        if (forum.status != null) {
+            v.status.text = "Status: ${forum.status}"
+        } else {
+            // Do Nothing
+        }
+
         v.tanggal.text = forum.tanggal
         v.isiPesan.text = forum.isiPesan
         Glide.with(context)

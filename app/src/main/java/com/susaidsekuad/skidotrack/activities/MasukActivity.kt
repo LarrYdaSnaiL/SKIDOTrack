@@ -59,7 +59,9 @@ class MasukActivity : AppCompatActivity() {
                                             }!",
                                             Toast.LENGTH_SHORT
                                         ).show()
-                                        startActivity(Intent(this, HomeActivity::class.java))
+                                        startActivity(Intent(this, HomeAdminActivity::class.java))
+                                        intent.putExtra("jkAnak", "Laki-Laki")
+                                        finish()
                                     }
                                 }
                         } else {

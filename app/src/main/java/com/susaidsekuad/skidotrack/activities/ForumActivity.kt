@@ -31,7 +31,12 @@ import com.susaidsekuad.skidotrack.R
 import com.susaidsekuad.skidotrack.adapters.CommentAdapter
 import com.susaidsekuad.skidotrack.databinding.ActivityForumBinding
 import com.susaidsekuad.skidotrack.datas.Comment
+import java.text.SimpleDateFormat
+import java.time.LocalDate
 import java.time.LocalTime
+import java.time.format.DateTimeFormatter
+import java.util.Date
+import java.util.Locale
 
 class ForumActivity : AppCompatActivity() {
     private lateinit var binding: ActivityForumBinding
@@ -140,6 +145,12 @@ class ForumActivity : AppCompatActivity() {
                 binding.tanggal.text = it.child("tanggal").value.toString()
                 binding.isiPesan.text = it.child("isiPesan").value.toString()
 
+                if (it.child("status").exists()) {
+                    binding.status.text = "Status: ${it.child("status").value.toString()}"
+                } else {
+                    binding.status.visibility = View.GONE
+                }
+
                 Glide.with(this)
                     .load(it.child("fotoOrtu").value.toString())
                     .into(binding.fotoOrtu)
@@ -210,12 +221,11 @@ class ForumActivity : AppCompatActivity() {
                     val comment = binding.message.text.toString()
                     val idComment = getRandomString()
 
-                    val currentTime = LocalTime.now()
-                    val formatterTime = java.time.format.DateTimeFormatter.ofPattern("HH:mm")
+                    val currentTime = SimpleDateFormat("HH:mm", Locale("in", "ID"))
+                    val formattedTime = currentTime.format(Date())
 
-                    val currentDate = java.time.LocalDate.now()
-                    val formatterDate = java.time.format.DateTimeFormatter.ofPattern("dd MMMM yyyy")
-
+                    val currentDate = SimpleDateFormat("dd MMMM yyyy", Locale("in", "ID"))
+                    val formattedDate = currentDate.format(Date())
                     if (comment.isNotEmpty() && !value) {
                         val data = hashMapOf(
                             "idComment" to idComment,
@@ -223,8 +233,8 @@ class ForumActivity : AppCompatActivity() {
                             "fotoOrtu" to fotoOrtu,
                             "isiComment" to comment,
                             "fotoComment" to null,
-                            "tanggal" to currentDate.format(formatterDate),
-                            "jam" to currentTime.format(formatterTime),
+                            "tanggal" to formattedDate,
+                            "jam" to formattedTime,
                             "repliedName" to repliedName,
                         )
                         Firebase.database.reference.child("Forum")
@@ -253,8 +263,8 @@ class ForumActivity : AppCompatActivity() {
                                     "fotoOrtu" to fotoOrtu,
                                     "isiComment" to comment,
                                     "fotoComment" to task.result.toString(),
-                                    "tanggal" to currentDate.format(formatterDate),
-                                    "jam" to currentTime.format(formatterTime),
+                                    "tanggal" to formattedDate,
+                                    "jam" to formattedTime,
                                     "repliedName" to repliedName,
                                 )
                                 Firebase.database.reference.child("Forum")
@@ -304,10 +314,10 @@ class ForumActivity : AppCompatActivity() {
                     val idComment = getRandomString()
 
                     val currentTime = LocalTime.now()
-                    val formatterTime = java.time.format.DateTimeFormatter.ofPattern("HH:mm")
+                    val formatterTime = DateTimeFormatter.ofPattern("HH:mm")
 
-                    val currentDate = java.time.LocalDate.now()
-                    val formatterDate = java.time.format.DateTimeFormatter.ofPattern("dd MMMM yyyy")
+                    val currentDate = LocalDate.now()
+                    val formatterDate = DateTimeFormatter.ofPattern("dd MMMM yyyy")
 
                     Firebase.database.reference.child("Forum")
                         .child(intent.extras?.getString("idForum").toString())

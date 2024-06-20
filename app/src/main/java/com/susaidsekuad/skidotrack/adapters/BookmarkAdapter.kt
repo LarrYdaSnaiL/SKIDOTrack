@@ -47,6 +47,13 @@ class BookmarkAdapter(
         v.idForum.text = forum.idForum
         v.namaOrtu.text = forum.namaOrtu
         v.jam.text = forum.jam
+
+        if (forum.status != null) {
+            v.status.text = "Status: ${forum.status}"
+        } else {
+            // Do Nothing
+        }
+
         v.tanggal.text = forum.tanggal
         v.isiPesan.text = forum.isiPesan
         Glide.with(context)
@@ -99,6 +106,7 @@ class BookmarkAdapter(
         val fotoOrtu: ImageView = itemView.findViewById(R.id.fotoOrtu)
         val namaOrtu: TextView = itemView.findViewById(R.id.namaOrtu)
         val jam: TextView = itemView.findViewById(R.id.jam)
+        val status: TextView = itemView.findViewById(R.id.status)
         val tanggal: TextView = itemView.findViewById(R.id.tanggal)
         val isiPesan: TextView = itemView.findViewById(R.id.isiPesan)
         val fotoPesan: ImageView = itemView.findViewById(R.id.fotoPesan)

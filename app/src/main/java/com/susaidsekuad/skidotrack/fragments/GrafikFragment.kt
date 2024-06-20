@@ -144,8 +144,12 @@ class GrafikFragment : Fragment() {
                 .collection("DataAnak")
                 .document(requireActivity().intent.extras?.getString("namaAnak").toString())
                 .get().addOnSuccessListener {
-                    if(Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
-                        if (totalMonths24(it.data?.get("tanggalLahir").toString(), requireActivity()) > 24) {
+                    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
+                        if (totalMonths24(
+                                it.data?.get("tanggalLahir").toString(),
+                                requireActivity()
+                            ) > 24
+                        ) {
                             bind.tvUkur.visibility = View.GONE
                             bind.rgUkur.visibility = View.GONE
                             rbItem = "Berdiri"

@@ -51,6 +51,7 @@ class MainActivity : AppCompatActivity() {
                         finish()
                     } else {
                         val intent = Intent(this, HomeAdminActivity::class.java)
+                        intent.putExtra("jkAnak", "Laki-Laki")
                         startActivity(intent)
                         finish()
                     }

@@ -24,9 +24,12 @@ import com.google.firebase.firestore.firestore
 import com.google.firebase.storage.storage
 import com.susaidsekuad.skidotrack.R
 import com.susaidsekuad.skidotrack.databinding.ActivityAddForumBinding
+import java.text.SimpleDateFormat
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
+import java.util.Date
+import java.util.Locale
 
 class AddForumActivity : AppCompatActivity() {
     private lateinit var binding: ActivityAddForumBinding
@@ -75,11 +78,11 @@ class AddForumActivity : AppCompatActivity() {
 
             val pesan = binding.isiPesan.text.toString()
 
-            val currentTime = LocalTime.now()
-            val formatterTime = DateTimeFormatter.ofPattern("HH:mm")
+            val currentTime = SimpleDateFormat("HH:mm", Locale("in", "ID"))
+            val formattedTime = currentTime.format(Date())
 
-            val currentDate = LocalDate.now()
-            val formatterDate = DateTimeFormatter.ofPattern("dd MMMM yyyy")
+            val currentDate = SimpleDateFormat("dd MMMM yyyy", Locale("in", "ID"))
+            val formattedDate = currentDate.format(Date())
 
             val forumId = getRandomString()
             dbRef.child("Forum").addListenerForSingleValueEvent(object : ValueEventListener {
@@ -99,8 +102,8 @@ class AddForumActivity : AppCompatActivity() {
                                             "fotoOrtu" to foto,
                                             "namaOrtu" to nama,
                                             "fotoPesan" to null,
-                                            "tanggal" to currentDate.format(formatterDate),
-                                            "jam" to currentTime.format(formatterTime)
+                                            "tanggal" to formattedDate,
+                                            "jam" to formattedTime
                                         )
                                         dbRef.child("Forum").child(forumId).setValue(data)
                                             .addOnCompleteListener {
@@ -115,8 +118,8 @@ class AddForumActivity : AppCompatActivity() {
                                             "namaOrtu" to nama,
                                             "status" to fs.data?.get("status").toString(),
                                             "fotoPesan" to null,
-                                            "tanggal" to currentDate.format(formatterDate),
-                                            "jam" to currentTime.format(formatterTime)
+                                            "tanggal" to formattedDate,
+                                            "jam" to formattedTime
                                         )
                                         dbRef.child("Forum").child(forumId).setValue(data)
                                             .addOnCompleteListener {
@@ -139,8 +142,8 @@ class AddForumActivity : AppCompatActivity() {
                                                     "fotoOrtu" to foto,
                                                     "namaOrtu" to nama,
                                                     "fotoPesan" to task.result.toString(),
-                                                    "tanggal" to currentDate.format(formatterDate),
-                                                    "jam" to currentTime.format(formatterTime)
+                                                    "tanggal" to formattedDate,
+                                                    "jam" to formattedTime
                                                 )
                                                 dbRef.child("Forum").child(forumId).setValue(data)
                                                     .addOnCompleteListener {
@@ -155,8 +158,8 @@ class AddForumActivity : AppCompatActivity() {
                                                     "namaOrtu" to nama,
                                                     "status" to fs.data?.get("status").toString(),
                                                     "fotoPesan" to task.result.toString(),
-                                                    "tanggal" to currentDate.format(formatterDate),
-                                                    "jam" to currentTime.format(formatterTime)
+                                                    "tanggal" to formattedDate,
+                                                    "jam" to formattedTime
                                                 )
                                                 dbRef.child("Forum").child(forumId).setValue(data)
                                                     .addOnCompleteListener {
@@ -182,8 +185,8 @@ class AddForumActivity : AppCompatActivity() {
                                             "fotoOrtu" to foto,
                                             "namaOrtu" to nama,
                                             "fotoPesan" to null,
-                                            "tanggal" to currentDate.format(formatterDate),
-                                            "jam" to currentTime.format(formatterTime)
+                                            "tanggal" to formattedDate,
+                                            "jam" to formattedTime
                                         )
                                         dbRef.child("Forum").child(forumId).setValue(data)
                                             .addOnCompleteListener {
@@ -198,8 +201,8 @@ class AddForumActivity : AppCompatActivity() {
                                             "namaOrtu" to nama,
                                             "status" to fs.data?.get("status").toString(),
                                             "fotoPesan" to null,
-                                            "tanggal" to currentDate.format(formatterDate),
-                                            "jam" to currentTime.format(formatterTime)
+                                            "tanggal" to formattedDate,
+                                            "jam" to formattedTime
                                         )
                                         dbRef.child("Forum").child(forumId).setValue(data)
                                             .addOnCompleteListener {
@@ -222,8 +225,8 @@ class AddForumActivity : AppCompatActivity() {
                                                     "fotoOrtu" to foto,
                                                     "namaOrtu" to nama,
                                                     "fotoPesan" to task.result.toString(),
-                                                    "tanggal" to currentDate.format(formatterDate),
-                                                    "jam" to currentTime.format(formatterTime)
+                                                    "tanggal" to formattedDate,
+                                                    "jam" to formattedTime
                                                 )
                                                 dbRef.child("Forum").child(forumId).setValue(data)
                                                     .addOnCompleteListener {
@@ -238,8 +241,8 @@ class AddForumActivity : AppCompatActivity() {
                                                     "namaOrtu" to nama,
                                                     "status" to fs.data?.get("status").toString(),
                                                     "fotoPesan" to task.result.toString(),
-                                                    "tanggal" to currentDate.format(formatterDate),
-                                                    "jam" to currentTime.format(formatterTime)
+                                                    "tanggal" to formattedDate,
+                                                    "jam" to formattedTime
                                                 )
                                                 dbRef.child("Forum").child(forumId).setValue(data)
                                                     .addOnCompleteListener {

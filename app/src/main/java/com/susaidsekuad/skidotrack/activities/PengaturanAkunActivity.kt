@@ -2,6 +2,7 @@ package com.susaidsekuad.skidotrack.activities
 
 import android.app.Activity
 import android.content.Context
+import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.view.View
@@ -13,6 +14,7 @@ import androidx.appcompat.content.res.AppCompatResources
 import com.bumptech.glide.Glide
 import com.google.firebase.Firebase
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.auth
 import com.google.firebase.firestore.SetOptions
 import com.google.firebase.firestore.firestore
 import com.google.firebase.storage.storage
@@ -108,6 +110,26 @@ class PengaturanAkunActivity : AppCompatActivity() {
             } else {
                 Toast.makeText(this, "Data Tidak Boleh Kosong!", Toast.LENGTH_SHORT).show()
             }
+        }
+
+        binding.hapusAkun.setOnClickListener {
+            db.collection("Users").document(FirebaseAuth.getInstance().currentUser!!.uid).delete()
+                .addOnCompleteListener {
+                    Firebase.storage.reference.child("Foto/${FirebaseAuth.getInstance().currentUser!!.uid}/")
+                        .delete()
+                        .addOnCompleteListener {
+                            Firebase.auth.currentUser!!.delete()
+                                .addOnCompleteListener {
+                                    Toast.makeText(
+                                        this,
+                                        "Akun Berhasil Dihapus!",
+                                        Toast.LENGTH_SHORT
+                                    ).show()
+                                    startActivity(Intent(this, MainActivity::class.java))
+                                    finish()
+                                }
+                        }
+                }
         }
     }
 
