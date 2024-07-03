@@ -43,26 +43,34 @@ class MasukActivity : AppCompatActivity() {
                             Firebase.firestore.collection("Users")
                                 .document(FirebaseAuth.getInstance().currentUser!!.uid)
                                 .get().addOnSuccessListener {
-                                    if (it.data?.get("isUser").toString().toBoolean()) {
-                                        Toast.makeText(
-                                            this,
-                                            "Berhasil Masuk!",
-                                            Toast.LENGTH_SHORT
-                                        ).show()
-                                        startActivity(Intent(this, DataAnakActivity::class.java))
-                                        finish()
-                                    } else {
-                                        Toast.makeText(
-                                            this,
-                                            "Selamat Datang kembali ${
-                                                it.data?.get("namaLengkap").toString()
-                                            }!",
-                                            Toast.LENGTH_SHORT
-                                        ).show()
-                                        startActivity(Intent(this, HomeAdminActivity::class.java))
-                                        intent.putExtra("jkAnak", "Laki-Laki")
-                                        finish()
-                                    }
+                                    Toast.makeText(
+                                        this,
+                                        "Berhasil Masuk!",
+                                        Toast.LENGTH_SHORT
+                                    ).show()
+                                    startActivity(Intent(this, DataAnakActivity::class.java))
+                                    finish()
+
+//                                    if (it.data?.get("isUser").toString().toBoolean()) {
+//                                        Toast.makeText(
+//                                            this,
+//                                            "Berhasil Masuk!",
+//                                            Toast.LENGTH_SHORT
+//                                        ).show()
+//                                        startActivity(Intent(this, DataAnakActivity::class.java))
+//                                        finish()
+//                                    } else {
+//                                        Toast.makeText(
+//                                            this,
+//                                            "Selamat Datang kembali ${
+//                                                it.data?.get("namaLengkap").toString()
+//                                            }!",
+//                                            Toast.LENGTH_SHORT
+//                                        ).show()
+//                                        startActivity(Intent(this, HomeAdminActivity::class.java))
+//                                        intent.putExtra("jkAnak", "Laki-Laki")
+//                                        finish()
+//                                    }
                                 }
                         } else {
                             Toast.makeText(

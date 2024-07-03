@@ -36,6 +36,8 @@ import com.susaidsekuad.skidotrack.adapters.DataAnakAdapter
 import com.susaidsekuad.skidotrack.databinding.ActivityDataAnakBinding
 import com.susaidsekuad.skidotrack.databinding.DialogDataAnakBinding
 import com.susaidsekuad.skidotrack.datas.DataAnak
+import com.susaidsekuad.skidotrack.functions.calculateAge
+import com.susaidsekuad.skidotrack.functions.calculateAge24
 import com.susaidsekuad.skidotrack.functions.compareDate
 import com.susaidsekuad.skidotrack.functions.totalMonths
 import com.susaidsekuad.skidotrack.functions.totalMonths24
@@ -187,6 +189,8 @@ class DataAnakActivity : AppCompatActivity() {
                 hideKeyboard()
                 val namaAnak = bind.namaAnak.text.toString().capitalizeWord()
                 val tanggalLahir = bind.tanggalLahir.text.toString()
+                val beratBadan = bind.bb.text.toString()
+                val tinggiBadan = bind.tb.text.toString()
 
                 if (namaAnak.isNotEmpty() && jkAnak!!.isNotEmpty() && tanggalLahir.isNotEmpty() && value) {
                     totalAnak.document(namaAnak).get().addOnSuccessListener {
@@ -214,14 +218,52 @@ class DataAnakActivity : AppCompatActivity() {
                                                         .document(namaAnak)
                                                         .set(dataAnak)
                                                         .addOnSuccessListener {
-                                                            Toast.makeText(
-                                                                this,
-                                                                "Data Berhasil Ditambahkan!",
-                                                                Toast.LENGTH_SHORT
-                                                            ).show()
-                                                            dialog.dismiss()
-                                                            finish()
-                                                            startActivity(intent)
+                                                            db.collection("Users")
+                                                                .document(FirebaseAuth.getInstance().currentUser!!.uid)
+                                                                .collection("DataAnak")
+                                                                .document(namaAnak)
+                                                                .collection("DataMingguan")
+                                                                .get()
+                                                                .addOnSuccessListener { task ->
+                                                                    val tanggal = SimpleDateFormat(
+                                                                        "dd-MM-yyyy",
+                                                                        Locale.getDefault()
+                                                                    ).format(Calendar.getInstance().time)
+                                                                    val umur = calculateAge24(
+                                                                        tanggalLahir,
+                                                                        this
+                                                                    )
+                                                                    val id = task.size()
+                                                                    val dataMingguan = hashMapOf(
+                                                                        "id" to id,
+                                                                        "beratBadan" to beratBadan,
+                                                                        "tinggiBadan" to tinggiBadan,
+                                                                        "tanggal" to tanggal,
+                                                                        "fotoAnak" to uri,
+                                                                        "tanggalLahir" to tanggalLahir,
+                                                                        "jenisKelamin" to jkAnak,
+                                                                        "jenisUkur" to "Telentang",
+                                                                        "umur" to "${umur[0]} Tahun ${umur[1]} Bulan ${umur[2]} Hari"
+                                                                    )
+
+                                                                    db.collection("Users")
+                                                                        .document(FirebaseAuth.getInstance().currentUser!!.uid)
+                                                                        .collection("DataAnak")
+                                                                        .document(namaAnak)
+                                                                        .collection("DataMingguan")
+                                                                        .document(tanggal)
+                                                                        .set(dataMingguan)
+                                                                        .addOnSuccessListener {
+                                                                            Toast.makeText(
+                                                                                this,
+                                                                                "Data Berhasil Ditambahkan!",
+                                                                                Toast.LENGTH_SHORT
+                                                                            ).show()
+                                                                            dialog.dismiss()
+                                                                            finish()
+                                                                            startActivity(intent)
+                                                                        }
+                                                                }
                                                         }
                                                     bind.btnAdd.isEnabled = true
                                                 }
@@ -263,14 +305,52 @@ class DataAnakActivity : AppCompatActivity() {
                                                         .document(namaAnak)
                                                         .set(dataAnak)
                                                         .addOnSuccessListener {
-                                                            Toast.makeText(
-                                                                this,
-                                                                "Data Berhasil Ditambahkan!",
-                                                                Toast.LENGTH_SHORT
-                                                            ).show()
-                                                            dialog.dismiss()
-                                                            finish()
-                                                            startActivity(intent)
+                                                            db.collection("Users")
+                                                                .document(FirebaseAuth.getInstance().currentUser!!.uid)
+                                                                .collection("DataAnak")
+                                                                .document(namaAnak)
+                                                                .collection("DataMingguan")
+                                                                .get()
+                                                                .addOnSuccessListener { task ->
+                                                                    val tanggal = SimpleDateFormat(
+                                                                        "dd-MM-yyyy",
+                                                                        Locale.getDefault()
+                                                                    ).format(Calendar.getInstance().time)
+                                                                    val umur =
+                                                                        calculateAge(
+                                                                            tanggalLahir
+                                                                        )
+                                                                    val id = task.size()
+                                                                    val dataMingguan = hashMapOf(
+                                                                        "id" to id,
+                                                                        "beratBadan" to beratBadan,
+                                                                        "tinggiBadan" to tinggiBadan,
+                                                                        "tanggal" to tanggal,
+                                                                        "fotoAnak" to uri,
+                                                                        "tanggalLahir" to tanggalLahir,
+                                                                        "jenisKelamin" to jkAnak,
+                                                                        "jenisUkur" to "Telentang",
+                                                                        "umur" to "${umur[0]} Tahun ${umur[1]} Bulan ${umur[2]} Hari"
+                                                                    )
+
+                                                                    db.collection("Users")
+                                                                        .document(FirebaseAuth.getInstance().currentUser!!.uid)
+                                                                        .collection("DataAnak")
+                                                                        .document(namaAnak)
+                                                                        .collection("DataMingguan")
+                                                                        .document(tanggal)
+                                                                        .set(dataMingguan)
+                                                                        .addOnSuccessListener {
+                                                                            Toast.makeText(
+                                                                                this,
+                                                                                "Data Berhasil Ditambahkan!",
+                                                                                Toast.LENGTH_SHORT
+                                                                            ).show()
+                                                                            dialog.dismiss()
+                                                                            finish()
+                                                                            startActivity(intent)
+                                                                        }
+                                                                }
                                                         }
                                                     bind.btnAdd.isEnabled = true
                                                 }

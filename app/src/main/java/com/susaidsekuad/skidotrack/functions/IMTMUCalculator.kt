@@ -1178,7 +1178,8 @@ fun getValueIMTMU(value: Float): String {
         value < -3.0f -> "Gizi Buruk"
         value in -3.0f..<-2.0f -> "Gizi Kurang"
         value in -2.0f..1.0f -> "Normal"
-        value in 1.01f..2.0f -> "Gizi Lebih"
+        value in 1.01f..2.0f -> "Berisiko Gizi Lebih"
+        value in 2.01f..3.0f -> "Gizi Lebih"
         else -> "Obesitas"
     }
 }

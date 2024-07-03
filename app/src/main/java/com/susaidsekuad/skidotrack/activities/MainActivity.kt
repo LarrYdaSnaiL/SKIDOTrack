@@ -45,16 +45,20 @@ class MainActivity : AppCompatActivity() {
             Firebase.firestore.collection("Users")
                 .document(FirebaseAuth.getInstance().currentUser!!.uid)
                 .get().addOnSuccessListener {
-                    if (it.data?.get("isUser").toString().toBoolean()) {
-                        val intent = Intent(this, DataAnakActivity::class.java)
-                        startActivity(intent)
-                        finish()
-                    } else {
-                        val intent = Intent(this, HomeAdminActivity::class.java)
-                        intent.putExtra("jkAnak", "Laki-Laki")
-                        startActivity(intent)
-                        finish()
-                    }
+                    val intent = Intent(this, DataAnakActivity::class.java)
+                    startActivity(intent)
+                    finish()
+
+//                    if (it.data?.get("isUser").toString().toBoolean()) {
+//                        val intent = Intent(this, DataAnakActivity::class.java)
+//                        startActivity(intent)
+//                        finish()
+//                    } else {
+//                        val intent = Intent(this, HomeAdminActivity::class.java)
+//                        intent.putExtra("jkAnak", "Laki-Laki")
+//                        startActivity(intent)
+//                        finish()
+//                    }
                 }
         }
     }

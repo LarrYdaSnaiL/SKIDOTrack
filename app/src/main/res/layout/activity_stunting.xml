@@ -70,21 +70,12 @@
 
             <RelativeLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content">
+                android:layout_height="200dp">
 
-                <VideoView
-                    android:id="@+id/vvStunting"
+                <WebView
+                    android:id="@+id/web1"
                     android:layout_width="match_parent"
-                    android:layout_height="200dp"
-                    android:layout_marginTop="10dp" />
-
-                <ImageView
-                    android:id="@+id/playStunting"
-                    android:layout_width="60dp"
-                    android:layout_height="60dp"
-                    android:layout_centerInParent="true"
-                    android:src="@drawable/edu_start_arrow"
-                    app:tint="@color/white" />
+                    android:layout_height="match_parent" />
 
             </RelativeLayout>
 
@@ -121,21 +112,12 @@
 
             <RelativeLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content">
+                android:layout_height="200dp">
 
-                <VideoView
-                    android:id="@+id/vvPenyebab"
+                <WebView
+                    android:id="@+id/web2"
                     android:layout_width="match_parent"
-                    android:layout_height="200dp"
-                    android:layout_marginTop="10dp" />
-
-                <ImageView
-                    android:id="@+id/playPenyebab"
-                    android:layout_width="60dp"
-                    android:layout_height="60dp"
-                    android:layout_centerInParent="true"
-                    android:src="@drawable/edu_start_arrow"
-                    app:tint="@color/white" />
+                    android:layout_height="match_parent" />
 
             </RelativeLayout>
 

@@ -25,11 +25,13 @@ import com.github.mikephil.charting.data.LineData
 import com.github.mikephil.charting.data.LineDataSet
 import com.google.firebase.Firebase
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.auth
 import com.google.firebase.firestore.firestore
 import com.google.firebase.storage.storage
 import com.susaidsekuad.skidotrack.R
 import com.susaidsekuad.skidotrack.activities.GrafikHistoriActivity
 import com.susaidsekuad.skidotrack.databinding.DialogGrafikBinding
+import com.susaidsekuad.skidotrack.databinding.DialogInfoGrafikBinding
 import com.susaidsekuad.skidotrack.databinding.FragmentGrafikBinding
 import com.susaidsekuad.skidotrack.functions.calculateAge
 import com.susaidsekuad.skidotrack.functions.calculateAge24
@@ -331,11 +333,6 @@ class GrafikFragment : Fragment() {
                         binding.statusBBMU.text = getValueBBMU(valueBBMU)
                         binding.statusBBMT.text = getValueBBMT(valueBBMT)
                         binding.statusIMTMU.text = getValueIMTMU(valueIMTMU)
-
-                        Log.d("tvTMU", valueTMU.toString())
-                        Log.d("tvBBMU", valueBBMU.toString())
-                        Log.d("tvBBMT", valueBBMT.toString())
-                        Log.d("tvIMTMU", valueIMTMU.toString())
                     }
 
                     val datasetTMU = LineDataSet(entriesTMU, "Tinggi Badan menurut Umur")
@@ -479,21 +476,217 @@ class GrafikFragment : Fragment() {
                     binding.chartBBMT.invalidate()
                     binding.chartIMTMU.invalidate()
 
-                    binding.infoTMU.setOnClickListener {
+                    fun handleInfoClick(view: View) {
+                        val viewInfo: View =
+                            layoutInflater.inflate(R.layout.dialog_info_grafik, null)
+                        val bindInfo: DialogInfoGrafikBinding =
+                            DialogInfoGrafikBinding.bind(viewInfo)
+                        val dialog = Dialog(requireContext())
+                        dialog.create()
+                        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+                        dialog.setCancelable(false)
+                        dialog.setContentView(viewInfo)
+                        dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+                        dialog.window?.setLayout(
+                            ActionBar.LayoutParams.MATCH_PARENT,
+                            ActionBar.LayoutParams.WRAP_CONTENT
+                        )
+                        dialog.show()
 
+                        if (requireActivity().intent.extras?.getString("jkAnak").toString() != "Laki-Laki") {
+                            bindInfo.tvStatus.setTextColor(requireContext().getColor(R.color.darkPink))
+                            bindInfo.tvZScore.setTextColor(requireContext().getColor(R.color.darkPink))
+                            bindInfo.zScore.setTextColor(requireContext().getColor(R.color.darkPink))
+                            bindInfo.tvKlasifikasi.setTextColor(requireContext().getColor(R.color.darkPink))
+                            bindInfo.btnTutup.setBackgroundResource(R.drawable.forum_btn_cewe)
+                        }
+
+                        bindInfo.btnTutup.setOnClickListener {
+                            dialog.dismiss()
+                        }
+
+                        Firebase.firestore.collection("Users")
+                            .document(Firebase.auth.currentUser!!.uid)
+                            .collection("DataAnak")
+                            .document(
+                                requireActivity().intent.extras?.getString("namaAnak").toString()
+                            )
+                            .collection("DataMingguan")
+                            .orderBy("id")
+                            .get().addOnSuccessListener { docs ->
+                                var id = 0
+                                var tb = 0.0f
+                                var bb = 0.0f
+                                for ((index, dc) in docs.withIndex()) {
+                                    id = index
+                                    tb = dc["tinggiBadan"].toString().toFloat()
+                                    bb = dc["beratBadan"].toString().toFloat()
+                                }
+
+                                when (view.id) {
+                                    R.id.infoTMU -> {
+                                        bindInfo.tvStatus.text = getValueTMU(
+                                            calculateTPU(
+                                                tb,
+                                                docs.elementAt(id)["tanggalLahir"].toString(),
+                                                docs.elementAt(id)["tanggal"].toString(),
+                                                docs.elementAt(id)["jenisKelamin"].toString(),
+                                                docs.elementAt(id)["jenisUkur"].toString(),
+                                                requireActivity()
+                                            )
+                                        )
+
+                                        bindInfo.zScore.text = calculateTPU(
+                                            tb,
+                                            docs.elementAt(id)["tanggalLahir"].toString(),
+                                            docs.elementAt(id)["tanggal"].toString(),
+                                            docs.elementAt(id)["jenisKelamin"].toString(),
+                                            docs.elementAt(id)["jenisUkur"].toString(),
+                                            requireActivity()
+                                        ).toString()
+
+                                        when (bindInfo.tvStatus.text) {
+                                            "Sangat Pendek" -> bindInfo.tvKlasifikasi.text =
+                                                "Berdasarkan perhitungan tinggi badan menurut umur, anak Anda terklasifikasi dalam sangat pendek. Konsultasikan dengan dokter untuk mengetahui penyebab dan penanganan lebih lanjut."
+
+                                            "Pendek" -> bindInfo.tvKlasifikasi.text =
+                                                "Berdasarkan perhitungan tinggi badan menurut umur, anak Anda terklasifikasi dalam pendek. Pastikan anak mendapatkan asupan gizi yang cukup dan seimbang."
+
+                                            "Normal" -> bindInfo.tvKlasifikasi.text =
+                                                "Berdasarkan perhitungan tinggi badan menurut umur, anak Anda termasuk dalam kategori tinggi badan normal. Pastikan untuk terus memberikan asupan gizi yang seimbang setiap hari untuk mendukung pertumbuhan dan perkembangan optimal anak."
+
+                                            "Tinggi" -> bindInfo.tvKlasifikasi.text =
+                                                "Berdasarkan perhitungan tinggi badan menurut umur, anak Anda terklasifikasi dalam tinggi. Pastikan anak tetap mendapatkan gizi seimbang dan melakukan aktivitas fisik yang cukup."
+                                        }
+                                    }
+
+                                    R.id.infoBBMU -> {
+                                        bindInfo.tvStatus.text = getValueBBMU(
+                                            calculateBPU(
+                                                bb,
+                                                docs.elementAt(id)["tanggalLahir"].toString(),
+                                                docs.elementAt(id)["tanggal"].toString(),
+                                                docs.elementAt(id)["jenisKelamin"].toString(),
+                                                requireActivity()
+                                            )
+                                        )
+
+                                        bindInfo.zScore.text = calculateBPU(
+                                            bb,
+                                            docs.elementAt(id)["tanggalLahir"].toString(),
+                                            docs.elementAt(id)["tanggal"].toString(),
+                                            docs.elementAt(id)["jenisKelamin"].toString(),
+                                            requireActivity()
+                                        ).toString()
+
+                                        when (bindInfo.tvStatus.text) {
+                                            "Berat Badan Sangat Kurang" -> bindInfo.tvKlasifikasi.text =
+                                                "Berdasarkan perhitungan berat badan menurut umur, anak Anda terklasifikasi dalam berat badan sangat kurang. Segera konsultasikan dengan tenaga medis untuk mendapatkan penanganan lebih lanjut."
+
+                                            "Berat Badan Kurang" -> bindInfo.tvKlasifikasi.text =
+                                                "Berdasarkan perhitungan berat badan menurut umur, anak Anda terklasifikasi dalam berat badan kurang. Perhatikan asupan gizi anak dan konsultasikan dengan ahli gizi."
+
+                                            "Normal" -> bindInfo.tvKlasifikasi.text =
+                                                "Berdasarkan perhitungan berat badan menurut umur, anak Anda tergolong memiliki berat badan yang normal. Pastikan anak tetap mendapatkan gizi yang seimbang setiap hari untuk mempertahankan kesehatan dan pertumbuhan optimal."
+
+                                            "Berisiko Berat Badan Lebih" -> bindInfo.tvKlasifikasi.text =
+                                                "Berdasarkan perhitungan berat badan menurut umur, anak Anda terklasifikasi dalam risiko berat badan lebih. Pantau pola makan dan aktivitas fisik anak secara teratur."
+                                        }
+                                    }
+
+                                    R.id.infoBBMT -> {
+                                        bindInfo.tvStatus.text = getValueBBMT(
+                                            calculateBPT(
+                                                bb,
+                                                tb,
+                                                docs.elementAt(id)["tanggalLahir"].toString(),
+                                                docs.elementAt(id)["tanggal"].toString(),
+                                                docs.elementAt(id)["jenisKelamin"].toString(),
+                                                requireActivity()
+                                            )
+                                        )
+
+                                        bindInfo.zScore.text = calculateBPT(
+                                            bb,
+                                            tb,
+                                            docs.elementAt(id)["tanggalLahir"].toString(),
+                                            docs.elementAt(id)["tanggal"].toString(),
+                                            docs.elementAt(id)["jenisKelamin"].toString(),
+                                            requireActivity()
+                                        ).toString()
+
+                                        when (bindInfo.tvStatus.text) {
+                                            "Gizi Buruk" -> bindInfo.tvKlasifikasi.text =
+                                                "Berdasarkan perhitungan berat badan menurut tinggi badan, anak Anda terklasifikasi dalam gizi buruk. Segera konsultasikan dengan tenaga medis untuk mendapatkan penanganan lebih lanjut."
+
+                                            "Gizi Kurang" -> bindInfo.tvKlasifikasi.text =
+                                                "Berdasarkan perhitungan berat badan menurut tinggi badan, anak Anda terklasifikasi dalam gizi kurang. Perhatikan asupan gizi anak dan konsultasikan dengan ahli gizi."
+
+                                            "Normal" -> bindInfo.tvKlasifikasi.text =
+                                                "Berdasarkan perhitungan berat badan menurut tinggi badan, anak Anda masuk dalam kategori gizi baik. Terus berikan asupan gizi yang seimbang setiap hari untuk mendukung kesehatan dan pertumbuhan anak secara optimal."
+
+                                            "Berisiko Gizi Lebih" -> bindInfo.tvKlasifikasi.text =
+                                                "Berdasarkan perhitungan berat badan menurut tinggi badan, anak Anda terklasifikasi dalam berisiko gizi lebih. Pantau pola makan dan aktivitas fisik anak secara teratur."
+
+                                            "Gizi Lebih" -> bindInfo.tvKlasifikasi.text =
+                                                "Berdasarkan perhitungan berat badan menurut tinggi badan, anak Anda terklasifikasi dalam gizi lebih. Kurangi makanan tinggi kalori dan pastikan anak melakukan aktivitas fisik yang cukup."
+
+                                            "Obesitas" -> bindInfo.tvKlasifikasi.text =
+                                                "Berdasarkan perhitungan berat badan menurut tinggi badan, anak Anda terklasifikasi dalam obesitas. Segera konsultasikan dengan tenaga medis untuk mendapatkan penanganan lebih lanjut."
+                                        }
+                                    }
+
+                                    R.id.infoIMTMU -> {
+                                        bindInfo.tvStatus.text = getValueIMTMU(
+                                            calculateBMIMU(
+                                                bb,
+                                                tb,
+                                                docs.elementAt(id)["tanggalLahir"].toString(),
+                                                docs.elementAt(id)["tanggal"].toString(),
+                                                docs.elementAt(id)["jenisKelamin"].toString(),
+                                                docs.elementAt(id)["jenisUkur"].toString(),
+                                                requireActivity()
+                                            )
+                                        )
+
+                                        bindInfo.zScore.text = calculateBMIMU(
+                                            bb,
+                                            tb,
+                                            docs.elementAt(id)["tanggalLahir"].toString(),
+                                            docs.elementAt(id)["tanggal"].toString(),
+                                            docs.elementAt(id)["jenisKelamin"].toString(),
+                                            docs.elementAt(id)["jenisUkur"].toString(),
+                                            requireActivity()
+                                        ).toString()
+
+                                        when (bindInfo.tvStatus.text) {
+                                            "Gizi Buruk" -> bindInfo.tvKlasifikasi.text =
+                                                "Berdasarkan perhitungan IMT menurut umur, anak Anda terklasifikasi dalam gizi buruk. Segera konsultasikan dengan tenaga medis untuk mendapatkan penanganan lebih lanjut."
+
+                                            "Gizi Kurang" -> bindInfo.tvKlasifikasi.text =
+                                                "Berdasarkan perhitungan IMT menurut umur, anak Anda terklasifikasi dalam gizi kurang. Perhatikan asupan gizi anak dan konsultasikan dengan ahli gizi."
+
+                                            "Normal" -> bindInfo.tvKlasifikasi.text =
+                                                "Berdasarkan perhitungan IMT menurut umur, anak Anda berada dalam kategori gizi baik. Pastikan anak tetap mendapatkan asupan gizi yang seimbang setiap hari untuk mendukung pertumbuhan dan kesehatannya secara optimal."
+
+                                            "Berisiko Gizi Lebih" -> bindInfo.tvKlasifikasi.text =
+                                                "Berdasarkan perhitungan IMT menurut umur, anak Anda terklasifikasi dalam berisiko gizi lebih. Pantau pola makan dan aktivitas fisik anak secara teratur."
+
+                                            "Gizi Lebih" -> bindInfo.tvKlasifikasi.text =
+                                                "Berdasarkan perhitungan IMT menurut umur, anak Anda terklasifikasi dalam gizi lebih. Kurangi makanan tinggi kalori dan pastikan anak melakukan aktivitas fisik yang cukup."
+
+                                            "Obesitas" -> bindInfo.tvKlasifikasi.text =
+                                                "Berdasarkan perhitungan IMT menurut umur, anak Anda terklasifikasi dalam obesitas. Segera konsultasikan dengan tenaga medis untuk mendapatkan penanganan lebih lanjut."
+                                        }
+                                    }
+                                }
+                            }
                     }
 
-                    binding.infoBBMU.setOnClickListener {
-
-                    }
-
-                    binding.infoBBMT.setOnClickListener {
-
-                    }
-
-                    binding.infoIMTMU.setOnClickListener {
-
-                    }
+                    binding.infoTMU.setOnClickListener(::handleInfoClick)
+                    binding.infoBBMU.setOnClickListener(::handleInfoClick)
+                    binding.infoBBMT.setOnClickListener(::handleInfoClick)
+                    binding.infoIMTMU.setOnClickListener(::handleInfoClick)
                 }
             }
         return binding.root
@@ -544,30 +737,38 @@ class GrafikFragment : Fragment() {
 
             //        Set Chart Y-Axis
             binding.chartTMU.axisLeft.textColor = requireContext().getColor(R.color.darkPink)
-            binding.chartTMU.axisLeft.axisLineColor = requireContext().getColor(R.color.darkPink)
+            binding.chartTMU.axisLeft.axisLineColor =
+                requireContext().getColor(R.color.darkPink)
 
             binding.chartBBMU.axisLeft.textColor = requireContext().getColor(R.color.darkPink)
-            binding.chartBBMU.axisLeft.axisLineColor = requireContext().getColor(R.color.darkPink)
+            binding.chartBBMU.axisLeft.axisLineColor =
+                requireContext().getColor(R.color.darkPink)
 
             binding.chartBBMT.axisLeft.textColor = requireContext().getColor(R.color.darkPink)
-            binding.chartBBMT.axisLeft.axisLineColor = requireContext().getColor(R.color.darkPink)
+            binding.chartBBMT.axisLeft.axisLineColor =
+                requireContext().getColor(R.color.darkPink)
 
             binding.chartIMTMU.axisLeft.textColor = requireContext().getColor(R.color.darkPink)
-            binding.chartIMTMU.axisLeft.axisLineColor = requireContext().getColor(R.color.darkPink)
+            binding.chartIMTMU.axisLeft.axisLineColor =
+                requireContext().getColor(R.color.darkPink)
             //        Set Chart Y-Axis
         } else {
             //        Set Chart Y-Axis
             binding.chartTMU.axisLeft.textColor = requireContext().getColor(R.color.darkBlue)
-            binding.chartTMU.axisLeft.axisLineColor = requireContext().getColor(R.color.darkBlue)
+            binding.chartTMU.axisLeft.axisLineColor =
+                requireContext().getColor(R.color.darkBlue)
 
             binding.chartBBMU.axisLeft.textColor = requireContext().getColor(R.color.darkBlue)
-            binding.chartBBMU.axisLeft.axisLineColor = requireContext().getColor(R.color.darkBlue)
+            binding.chartBBMU.axisLeft.axisLineColor =
+                requireContext().getColor(R.color.darkBlue)
 
             binding.chartBBMT.axisLeft.textColor = requireContext().getColor(R.color.darkBlue)
-            binding.chartBBMT.axisLeft.axisLineColor = requireContext().getColor(R.color.darkBlue)
+            binding.chartBBMT.axisLeft.axisLineColor =
+                requireContext().getColor(R.color.darkBlue)
 
             binding.chartIMTMU.axisLeft.textColor = requireContext().getColor(R.color.darkBlue)
-            binding.chartIMTMU.axisLeft.axisLineColor = requireContext().getColor(R.color.darkBlue)
+            binding.chartIMTMU.axisLeft.axisLineColor =
+                requireContext().getColor(R.color.darkBlue)
             //        Set Chart Y-Axis
         }
     }

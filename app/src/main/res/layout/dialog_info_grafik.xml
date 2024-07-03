@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="10dp"
+    app:cardBackgroundColor="@color/white"
+    app:cardCornerRadius="20dp"
+    app:cardElevation="6dp">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="10dp">
+
+        <TextView
+            android:id="@+id/tvStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:fontFamily="@font/poppinsextra"
+            android:includeFontPadding="false"
+            android:textAlignment="center"
+            android:textColor="@color/darkBlue"
+            android:textSize="25sp" />
+
+        <RelativeLayout
+            android:id="@+id/rlZScore"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/tvStatus"
+            android:gravity="center">
+
+            <TextView
+                android:id="@+id/tvZScore"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppinssemibold"
+                android:includeFontPadding="false"
+                android:text="Z-Score: "
+                android:textAlignment="center"
+                android:textColor="@color/darkBlue"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/zScore"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_toEndOf="@id/tvZScore"
+                android:fontFamily="@font/poppinssemibold"
+                android:includeFontPadding="false"
+                android:textAlignment="center"
+                android:textColor="@color/darkBlue"
+                android:textSize="14sp" />
+        </RelativeLayout>
+
+        <TextView
+            android:id="@+id/tvKlasifikasi"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/rlZScore"
+            android:layout_marginStart="10dp"
+            android:layout_marginTop="50dp"
+            android:layout_marginEnd="10dp"
+            android:fontFamily="@font/poppinssemibold"
+            android:includeFontPadding="false"
+            android:textAlignment="center"
+            android:textColor="@color/darkBlue"
+            android:textSize="14sp" />
+
+        <Button
+            android:id="@+id/btnTutup"
+            android:layout_width="match_parent"
+            android:layout_height="35dp"
+            android:layout_below="@id/tvKlasifikasi"
+            android:layout_gravity="center"
+            android:layout_marginStart="60dp"
+            android:layout_marginTop="50dp"
+            android:layout_marginEnd="60dp"
+            android:layout_marginBottom="10dp"
+            android:background="@drawable/forum_btn_cowo"
+            android:fontFamily="@font/poppinsbold"
+            android:includeFontPadding="false"
+            android:text="Tutup"
+            android:textColor="@color/white"
+            android:textSize="14sp" />
+
+    </RelativeLayout>
+</androidx.cardview.widget.CardView>

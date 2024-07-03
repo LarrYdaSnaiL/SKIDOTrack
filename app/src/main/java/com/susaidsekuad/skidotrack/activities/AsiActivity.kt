@@ -4,6 +4,7 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.view.View
+import android.webkit.WebChromeClient
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import com.susaidsekuad.skidotrack.R
@@ -26,20 +27,11 @@ class AsiActivity : AppCompatActivity() {
             finish()
         }
 
-        val videoAsi =
-            Uri.parse("android.resource://" + packageName + "/" + R.raw.edu_asi)
-        binding.vvAsi.setVideoURI(videoAsi)
-
-        binding.vvAsi.setOnClickListener {
-            binding.vvAsi.requestFocus()
-            if (binding.vvAsi.isPlaying) {
-                binding.vvAsi.pause()
-                binding.playAsi.visibility = View.VISIBLE
-            } else {
-                binding.vvAsi.start()
-                binding.playAsi.visibility = View.GONE
-            }
-        }
+        val vid1 =
+            "<iframe width=\"100%\" height=\"100%\" src=\"https://www.youtube.com/embed/4Lrr687R9tA?si=VrKxkHPNkelv4bPl\" title=\"YouTube video player\" frameborder=\"0\" allow=\"accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe>"
+        binding.web1.loadData(vid1, "text/html", "utf-8")
+        binding.web1.settings.javaScriptEnabled = true
+        binding.web1.webChromeClient = WebChromeClient()
 
         binding.sourceAsi.setOnClickListener {
             val videoId = "4Lrr687R9tA?si=tR71OPjIME1A80Sl"
@@ -54,24 +46,11 @@ class AsiActivity : AppCompatActivity() {
             }
         }
 
-        binding.vvAsi.setOnCompletionListener {
-            binding.vvAsi.start()
-        }
-
-        val videoManfaat =
-            Uri.parse("android.resource://" + packageName + "/" + R.raw.edu_manfaat_asi)
-        binding.vvManfaat.setVideoURI(videoManfaat)
-
-        binding.vvManfaat.setOnClickListener {
-            binding.vvManfaat.requestFocus()
-            if (binding.vvManfaat.isPlaying) {
-                binding.vvManfaat.pause()
-                binding.playManfaat.visibility = View.VISIBLE
-            } else {
-                binding.vvManfaat.start()
-                binding.playManfaat.visibility = View.GONE
-            }
-        }
+        val vid2 =
+            "<iframe width=\"100%\" height=\"100%\" src=\"https://www.youtube.com/embed/3JuamHP3wqc?si=19OQzhfbNBmsKP0d\" title=\"YouTube video player\" frameborder=\"0\" allow=\"accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe>"
+        binding.web2.loadData(vid2, "text/html", "utf-8")
+        binding.web2.settings.javaScriptEnabled = true
+        binding.web2.webChromeClient = WebChromeClient()
 
         binding.sourceManfaat.setOnClickListener {
             val videoId = "3JuamHP3wqc?si=rGH_wLwpdzetqHSf"
@@ -84,10 +63,6 @@ class AsiActivity : AppCompatActivity() {
                 intent.data = Uri.parse("https://www.youtube.com/watch?v=$videoId")
                 startActivity(intent)
             }
-        }
-
-        binding.vvManfaat.setOnCompletionListener {
-            binding.vvManfaat.start()
         }
     }
 

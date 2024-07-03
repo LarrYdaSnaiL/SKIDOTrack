@@ -4,6 +4,7 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.view.View
+import android.webkit.WebChromeClient
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import com.susaidsekuad.skidotrack.R
@@ -12,7 +13,7 @@ import com.susaidsekuad.skidotrack.databinding.ActivityIpBinding
 class IpActivity : AppCompatActivity() {
     private lateinit var binding: ActivityIpBinding
     override fun onCreate(savedInstanceState: Bundle?) {
-        if(intent.extras?.getString("jkAnak") == "Laki-Laki") {
+        if (intent.extras?.getString("jkAnak") == "Laki-Laki") {
             setTheme(R.style.Boy)
         } else {
             setTheme(R.style.Girl)
@@ -26,20 +27,11 @@ class IpActivity : AppCompatActivity() {
             finish()
         }
 
-        val videoAsi =
-            Uri.parse("android.resource://" + packageName + "/" + R.raw.edu_isipiringku)
-        binding.vvIp.setVideoURI(videoAsi)
-
-        binding.vvIp.setOnClickListener {
-            binding.vvIp.requestFocus()
-            if (binding.vvIp.isPlaying) {
-                binding.vvIp.pause()
-                binding.playIp.visibility = View.VISIBLE
-            } else {
-                binding.vvIp.start()
-                binding.playIp.visibility = View.GONE
-            }
-        }
+        val vid =
+            "<iframe width=\"100%\" height=\"100%\" src=\"https://www.youtube.com/embed/H2O_V4pSTrI?si=1GrlRxJ5uohQvnza\" title=\"YouTube video player\" frameborder=\"0\" allow=\"accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe>"
+        binding.web.loadData(vid, "text/html", "utf-8")
+        binding.web.settings.javaScriptEnabled = true
+        binding.web.webChromeClient = WebChromeClient()
 
         binding.sourceIp.setOnClickListener {
             val videoId = "H2O_V4pSTrI?si=pernH5615We6IRQT"
@@ -54,9 +46,6 @@ class IpActivity : AppCompatActivity() {
             }
         }
 
-        binding.vvIp.setOnCompletionListener {
-            binding.vvIp.start()
-        }
     }
 
     private fun theme() {

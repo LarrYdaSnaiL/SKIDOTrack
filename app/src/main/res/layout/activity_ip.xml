@@ -68,21 +68,12 @@
 
             <RelativeLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content">
+                android:layout_height="200dp">
 
-                <VideoView
-                    android:id="@+id/vvIp"
+                <WebView
+                    android:id="@+id/web"
                     android:layout_width="match_parent"
-                    android:layout_height="200dp"
-                    android:layout_marginTop="10dp" />
-
-                <ImageView
-                    android:id="@+id/playIp"
-                    android:layout_width="60dp"
-                    android:layout_height="60dp"
-                    android:layout_centerInParent="true"
-                    android:src="@drawable/edu_start_arrow"
-                    app:tint="@color/white" />
+                    android:layout_height="match_parent" />
 
             </RelativeLayout>
 

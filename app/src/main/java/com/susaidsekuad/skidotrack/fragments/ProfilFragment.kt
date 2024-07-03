@@ -15,6 +15,7 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.DocumentChange
 import com.google.firebase.firestore.firestore
 import com.susaidsekuad.skidotrack.R
+import com.susaidsekuad.skidotrack.activities.DataAnakActivity
 import com.susaidsekuad.skidotrack.activities.HomeActivity
 import com.susaidsekuad.skidotrack.activities.MainActivity
 import com.susaidsekuad.skidotrack.activities.PengaturanAkunActivity
@@ -90,6 +91,15 @@ class ProfilFragment : Fragment() {
                 intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK)
                 startActivity(intent)
                 it.finish()
+            }
+        }
+
+        binding.tvAnak.setOnClickListener {
+            activity?.let {
+                val intent = Intent(it, DataAnakActivity::class.java)
+                intent.removeExtra("namaAnak")
+                intent.removeExtra("jkAnak")
+                startActivity(intent)
             }
         }
         return binding.root

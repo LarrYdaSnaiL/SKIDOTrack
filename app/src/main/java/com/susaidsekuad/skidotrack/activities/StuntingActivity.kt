@@ -4,6 +4,7 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.view.View
+import android.webkit.WebChromeClient
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import com.susaidsekuad.skidotrack.R
@@ -26,20 +27,11 @@ class StuntingActivity : AppCompatActivity() {
             finish()
         }
 
-        val videoStunting =
-            Uri.parse("android.resource://" + packageName + "/" + R.raw.edu_stunting)
-        binding.vvStunting.setVideoURI(videoStunting)
-
-        binding.vvStunting.setOnClickListener {
-            binding.vvStunting.requestFocus()
-            if (binding.vvStunting.isPlaying) {
-                binding.vvStunting.pause()
-                binding.playStunting.visibility = View.VISIBLE
-            } else {
-                binding.vvStunting.start()
-                binding.playStunting.visibility = View.GONE
-            }
-        }
+        val vid1 =
+            "<iframe width=\"100%\" height=\"100%\" src=\"https://www.youtube.com/embed/ZuHRHv-_KXw?si=6P4zyKpmNguuh9O_\" title=\"YouTube video player\" frameborder=\"0\" allow=\"accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe>"
+        binding.web1.loadData(vid1, "text/html", "utf-8")
+        binding.web1.settings.javaScriptEnabled = true
+        binding.web1.webChromeClient = WebChromeClient()
 
         binding.sourceStunting.setOnClickListener {
             val videoId = "ZuHRHv-_KXw?si=t-MKSTqfvHRT0BC2"
@@ -54,27 +46,15 @@ class StuntingActivity : AppCompatActivity() {
             }
         }
 
-        binding.vvStunting.setOnCompletionListener {
-            binding.vvStunting.start()
-        }
-
-        val videoPenyebab =
-            Uri.parse("android.resource://" + packageName + "/" + R.raw.edu_penyebab_stunting)
-        binding.vvPenyebab.setVideoURI(videoPenyebab)
-
-        binding.vvPenyebab.setOnClickListener {
-            binding.vvPenyebab.requestFocus()
-            if (binding.vvPenyebab.isPlaying) {
-                binding.vvPenyebab.pause()
-                binding.playPenyebab.visibility = View.VISIBLE
-            } else {
-                binding.vvPenyebab.start()
-                binding.playPenyebab.visibility = View.GONE
-            }
-        }
+        val vid2 =
+            "<iframe width=\"100%\" height=\"100%\" src=\"https://www.youtube.com/embed/sqdEVB9j0eg?si=uZVwC4EZBrLQx8B8\" title=\"YouTube video player\" frameborder=\"0\" allow=\"accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe>"
+        binding.web2.loadData(vid2, "text/html", "utf-8")
+        binding.web2.settings.javaScriptEnabled = true
+        binding.web2.webChromeClient = WebChromeClient()
 
         binding.sourcePenyebab.setOnClickListener {
-            val videoId = "sqdEVB9j0eg?si=K1fQ430P-C5pwl3zVid"
+            val videoId =
+                "<iframe width=\"100%\" height=\"100%\" src=\"https://www.youtube.com/embed/sqdEVB9j0eg?si=uZVwC4EZBrLQx8B8\" title=\"YouTube video player\" frameborder=\"0\" allow=\"accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe>"
             val intent = Intent(Intent.ACTION_VIEW, Uri.parse("vnd.youtube:$videoId"))
             intent.putExtra("VIDEO_ID", videoId)
 
@@ -84,10 +64,6 @@ class StuntingActivity : AppCompatActivity() {
                 intent.data = Uri.parse("https://www.youtube.com/watch?v=$videoId")
                 startActivity(intent)
             }
-        }
-
-        binding.vvPenyebab.setOnCompletionListener {
-            binding.vvPenyebab.start()
         }
     }
 
