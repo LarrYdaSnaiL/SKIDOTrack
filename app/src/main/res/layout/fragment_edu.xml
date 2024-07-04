@@ -19,16 +19,17 @@
         app:layout_constraintStart_toStartOf="parent">
 
         <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            android:layout_width="150dp"
+            android:layout_height="150dp"
             android:layout_margin="20dp"
             android:gravity="center"
             android:orientation="vertical">
 
             <com.google.android.material.imageview.ShapeableImageView
-                android:layout_width="150dp"
-                android:layout_height="150dp"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
                 android:layout_gravity="center"
+                android:layout_weight="4"
                 android:scaleType="centerCrop"
                 android:src="@drawable/edu_malnutrisi"
                 app:shapeAppearanceOverlay="@style/roundCorner" />
@@ -43,7 +44,8 @@
 
             <TextView
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="0dp"
+                android:layout_weight="1"
                 android:fontFamily="@font/poppinssemibold"
                 android:includeFontPadding="false"
                 android:text="Stunting"
@@ -67,16 +69,17 @@
         app:layout_constraintStart_toEndOf="@id/guideline2">
 
         <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            android:layout_width="150dp"
+            android:layout_height="150dp"
             android:layout_margin="20dp"
             android:gravity="center"
             android:orientation="vertical">
 
             <com.google.android.material.imageview.ShapeableImageView
-                android:layout_width="150dp"
-                android:layout_height="150dp"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
                 android:layout_gravity="center"
+                android:layout_weight="4"
                 android:scaleType="centerCrop"
                 android:src="@drawable/edu_asi_eksklusif"
                 app:shapeAppearanceOverlay="@style/roundCorner" />
@@ -91,7 +94,8 @@
 
             <TextView
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="0dp"
+                android:layout_weight="1"
                 android:fontFamily="@font/poppinssemibold"
                 android:includeFontPadding="false"
                 android:text="ASI Eksklusif"
@@ -115,16 +119,17 @@
         app:layout_constraintTop_toTopOf="@id/guideline">
 
         <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            android:layout_width="150dp"
+            android:layout_height="150dp"
             android:layout_margin="20dp"
             android:gravity="center"
             android:orientation="vertical">
 
             <com.google.android.material.imageview.ShapeableImageView
-                android:layout_width="150dp"
-                android:layout_height="150dp"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
                 android:layout_gravity="center"
+                android:layout_weight="4"
                 android:scaleType="centerCrop"
                 android:src="@drawable/edu_isipiringku"
                 app:shapeAppearanceOverlay="@style/roundCorner" />
@@ -139,7 +144,8 @@
 
             <TextView
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="0dp"
+                android:layout_weight="1"
                 android:fontFamily="@font/poppinssemibold"
                 android:includeFontPadding="false"
                 android:text="Isi Piringku"
@@ -163,16 +169,17 @@
         app:layout_constraintTop_toTopOf="@id/guideline">
 
         <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            android:layout_width="150dp"
+            android:layout_height="150dp"
             android:layout_margin="20dp"
             android:gravity="center"
             android:orientation="vertical">
 
             <com.google.android.material.imageview.ShapeableImageView
-                android:layout_width="150dp"
-                android:layout_height="150dp"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
                 android:layout_gravity="center"
+                android:layout_weight="4"
                 android:scaleType="centerCrop"
                 android:src="@drawable/edu_hub"
                 app:shapeAppearanceOverlay="@style/roundCorner" />
@@ -187,7 +194,8 @@
 
             <TextView
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="0dp"
+                android:layout_weight="1"
                 android:fontFamily="@font/poppinssemibold"
                 android:includeFontPadding="false"
                 android:text="H-U-B"

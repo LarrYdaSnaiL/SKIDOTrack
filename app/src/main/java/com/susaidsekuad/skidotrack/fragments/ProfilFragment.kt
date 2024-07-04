@@ -102,6 +102,14 @@ class ProfilFragment : Fragment() {
                 startActivity(intent)
             }
         }
+
+        binding.privacy.setOnClickListener {
+            val intent = Intent(
+                Intent.ACTION_VIEW,
+                Uri.parse("https://www.termsfeed.com/live/45031875-414e-4234-9f6b-7dec9b679c1a")
+            )
+            startActivity(intent)
+        }
         return binding.root
     }
 

@@ -4,8 +4,15 @@
     <!--    Default Theme   -->
     <style name="Theme.SKIDOTrack" parent="Theme.AppCompat.Light.NoActionBar">
         <item name="android:statusBarColor">@color/brown</item>
+        <item name="android:windowIsTranslucent">true</item>
     </style>
     <!--    Default Theme   -->
+
+    <!--    Splash Screen   -->
+    <style name="SplashScreen" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:statusBarColor">@color/white</item>
+    </style>
+    <!--    Splash Screen   -->
 
     <!--    Boy Theme   -->
     <style name="Boy" parent="Theme.SKIDOTrack">
@@ -18,7 +25,7 @@
         <item name="android:statusBarColor">@color/pink</item>
     </style>
     <!--    Girl Theme  -->
-    
+
     <style name="CustomText">
         <item name="android:fontFamily">@font/poppinsmedium</item>
         <item name="android:textSize">12sp</item>
@@ -29,6 +36,16 @@
         <item name="thickness">2dp</item>
         <item name="strokeColor">@color/darkBlue</item>
         <item name="strokeWidth">15dp</item>
+    </style>
+
+    <style name="table_row_item" parent="@android:style/TextAppearance.Small">
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:layout_marginRight">1dp</item>
+        <item name="android:layout_marginEnd">1dp</item>
+        <item name="android:paddingStart">10dp</item>
+        <item name="android:paddingLeft">10dp</item>
+        <item name="android:layout_height">30dp</item>
     </style>
 
 </resources>

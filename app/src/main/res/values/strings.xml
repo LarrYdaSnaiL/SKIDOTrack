@@ -1,4 +1,5 @@
 <resources>
     <string name="app_name">SKiDOTrack</string>
     <string name="hapus_akun"><u>Hapus Akun</u></string>
+    <string name="privacy_policy"><u>Privacy Policy</u></string>
 </resources>

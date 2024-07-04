@@ -65,8 +65,6 @@ class DataAnakActivity : AppCompatActivity() {
         binding = ActivityDataAnakBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        checkData()
-
         binding.recyclerView.layoutManager = LinearLayoutManager(this)
         binding.recyclerView.setHasFixedSize(true)
         dataAnak = ArrayList()
@@ -390,18 +388,6 @@ class DataAnakActivity : AppCompatActivity() {
                 value = true
             }
         }
-
-    private fun checkData() {
-        db.collection("Users")
-            .document(Firebase.auth.currentUser!!.uid)
-            .get().addOnSuccessListener {
-                if (it.getBoolean("isCheck") == false) {
-                    val intent = Intent(this, IsiDataActivity::class.java)
-                    startActivity(intent)
-                    finish()
-                }
-            }
-    }
 
     @SuppressLint("NotifyDataSetChanged")
     private fun eventChangeListener() {

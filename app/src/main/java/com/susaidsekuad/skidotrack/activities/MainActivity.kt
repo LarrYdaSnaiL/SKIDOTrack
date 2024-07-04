@@ -37,30 +37,6 @@ class MainActivity : AppCompatActivity() {
             finish()
         }
 
-        checkCurrentUser()
-    }
-
-    private fun checkCurrentUser() {
-        if (auth.currentUser != null) {
-            Firebase.firestore.collection("Users")
-                .document(FirebaseAuth.getInstance().currentUser!!.uid)
-                .get().addOnSuccessListener {
-                    val intent = Intent(this, DataAnakActivity::class.java)
-                    startActivity(intent)
-                    finish()
-
-//                    if (it.data?.get("isUser").toString().toBoolean()) {
-//                        val intent = Intent(this, DataAnakActivity::class.java)
-//                        startActivity(intent)
-//                        finish()
-//                    } else {
-//                        val intent = Intent(this, HomeAdminActivity::class.java)
-//                        intent.putExtra("jkAnak", "Laki-Laki")
-//                        startActivity(intent)
-//                        finish()
-//                    }
-                }
-        }
     }
 
     override fun onBackPressed() {

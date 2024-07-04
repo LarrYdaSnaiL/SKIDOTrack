@@ -74,6 +74,7 @@ class AddForumActivity : AppCompatActivity() {
         }
 
         binding.kirim.setOnClickListener {
+            binding.kirim.isEnabled = false
             hideKeyboard()
 
             val pesan = binding.isiPesan.text.toString()
@@ -108,6 +109,7 @@ class AddForumActivity : AppCompatActivity() {
                                         dbRef.child("Forum").child(forumId).setValue(data)
                                             .addOnCompleteListener {
                                                 finish()
+                                                binding.kirim.isEnabled = true
                                             }
                                     } else {
                                         val data = hashMapOf(
@@ -124,6 +126,7 @@ class AddForumActivity : AppCompatActivity() {
                                         dbRef.child("Forum").child(forumId).setValue(data)
                                             .addOnCompleteListener {
                                                 finish()
+                                                binding.kirim.isEnabled = true
                                             }
                                     }
                                 }
@@ -148,6 +151,7 @@ class AddForumActivity : AppCompatActivity() {
                                                 dbRef.child("Forum").child(forumId).setValue(data)
                                                     .addOnCompleteListener {
                                                         finish()
+                                                        binding.kirim.isEnabled = true
                                                     }
                                             } else {
                                                 val data = hashMapOf(
@@ -164,6 +168,7 @@ class AddForumActivity : AppCompatActivity() {
                                                 dbRef.child("Forum").child(forumId).setValue(data)
                                                     .addOnCompleteListener {
                                                         finish()
+                                                        binding.kirim.isEnabled = true
                                                     }
                                             }
                                         }
