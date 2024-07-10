@@ -14,13 +14,14 @@ android {
 
     signingConfigs {
         create("release") {
-            storeFile = file(
-                BuildConfigField(
-                    "String",
-                    "storeFile",
-                    "\"${properties["storeFile"]}\""
-                ).value
-            )
+            storeFile =
+                file(
+                    BuildConfigField(
+                        "String",
+                        "storeFile",
+                        "\"${properties["storeFile"]}\""
+                    ).value
+                )
             storePassword =
                 BuildConfigField("String", "storeFile", "\"${properties["storePassword"]}\"").value
             keyAlias =
@@ -29,14 +30,14 @@ android {
                 BuildConfigField("String", "storeFile", "\"${properties["keyPassword"]}\"").value
         }
     }
-    namespace = "com.susaidsekuad.skidotrack"
+    namespace = "com.skidotrack.skidotrack"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.susaidsekuad.skidotrack"
+        applicationId = "com.skidotrack.skidotrack"
         minSdk = 24
         targetSdk = 34
-        versionCode = 14
+        versionCode = 1
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

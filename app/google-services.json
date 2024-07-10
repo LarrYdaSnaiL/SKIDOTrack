@@ -8,20 +8,57 @@
   "client": [
     {
       "client_info": {
+        "mobilesdk_app_id": "1:743518516680:android:ebaf6de497975e01d67cfd",
+        "android_client_info": {
+          "package_name": "com.skidotrack.skidotrack"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "743518516680-o9lbqtgobbj5lt6ktov4l7tauvcmu72v.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.skidotrack.skidotrack",
+            "certificate_hash": "4797f3dfaeba073369449e725a99c24c979019d0"
+          }
+        },
+        {
+          "client_id": "743518516680-q05p7dvvbac81m962ocdsk7fjgdfg6m3.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.skidotrack.skidotrack",
+            "certificate_hash": "f689d68f3b5a703badd8368b3f24ec0a009c8d6d"
+          }
+        },
+        {
+          "client_id": "743518516680-7jr9n9norplalbicmc900jo6v5n8l5ed.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBESlJGeroW-xIke4o4eZ8wAeUp8fy7G-k"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "743518516680-7jr9n9norplalbicmc900jo6v5n8l5ed.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
         "mobilesdk_app_id": "1:743518516680:android:59a9649bf4fdf9e5d67cfd",
         "android_client_info": {
           "package_name": "com.susaidsekuad.skidotrack"
         }
       },
       "oauth_client": [
-        {
-          "client_id": "743518516680-bu8p9ba5pt7lsjt8abqbkakfii4bg9i4.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.susaidsekuad.skidotrack",
-            "certificate_hash": "dc5ff3b9f59dbc878b39844b6d0bbe15003735b9"
-          }
-        },
         {
           "client_id": "743518516680-hp7hs48p5pk2b5626qo9eaqo0q96hgfq.apps.googleusercontent.com",
           "client_type": 1,

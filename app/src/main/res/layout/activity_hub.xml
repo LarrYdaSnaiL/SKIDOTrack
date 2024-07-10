@@ -38,7 +38,7 @@
         android:layout_marginBottom="10dp"
         android:fontFamily="@font/poppinsbold"
         android:includeFontPadding="false"
-        android:text="Healthy Under budget"
+        android:text="Healthy Under Budget"
         android:textAlignment="center"
         android:textColor="@color/darkBlue"
         android:textSize="20sp" />
