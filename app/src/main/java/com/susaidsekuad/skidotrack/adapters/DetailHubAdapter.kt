@@ -32,7 +32,7 @@ class DetailHubAdapter(
         val viewHolder = holder as ViewHolder
 
         viewHolder.kandungan.text = detailHub.kandungan
-        viewHolder.besaran.text = detailHub.besaran
+        viewHolder.besaran.text = detailHub.jumlah
 
         if (jkAnak == "Perempuan") {
             viewHolder.kandungan.setBackgroundResource(R.drawable.hub_table_cewe)

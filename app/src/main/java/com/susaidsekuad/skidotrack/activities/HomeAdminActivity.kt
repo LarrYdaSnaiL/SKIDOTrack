@@ -1,10 +1,7 @@
 package com.susaidsekuad.skidotrack.activities
 
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
 import com.bumptech.glide.Glide
 import com.google.firebase.Firebase
@@ -15,8 +12,6 @@ import com.susaidsekuad.skidotrack.databinding.ActivityHomeAdminBinding
 import com.susaidsekuad.skidotrack.fragments.DataOrtuFragment
 import com.susaidsekuad.skidotrack.fragments.EduFragment
 import com.susaidsekuad.skidotrack.fragments.ForumFragment
-import com.susaidsekuad.skidotrack.fragments.GrafikFragment
-import com.susaidsekuad.skidotrack.fragments.ProfilAdminFragment
 import com.susaidsekuad.skidotrack.fragments.ProfilFragment
 import nl.joery.animatedbottombar.AnimatedBottomBar
 
@@ -27,6 +22,7 @@ class HomeAdminActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityHomeAdminBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        replaceFragment(DataOrtuFragment())
 
         Firebase.firestore.collection("Users")
             .document(Firebase.auth.currentUser!!.uid)
@@ -49,7 +45,7 @@ class HomeAdminActivity : AppCompatActivity() {
                     0 -> replaceFragment(ForumFragment())
                     1 -> replaceFragment(DataOrtuFragment())
                     2 -> replaceFragment(EduFragment())
-                    3 -> replaceFragment(ProfilAdminFragment())
+                    3 -> replaceFragment(ProfilFragment())
                 }
             }
         })

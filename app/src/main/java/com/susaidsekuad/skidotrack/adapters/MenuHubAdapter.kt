@@ -45,6 +45,6 @@ class MenuHubAdapter(
 
     inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val namaMasakan: TextView = itemView.findViewById(R.id.title)
-        val videoYoutube: WebView = itemView.findViewById(R.id.videoYooutube)
+        val videoYoutube: WebView = itemView.findViewById(R.id.videoYoutube)
     }
 }

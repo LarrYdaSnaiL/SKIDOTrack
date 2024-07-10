@@ -51,7 +51,7 @@ class HubActivity : AppCompatActivity() {
         hubAdapter.setOnItemClickCallback(object : HubAdapter.OnItemClickCallback {
             override fun onItemClicked(data: HUB) {
                 val intent = Intent(this@HubActivity, DetailHubActivity::class.java)
-                intent.putExtra("hubId", data.hubId)
+                intent.putExtra("hubId", data.namaBahan)
                 intent.putExtra("jkAnak", jkAnak.toString())
                 startActivity(intent)
                 finish()
@@ -61,7 +61,7 @@ class HubActivity : AppCompatActivity() {
 
     private fun eventChangeListener() {
         val ref = db.collection("HUB")
-        ref.orderBy("id").addSnapshotListener { value, error ->
+        ref.orderBy("namaBahan").addSnapshotListener { value, error ->
             if (error != null) {
                 return@addSnapshotListener
             }
@@ -82,6 +82,10 @@ class HubActivity : AppCompatActivity() {
             .get().addOnSuccessListener {
                 if (it.getBoolean("isUser") == false) {
                     binding.fab.visibility = View.VISIBLE
+                    binding.fab.setOnClickListener {
+                        val intent = Intent(this, AddHubActivity::class.java)
+                        startActivity(intent)
+                    }
                 }
             }
     }

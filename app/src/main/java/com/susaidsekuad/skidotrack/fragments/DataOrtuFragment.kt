@@ -6,6 +6,7 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.view.isEmpty
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.firebase.Firebase
 import com.google.firebase.firestore.DocumentChange
@@ -42,7 +43,6 @@ class DataOrtuFragment : Fragment() {
                 activity?.let {
                     val intent = Intent(context, DetailOrtuActivity::class.java)
                     intent.putExtra("docId", data.docId)
-                    intent.putExtra("jk", data.jenisKelamin)
                     startActivity(intent)
                 }
             }
@@ -52,20 +52,28 @@ class DataOrtuFragment : Fragment() {
     }
 
     private fun eventChangeListener() {
-        db.collection("Users").addSnapshotListener { value, error ->
-            if (error != null) {
-                return@addSnapshotListener
-            }
-            for (dc in value!!.documentChanges) {
-                if (dc.type == DocumentChange.Type.ADDED) {
-                    if (dc.document["isUser"] == true && dc.document["isCheck"] == true) {
-                        val ortu = dc.document.toObject(DataOrtu::class.java)
-                        ortu.docId = dc.document.id
-                        list.add(ortu)
+        db.collection("Users")
+            .orderBy("namaLengkap")
+            .addSnapshotListener { snapshots, e ->
+                if (e != null) {
+                    // Handle the error, possibly logging or showing a user-friendly message
+                    return@addSnapshotListener
+                }
+
+                list.clear()
+                for (dc in snapshots!!.documentChanges) {
+                    if (dc.type == DocumentChange.Type.ADDED) {
+                        val isUser = dc.document.getBoolean("isUser") ?: false
+                        val isCheck = dc.document.getBoolean("isCheck") ?: false
+                        if (isUser && isCheck) {
+                            val ortu = dc.document.toObject(DataOrtu::class.java).apply {
+                                docId = dc.document.id
+                            }
+                            list.add(ortu)
+                        }
                     }
                 }
+                adapter.notifyDataSetChanged()
             }
-            adapter.notifyDataSetChanged()
-        }
     }
 }

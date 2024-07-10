@@ -36,7 +36,7 @@ android {
         applicationId = "com.susaidsekuad.skidotrack"
         minSdk = 24
         targetSdk = 34
-        versionCode = 12
+        versionCode = 14
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -117,4 +117,6 @@ dependencies {
     implementation(libs.androidx.credentials.play.services.auth)
     implementation(libs.googleid)
     implementation(libs.threetenabp)
+    implementation(libs.app.update)
+    implementation(libs.app.update.ktx)
 }

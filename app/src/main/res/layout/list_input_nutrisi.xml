@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="2dp"
+    android:orientation="horizontal">
+
+    <EditText
+        android:id="@+id/kandungan"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:background="@drawable/forum_inp_cowo"
+        android:ems="20"
+        android:fontFamily="@font/poppinsregular"
+        android:hint="Kandungan Gizi"
+        android:includeFontPadding="false"
+        android:inputType="textMultiLine"
+        android:padding="10dp"
+        android:textColor="@color/darkBlue"
+        android:textColorHint="@color/darkBlue"
+        android:textSize="14sp" />
+
+    <EditText
+        android:id="@+id/jumlah"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:background="@drawable/forum_inp_cowo"
+        android:ems="20"
+        android:fontFamily="@font/poppinsregular"
+        android:hint="Nilai Gizi"
+        android:includeFontPadding="false"
+        android:inputType="textMultiLine"
+        android:padding="10dp"
+        android:textColor="@color/darkBlue"
+        android:textColorHint="@color/darkBlue"
+        android:textSize="14sp" />
+
+</LinearLayout>

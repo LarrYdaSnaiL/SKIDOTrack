@@ -95,4 +95,20 @@
         </RelativeLayout>
     </ScrollView>
 
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fab"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:layout_alignParentEnd="true"
+        android:layout_alignParentBottom="true"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="20dp"
+        android:elevation="6dp"
+        android:src="@drawable/forum_add"
+        android:tint="@color/white"
+        android:visibility="gone"
+        app:backgroundTint="@color/lightBlue"
+        app:maxImageSize="25dp"
+        tools:ignore="ContentDescription" />
+
 </RelativeLayout>

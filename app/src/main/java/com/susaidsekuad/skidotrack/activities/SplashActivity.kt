@@ -1,14 +1,23 @@
 package com.susaidsekuad.skidotrack.activities
 
+import android.app.Activity
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.util.Log
 import android.widget.RelativeLayout
+import android.widget.Toast
 import android.widget.VideoView
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.google.android.play.core.appupdate.AppUpdateManager
+import com.google.android.play.core.appupdate.AppUpdateManagerFactory
+import com.google.android.play.core.appupdate.AppUpdateOptions
+import com.google.android.play.core.install.model.AppUpdateType
+import com.google.android.play.core.install.model.UpdateAvailability
 import com.google.firebase.Firebase
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.auth
@@ -16,6 +25,10 @@ import com.google.firebase.firestore.firestore
 import com.susaidsekuad.skidotrack.R
 
 class SplashActivity : AppCompatActivity() {
+
+    private lateinit var appUpdateManager: AppUpdateManager
+    private val updateType = AppUpdateType.IMMEDIATE
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_splash)
@@ -31,7 +44,7 @@ class SplashActivity : AppCompatActivity() {
         }
 
         vid.setOnCompletionListener {
-            checkCurrentUser()
+            checkForAppUpdates()
         }
     }
 
@@ -67,4 +80,51 @@ class SplashActivity : AppCompatActivity() {
             finish()
         }
     }
+
+    private fun checkForAppUpdates() {
+        appUpdateManager = AppUpdateManagerFactory.create(applicationContext)
+        val appUpdateInfoTask = appUpdateManager.appUpdateInfo
+        appUpdateInfoTask.addOnSuccessListener { info ->
+            if (info.updateAvailability() == UpdateAvailability.UPDATE_AVAILABLE &&
+                info.isUpdateTypeAllowed(AppUpdateType.IMMEDIATE)
+            ) {
+                appUpdateManager.startUpdateFlowForResult(
+                    info,
+                    activityResultLauncher,
+                    AppUpdateOptions.newBuilder(AppUpdateType.IMMEDIATE).build()
+                )
+            } else {
+                checkCurrentUser()
+            }
+        }
+    }
+
+    private val activityResultLauncher =
+        registerForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { result ->
+            val resultCode = result.resultCode
+            when (resultCode) {
+                Activity.RESULT_OK -> {
+                    Log.v("MyActivity", "Update flow completed!")
+                    checkCurrentUser()
+                }
+
+                Activity.RESULT_CANCELED -> {
+                    Log.v("MyActivity", "User cancelled Update flow!")
+                    Toast.makeText(
+                        this,
+                        "Update Aplikasi Terlebih Dahulu!",
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+
+                else -> {
+                    Log.v("MyActivity", "Update flow failed with resultCode:$resultCode")
+                    Toast.makeText(
+                        this,
+                        "Update Aplikasi Terlebih Dahulu!",
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            }
+        }
 }

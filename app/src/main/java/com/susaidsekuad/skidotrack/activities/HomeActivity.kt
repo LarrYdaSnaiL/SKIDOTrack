@@ -34,7 +34,6 @@ class HomeActivity : AppCompatActivity() {
         binding = ActivityHomeBinding.inflate(layoutInflater)
         setContentView(binding.root)
         theme()
-
         replaceFragment(GrafikFragment())
 
         Firebase.firestore.collection("Users")

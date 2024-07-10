@@ -37,6 +37,11 @@ class ProfilFragment : Fragment() {
         binding = FragmentProfilBinding.inflate(inflater, container, false)
         theme()
 
+        if(!requireActivity().intent.getStringExtra("isUser").toString().toBoolean()) {
+            binding.recyclerView.visibility = View.GONE
+            binding.tvAnak.visibility = View.GONE
+        }
+
         binding.recyclerView.layoutManager =
             LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
         binding.recyclerView.setHasFixedSize(true)
@@ -60,6 +65,15 @@ class ProfilFragment : Fragment() {
                 }
             }
         })
+
+        binding.tvAnak.setOnClickListener {
+            activity?.let {
+                val intent = Intent(it, DataAnakActivity::class.java)
+                intent.removeExtra("namaAnak")
+                intent.removeExtra("jkAnak")
+                startActivity(intent)
+            }
+        }
 
         binding.pengaturanAkun.setOnClickListener {
             activity?.let {
@@ -91,15 +105,6 @@ class ProfilFragment : Fragment() {
                 intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK)
                 startActivity(intent)
                 it.finish()
-            }
-        }
-
-        binding.tvAnak.setOnClickListener {
-            activity?.let {
-                val intent = Intent(it, DataAnakActivity::class.java)
-                intent.removeExtra("namaAnak")
-                intent.removeExtra("jkAnak")
-                startActivity(intent)
             }
         }
 

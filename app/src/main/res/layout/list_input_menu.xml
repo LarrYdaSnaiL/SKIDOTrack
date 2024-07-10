@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="2dp"
+    android:orientation="vertical">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/poppinssemibold"
+        android:includeFontPadding="false"
+        android:text="Tambah Menu Mpasi"
+        android:textColor="@color/darkBlue"
+        android:textSize="14sp" />
+
+    <EditText
+        android:id="@+id/namaMasakan"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="10dp"
+        android:background="@drawable/forum_inp_cowo"
+        android:ems="20"
+        android:fontFamily="@font/poppinsregular"
+        android:hint="Nama Masakan"
+        android:includeFontPadding="false"
+        android:inputType="textMultiLine"
+        android:padding="10dp"
+        android:textColor="@color/darkBlue"
+        android:textColorHint="@color/darkBlue"
+        android:textSize="14sp" />
+
+    <EditText
+        android:id="@+id/linkYoutube"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="10dp"
+        android:background="@drawable/forum_inp_cowo"
+        android:ems="20"
+        android:fontFamily="@font/poppinsregular"
+        android:hint="Link Youtube (Cth. https://youtu.be/123456)"
+        android:includeFontPadding="false"
+        android:inputType="textMultiLine"
+        android:padding="10dp"
+        android:textColor="@color/darkBlue"
+        android:textColorHint="@color/darkBlue"
+        android:textSize="14sp" />
+
+</LinearLayout>

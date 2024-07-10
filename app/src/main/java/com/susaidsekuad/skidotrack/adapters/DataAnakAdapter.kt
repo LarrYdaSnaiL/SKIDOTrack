@@ -13,6 +13,9 @@ import androidx.cardview.widget.CardView
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
+import com.google.firebase.Firebase
+import com.google.firebase.auth.auth
+import com.google.firebase.firestore.firestore
 import com.susaidsekuad.skidotrack.R
 import com.susaidsekuad.skidotrack.datas.DataAnak
 import com.susaidsekuad.skidotrack.functions.calculateAge
@@ -52,6 +55,11 @@ class DataAnakAdapter(private val context: Context, private val dataAnakList: Ar
 
         if (holder.jenisKelamin.text != "Laki-Laki") {
             holder.card.setCardBackgroundColor(ContextCompat.getColor(context, R.color.pink))
+        }
+        Firebase.firestore.collection("Users").document(Firebase.auth.currentUser!!.uid).get().addOnSuccessListener {
+            if (!it.getBoolean("isUser").toString().toBoolean()) {
+                holder.hapus.visibility = View.GONE
+            }
         }
 
         holder.hapus.setOnClickListener {

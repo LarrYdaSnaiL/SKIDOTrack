@@ -1,10 +1,13 @@
 package com.susaidsekuad.skidotrack.activities
 
+import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.firebase.Firebase
+import com.google.firebase.auth.auth
 import com.google.firebase.firestore.DocumentChange
 import com.google.firebase.firestore.firestore
 import com.susaidsekuad.skidotrack.R
@@ -35,6 +38,7 @@ class DetailHubActivity : AppCompatActivity() {
         binding = ActivityDetailHubBinding.inflate(layoutInflater)
         setContentView(binding.root)
         theme()
+        checkAdmin()
 
         binding.back.setOnClickListener {
             finish()
@@ -61,27 +65,10 @@ class DetailHubActivity : AppCompatActivity() {
         menuChangeListener()
     }
 
-    private fun menuChangeListener() {
-        db.collection("HUB")
-            .document(intent.getStringExtra("hubId").toString())
-            .collection("Menu MPASI")
-            .orderBy("id")
-            .get().addOnSuccessListener {
-                for (document in it.documentChanges) {
-                    if (document.type == DocumentChange.Type.ADDED) {
-                        val data = document.document.toObject(MenuHub::class.java)
-                        data.id = document.document["id"].toString().toInt() + 1
-                        listMenu.add(data)
-                    }
-                }
-                adapterMenu.notifyDataSetChanged()
-            }
-    }
-
     private fun eventChangeListener() {
         db.collection("HUB")
             .document(intent.getStringExtra("hubId").toString())
-            .collection("Detail")
+            .collection("Nutrisi")
             .orderBy("id")
             .get()
             .addOnSuccessListener { result ->
@@ -92,6 +79,50 @@ class DetailHubActivity : AppCompatActivity() {
                     }
                 }
                 adapterTabel.notifyDataSetChanged()
+            }
+    }
+
+    private fun menuChangeListener() {
+        db.collection("HUB")
+            .document(intent.getStringExtra("hubId").toString())
+            .collection("Recipes")
+            .orderBy("id")
+            .addSnapshotListener { snapshots, e ->
+                if (e != null) {
+                    // Handle the error
+                    return@addSnapshotListener
+                }
+
+                listMenu.clear() // Clear the existing data to avoid duplicates
+
+                for (document in snapshots!!.documentChanges) {
+                    when (document.type) {
+                        DocumentChange.Type.ADDED, DocumentChange.Type.MODIFIED -> {
+                            val data = document.document.toObject(MenuHub::class.java)
+                            data.id = document.document["id"].toString().toInt() + 1
+                            listMenu.add(data)
+                        }
+                        DocumentChange.Type.REMOVED -> {
+                            // Handle document removal if necessary
+                        }
+                    }
+                }
+                adapterMenu.notifyDataSetChanged()
+            }
+    }
+
+    private fun checkAdmin() {
+        db.collection("Users")
+            .document(Firebase.auth.currentUser!!.uid)
+            .get().addOnSuccessListener {
+                if (it.getBoolean("isUser") == false) {
+                    binding.fab.visibility = View.VISIBLE
+                    binding.fab.setOnClickListener {
+                        val intent = Intent(this, AddRecipeActivity::class.java)
+                        intent.putExtra("hubId", binding.title.text.toString())
+                        startActivity(intent)
+                    }
+                }
             }
     }
 
