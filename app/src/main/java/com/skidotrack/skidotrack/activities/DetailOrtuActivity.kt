@@ -24,16 +24,19 @@ import com.google.firebase.firestore.Query
 import com.google.firebase.firestore.firestore
 import com.skidotrack.skidotrack.R
 import com.skidotrack.skidotrack.adapters.DataAnakAdapter
+import com.skidotrack.skidotrack.adapters.HistoriAdapter
 import com.skidotrack.skidotrack.databinding.ActivityDetailOrtuBinding
 import com.skidotrack.skidotrack.databinding.DialogGrafikAdminBinding
+import com.skidotrack.skidotrack.databinding.DialogHistoriBinding
 import com.skidotrack.skidotrack.databinding.DialogInfoGrafikBinding
 import com.skidotrack.skidotrack.datas.DataAnak
+import com.skidotrack.skidotrack.datas.Histori
 import com.skidotrack.skidotrack.functions.calculateAge
 import com.skidotrack.skidotrack.functions.calculateAge24
-import com.skidotrack.skidotrack.functions.calculateBMIMU
-import com.skidotrack.skidotrack.functions.calculateBPT
-import com.skidotrack.skidotrack.functions.calculateBPU
-import com.skidotrack.skidotrack.functions.calculateTPU
+import com.skidotrack.skidotrack.functions.calculateBBPT
+import com.skidotrack.skidotrack.functions.calculateBMIPA
+import com.skidotrack.skidotrack.functions.calculateBPA
+import com.skidotrack.skidotrack.functions.calculateTPA
 import com.skidotrack.skidotrack.functions.getValueBBMT
 import com.skidotrack.skidotrack.functions.getValueBBMU
 import com.skidotrack.skidotrack.functions.getValueIMTMU
@@ -47,6 +50,9 @@ class DetailOrtuActivity : AppCompatActivity() {
     private lateinit var list: ArrayList<DataAnak>
     private lateinit var adapter: DataAnakAdapter
 
+    private lateinit var dataHistori: ArrayList<Histori>
+    private lateinit var adapterHistori: HistoriAdapter
+
     @RequiresApi(Build.VERSION_CODES.O)
     override fun onCreate(savedInstanceState: Bundle?) {
         setTheme(R.style.Boy)
@@ -58,8 +64,6 @@ class DetailOrtuActivity : AppCompatActivity() {
             finish()
         }
 
-        Log.d("DocId", intent.getStringExtra("docId").toString())
-
         binding.recyclerView.layoutManager = LinearLayoutManager(this)
         binding.recyclerView.setHasFixedSize(true)
         list = ArrayList()
@@ -68,6 +72,7 @@ class DetailOrtuActivity : AppCompatActivity() {
         eventChangeListener()
 
         adapter.setOnCardClickCallback(object : DataAnakAdapter.OnCardClickCallback {
+            @SuppressLint("NotifyDataSetChanged")
             override fun onCardClicked(data: DataAnak) {
                 val view: View = layoutInflater.inflate(R.layout.dialog_grafik_admin, null)
                 val bind: DialogGrafikAdminBinding = DialogGrafikAdminBinding.bind(view)
@@ -90,8 +95,62 @@ class DetailOrtuActivity : AppCompatActivity() {
                     calculateAge(tanggalLahir)
                 }
 
+                bind.histori.setOnClickListener {
+                    val viewH: View = layoutInflater.inflate(R.layout.dialog_histori, null)
+                    val bindH: DialogHistoriBinding = DialogHistoriBinding.bind(viewH)
+                    val dialogH = Dialog(this@DetailOrtuActivity)
+                    dialogH.create()
+                    dialogH.requestWindowFeature(Window.FEATURE_NO_TITLE)
+                    dialogH.setCancelable(false)
+                    dialogH.setContentView(viewH)
+                    dialogH.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+                    dialogH.window?.setLayout(
+                        ActionBar.LayoutParams.MATCH_PARENT,
+                        ActionBar.LayoutParams.MATCH_PARENT
+                    )
+                    dialogH.show()
+
+                    bindH.back.setOnClickListener {
+                        dialogH.dismiss()
+                    }
+
+                    bindH.recyclerView.layoutManager = LinearLayoutManager(this@DetailOrtuActivity)
+                    bindH.recyclerView.setHasFixedSize(true)
+                    dataHistori = ArrayList()
+                    adapterHistori = HistoriAdapter(
+                        this@DetailOrtuActivity,
+                        dataHistori,
+                        data.jenisKelamin.toString()
+                    )
+                    bindH.recyclerView.adapter = adapterHistori
+
+                    db.collection("Users")
+                        .document(intent.getStringExtra("docId").toString())
+                        .collection("DataAnak")
+                        .document(data.namaLengkap.toString())
+                        .collection("DataMingguan")
+                        .orderBy("id", Query.Direction.DESCENDING)
+                        .addSnapshotListener { value, _ ->
+                            for (dc: DocumentChange in value!!.documentChanges) {
+                                if (dc.type == DocumentChange.Type.ADDED) {
+                                    val datas = dc.document.toObject(Histori::class.java)
+                                    dataHistori.add(datas)
+                                }
+                            }
+                            adapterHistori.notifyDataSetChanged()
+                        }
+
+                    if (data.jenisKelamin.toString() != "Laki-Laki") {
+                        bindH.back.setCardBackgroundColor(getColor(R.color.darkPink))
+                        bindH.tvDialog.setTextColor(getColor(R.color.darkPink))
+                        bindH.main.setBackgroundColor(getColor(R.color.bgCewe))
+                    }
+                }
+
                 bind.tvDialog.text = data.namaLengkap
-                bind.tvUmur.text = umur[0].toString() + " Tahun   |   " + umur[1].toString() + " Bulan   |   "+ umur[2].toString() + " Hari"
+                bind.tvUmur.text =
+                    umur[0].toString() + " Tahun   |   " + umur[1].toString() + " Bulan   |   " + umur[2].toString() + " Hari"
+
                 bind.back.setOnClickListener {
                     dialog.dismiss()
                 }
@@ -110,36 +169,34 @@ class DetailOrtuActivity : AppCompatActivity() {
                             val entriesIMTMU = ArrayList<Entry>()
 
                             for ((index, dc) in docs.withIndex()) {
-                                val valueTMU = calculateTPU(
-                                    dc["tinggiBadan"].toString().toFloat(),
-                                    dc["tanggalLahir"].toString(),
-                                    dc["tanggal"].toString(),
-                                    dc["jenisKelamin"].toString(),
-                                    dc["jenisUkur"].toString(),
-                                    this@DetailOrtuActivity
-                                )
-                                val valueBBMU = calculateBPU(
-                                    dc["beratBadan"].toString().toFloat(),
-                                    dc["tanggalLahir"].toString(),
-                                    dc["tanggal"].toString(),
-                                    dc["jenisKelamin"].toString(),
-                                    this@DetailOrtuActivity
-                                )
-                                val valueBBMT = calculateBPT(
-                                    dc["beratBadan"].toString().toFloat(),
+                                val valueTMU = calculateTPA(
                                     dc["tinggiBadan"].toString().toFloat(),
                                     dc["tanggalLahir"].toString(),
                                     dc["tanggal"].toString(),
                                     dc["jenisKelamin"].toString(),
                                     this@DetailOrtuActivity
                                 )
-                                val valueIMTMU = calculateBMIMU(
+                                val valueBBMU = calculateBPA(
                                     dc["beratBadan"].toString().toFloat(),
-                                    dc["tinggiBadan"].toString().toFloat(),
                                     dc["tanggalLahir"].toString(),
                                     dc["tanggal"].toString(),
                                     dc["jenisKelamin"].toString(),
-                                    dc["jenisUkur"].toString(),
+                                    this@DetailOrtuActivity
+                                )
+                                val valueBBMT = calculateBBPT(
+                                    dc["tinggiBadan"].toString().toFloat(),
+                                    dc["beratBadan"].toString().toFloat(),
+                                    dc["tanggalLahir"].toString(),
+                                    dc["tanggal"].toString(),
+                                    dc["jenisKelamin"].toString(),
+                                    this@DetailOrtuActivity
+                                )
+                                val valueIMTMU = calculateBMIPA(
+                                    dc["tinggiBadan"].toString().toFloat(),
+                                    dc["beratBadan"].toString().toFloat(),
+                                    dc["tanggalLahir"].toString(),
+                                    dc["tanggal"].toString(),
+                                    dc["jenisKelamin"].toString(),
                                     this@DetailOrtuActivity
                                 )
 
@@ -224,6 +281,11 @@ class DetailOrtuActivity : AppCompatActivity() {
                                 bind.tvDialog.setTextColor(getColor(R.color.darkPink))
                                 bind.tvUmur.setTextColor(getColor(R.color.darkPink))
                                 bind.main.setBackgroundColor(getColor(R.color.bgCewe))
+                                bind.histori.backgroundTintList =
+                                    AppCompatResources.getColorStateList(
+                                        this@DetailOrtuActivity,
+                                        R.color.lightPink
+                                    )
 
                                 datasetTMU.color = getColor(R.color.darkPink)
                                 datasetBBMU.color = getColor(R.color.darkPink)
@@ -271,13 +333,25 @@ class DetailOrtuActivity : AppCompatActivity() {
                                 bind.statusIMTMU.setBackgroundResource(R.drawable.grafik_tv_cewe)
 
                                 bind.infoTMU.imageTintList =
-                                    AppCompatResources.getColorStateList(this@DetailOrtuActivity, R.color.lightPink)
+                                    AppCompatResources.getColorStateList(
+                                        this@DetailOrtuActivity,
+                                        R.color.lightPink
+                                    )
                                 bind.infoBBMU.imageTintList =
-                                    AppCompatResources.getColorStateList(this@DetailOrtuActivity, R.color.lightPink)
+                                    AppCompatResources.getColorStateList(
+                                        this@DetailOrtuActivity,
+                                        R.color.lightPink
+                                    )
                                 bind.infoBBMT.imageTintList =
-                                    AppCompatResources.getColorStateList(this@DetailOrtuActivity, R.color.lightPink)
+                                    AppCompatResources.getColorStateList(
+                                        this@DetailOrtuActivity,
+                                        R.color.lightPink
+                                    )
                                 bind.infoIMTMU.imageTintList =
-                                    AppCompatResources.getColorStateList(this@DetailOrtuActivity, R.color.lightPink)
+                                    AppCompatResources.getColorStateList(
+                                        this@DetailOrtuActivity,
+                                        R.color.lightPink
+                                    )
 
                                 bind.chartTMU.axisLeft.textColor = getColor(R.color.darkPink)
                                 bind.chartTMU.axisLeft.axisLineColor =
@@ -416,22 +490,20 @@ class DetailOrtuActivity : AppCompatActivity() {
                                         when (view.id) {
                                             R.id.infoTMU -> {
                                                 bindInfo.tvStatus.text = getValueTMU(
-                                                    calculateTPU(
+                                                    calculateTPA(
                                                         tb,
                                                         docs.elementAt(id)["tanggalLahir"].toString(),
                                                         docs.elementAt(id)["tanggal"].toString(),
                                                         docs.elementAt(id)["jenisKelamin"].toString(),
-                                                        docs.elementAt(id)["jenisUkur"].toString(),
                                                         this@DetailOrtuActivity
                                                     )
                                                 )
 
-                                                bindInfo.zScore.text = calculateTPU(
+                                                bindInfo.zScore.text = calculateTPA(
                                                     tb,
                                                     docs.elementAt(id)["tanggalLahir"].toString(),
                                                     docs.elementAt(id)["tanggal"].toString(),
                                                     docs.elementAt(id)["jenisKelamin"].toString(),
-                                                    docs.elementAt(id)["jenisUkur"].toString(),
                                                     this@DetailOrtuActivity
                                                 ).toString()
 
@@ -452,7 +524,7 @@ class DetailOrtuActivity : AppCompatActivity() {
 
                                             R.id.infoBBMU -> {
                                                 bindInfo.tvStatus.text = getValueBBMU(
-                                                    calculateBPU(
+                                                    calculateBPA(
                                                         bb,
                                                         docs.elementAt(id)["tanggalLahir"].toString(),
                                                         docs.elementAt(id)["tanggal"].toString(),
@@ -461,7 +533,7 @@ class DetailOrtuActivity : AppCompatActivity() {
                                                     )
                                                 )
 
-                                                bindInfo.zScore.text = calculateBPU(
+                                                bindInfo.zScore.text = calculateBPA(
                                                     bb,
                                                     docs.elementAt(id)["tanggalLahir"].toString(),
                                                     docs.elementAt(id)["tanggal"].toString(),
@@ -486,9 +558,9 @@ class DetailOrtuActivity : AppCompatActivity() {
 
                                             R.id.infoBBMT -> {
                                                 bindInfo.tvStatus.text = getValueBBMT(
-                                                    calculateBPT(
-                                                        bb,
+                                                    calculateBBPT(
                                                         tb,
+                                                        bb,
                                                         docs.elementAt(id)["tanggalLahir"].toString(),
                                                         docs.elementAt(id)["tanggal"].toString(),
                                                         docs.elementAt(id)["jenisKelamin"].toString(),
@@ -496,9 +568,9 @@ class DetailOrtuActivity : AppCompatActivity() {
                                                     )
                                                 )
 
-                                                bindInfo.zScore.text = calculateBPT(
-                                                    bb,
+                                                bindInfo.zScore.text = calculateBBPT(
                                                     tb,
+                                                    bb,
                                                     docs.elementAt(id)["tanggalLahir"].toString(),
                                                     docs.elementAt(id)["tanggal"].toString(),
                                                     docs.elementAt(id)["jenisKelamin"].toString(),
@@ -528,24 +600,22 @@ class DetailOrtuActivity : AppCompatActivity() {
 
                                             R.id.infoIMTMU -> {
                                                 bindInfo.tvStatus.text = getValueIMTMU(
-                                                    calculateBMIMU(
-                                                        bb,
+                                                    calculateBMIPA(
                                                         tb,
+                                                        bb,
                                                         docs.elementAt(id)["tanggalLahir"].toString(),
                                                         docs.elementAt(id)["tanggal"].toString(),
                                                         docs.elementAt(id)["jenisKelamin"].toString(),
-                                                        docs.elementAt(id)["jenisUkur"].toString(),
                                                         this@DetailOrtuActivity
                                                     )
                                                 )
 
-                                                bindInfo.zScore.text = calculateBMIMU(
-                                                    bb,
+                                                bindInfo.zScore.text = calculateBMIPA(
                                                     tb,
+                                                    bb,
                                                     docs.elementAt(id)["tanggalLahir"].toString(),
                                                     docs.elementAt(id)["tanggal"].toString(),
                                                     docs.elementAt(id)["jenisKelamin"].toString(),
-                                                    docs.elementAt(id)["jenisUkur"].toString(),
                                                     this@DetailOrtuActivity
                                                 ).toString()
 

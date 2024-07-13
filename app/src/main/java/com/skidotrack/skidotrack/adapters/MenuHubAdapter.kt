@@ -6,6 +6,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.webkit.WebView
 import android.widget.TextView
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.skidotrack.skidotrack.R
 import com.skidotrack.skidotrack.datas.MenuHub
@@ -30,6 +31,10 @@ class MenuHubAdapter(
         val menuHub = list[position]
 
         val viewHolder = holder as ViewHolder
+
+        if (jkAnak != "Laki-Laki") {
+            viewHolder.namaMasakan.setTextColor(ContextCompat.getColor(context, R.color.darkPink))
+        }
 
         viewHolder.namaMasakan.text = "${menuHub.id}. ${menuHub.namaMasakan}"
 

@@ -8,6 +8,7 @@ import android.graphics.drawable.ColorDrawable
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.util.Log
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
@@ -34,9 +35,13 @@ import com.skidotrack.skidotrack.databinding.DialogInfoGrafikBinding
 import com.skidotrack.skidotrack.databinding.FragmentGrafikBinding
 import com.skidotrack.skidotrack.functions.calculateAge
 import com.skidotrack.skidotrack.functions.calculateAge24
+import com.skidotrack.skidotrack.functions.calculateBBPT
 import com.skidotrack.skidotrack.functions.calculateBMIMU
+import com.skidotrack.skidotrack.functions.calculateBMIPA
+import com.skidotrack.skidotrack.functions.calculateBPA
 import com.skidotrack.skidotrack.functions.calculateBPT
 import com.skidotrack.skidotrack.functions.calculateBPU
+import com.skidotrack.skidotrack.functions.calculateTPA
 import com.skidotrack.skidotrack.functions.calculateTPU
 import com.skidotrack.skidotrack.functions.getValueBBMT
 import com.skidotrack.skidotrack.functions.getValueBBMU
@@ -267,36 +272,34 @@ class GrafikFragment : Fragment() {
                     val entriesIMTMU = ArrayList<Entry>()
 
                     for ((index, dc) in docs.withIndex()) {
-                        val valueTMU = calculateTPU(
-                            dc["tinggiBadan"].toString().toFloat(),
-                            dc["tanggalLahir"].toString(),
-                            dc["tanggal"].toString(),
-                            dc["jenisKelamin"].toString(),
-                            dc["jenisUkur"].toString(),
-                            requireActivity()
-                        )
-                        val valueBBMU = calculateBPU(
-                            dc["beratBadan"].toString().toFloat(),
-                            dc["tanggalLahir"].toString(),
-                            dc["tanggal"].toString(),
-                            dc["jenisKelamin"].toString(),
-                            requireActivity()
-                        )
-                        val valueBBMT = calculateBPT(
-                            dc["beratBadan"].toString().toFloat(),
+                        val valueTMU = calculateTPA(
                             dc["tinggiBadan"].toString().toFloat(),
                             dc["tanggalLahir"].toString(),
                             dc["tanggal"].toString(),
                             dc["jenisKelamin"].toString(),
                             requireActivity()
                         )
-                        val valueIMTMU = calculateBMIMU(
+                        val valueBBMU = calculateBPA(
                             dc["beratBadan"].toString().toFloat(),
-                            dc["tinggiBadan"].toString().toFloat(),
                             dc["tanggalLahir"].toString(),
                             dc["tanggal"].toString(),
                             dc["jenisKelamin"].toString(),
-                            dc["jenisUkur"].toString(),
+                            requireActivity()
+                        )
+                        val valueBBMT = calculateBBPT(
+                            dc["tinggiBadan"].toString().toFloat(),
+                            dc["beratBadan"].toString().toFloat(),
+                            dc["tanggalLahir"].toString(),
+                            dc["tanggal"].toString(),
+                            dc["jenisKelamin"].toString(),
+                            requireActivity()
+                        )
+                        val valueIMTMU = calculateBMIPA(
+                            dc["tinggiBadan"].toString().toFloat(),
+                            dc["beratBadan"].toString().toFloat(),
+                            dc["tanggalLahir"].toString(),
+                            dc["tanggal"].toString(),
+                            dc["jenisKelamin"].toString(),
                             requireActivity()
                         )
 
@@ -492,7 +495,9 @@ class GrafikFragment : Fragment() {
                         )
                         dialog.show()
 
-                        if (requireActivity().intent.extras?.getString("jkAnak").toString() != "Laki-Laki") {
+                        if (requireActivity().intent.extras?.getString("jkAnak")
+                                .toString() != "Laki-Laki"
+                        ) {
                             bindInfo.tvStatus.setTextColor(requireContext().getColor(R.color.darkPink))
                             bindInfo.tvZScore.setTextColor(requireContext().getColor(R.color.darkPink))
                             bindInfo.zScore.setTextColor(requireContext().getColor(R.color.darkPink))
@@ -525,22 +530,20 @@ class GrafikFragment : Fragment() {
                                 when (view.id) {
                                     R.id.infoTMU -> {
                                         bindInfo.tvStatus.text = getValueTMU(
-                                            calculateTPU(
+                                            calculateTPA(
                                                 tb,
                                                 docs.elementAt(id)["tanggalLahir"].toString(),
                                                 docs.elementAt(id)["tanggal"].toString(),
                                                 docs.elementAt(id)["jenisKelamin"].toString(),
-                                                docs.elementAt(id)["jenisUkur"].toString(),
                                                 requireActivity()
                                             )
                                         )
 
-                                        bindInfo.zScore.text = calculateTPU(
+                                        bindInfo.zScore.text = calculateTPA(
                                             tb,
                                             docs.elementAt(id)["tanggalLahir"].toString(),
                                             docs.elementAt(id)["tanggal"].toString(),
                                             docs.elementAt(id)["jenisKelamin"].toString(),
-                                            docs.elementAt(id)["jenisUkur"].toString(),
                                             requireActivity()
                                         ).toString()
 
@@ -561,7 +564,7 @@ class GrafikFragment : Fragment() {
 
                                     R.id.infoBBMU -> {
                                         bindInfo.tvStatus.text = getValueBBMU(
-                                            calculateBPU(
+                                            calculateBPA(
                                                 bb,
                                                 docs.elementAt(id)["tanggalLahir"].toString(),
                                                 docs.elementAt(id)["tanggal"].toString(),
@@ -570,7 +573,7 @@ class GrafikFragment : Fragment() {
                                             )
                                         )
 
-                                        bindInfo.zScore.text = calculateBPU(
+                                        bindInfo.zScore.text = calculateBPA(
                                             bb,
                                             docs.elementAt(id)["tanggalLahir"].toString(),
                                             docs.elementAt(id)["tanggal"].toString(),
@@ -595,9 +598,9 @@ class GrafikFragment : Fragment() {
 
                                     R.id.infoBBMT -> {
                                         bindInfo.tvStatus.text = getValueBBMT(
-                                            calculateBPT(
-                                                bb,
+                                            calculateBBPT(
                                                 tb,
+                                                bb,
                                                 docs.elementAt(id)["tanggalLahir"].toString(),
                                                 docs.elementAt(id)["tanggal"].toString(),
                                                 docs.elementAt(id)["jenisKelamin"].toString(),
@@ -605,9 +608,9 @@ class GrafikFragment : Fragment() {
                                             )
                                         )
 
-                                        bindInfo.zScore.text = calculateBPT(
-                                            bb,
+                                        bindInfo.zScore.text = calculateBBPT(
                                             tb,
+                                            bb,
                                             docs.elementAt(id)["tanggalLahir"].toString(),
                                             docs.elementAt(id)["tanggal"].toString(),
                                             docs.elementAt(id)["jenisKelamin"].toString(),
@@ -637,24 +640,22 @@ class GrafikFragment : Fragment() {
 
                                     R.id.infoIMTMU -> {
                                         bindInfo.tvStatus.text = getValueIMTMU(
-                                            calculateBMIMU(
-                                                bb,
+                                            calculateBMIPA(
                                                 tb,
+                                                bb,
                                                 docs.elementAt(id)["tanggalLahir"].toString(),
                                                 docs.elementAt(id)["tanggal"].toString(),
                                                 docs.elementAt(id)["jenisKelamin"].toString(),
-                                                docs.elementAt(id)["jenisUkur"].toString(),
                                                 requireActivity()
                                             )
                                         )
 
-                                        bindInfo.zScore.text = calculateBMIMU(
-                                            bb,
+                                        bindInfo.zScore.text = calculateBMIPA(
                                             tb,
+                                            bb,
                                             docs.elementAt(id)["tanggalLahir"].toString(),
                                             docs.elementAt(id)["tanggal"].toString(),
                                             docs.elementAt(id)["jenisKelamin"].toString(),
-                                            docs.elementAt(id)["jenisUkur"].toString(),
                                             requireActivity()
                                         ).toString()
 

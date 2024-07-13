@@ -19,6 +19,7 @@ class HubAdapter(
 ) : BaseAdapter() {
 
     private lateinit var onItemClickCallback: OnItemClickCallback
+    private lateinit var onLongItemClickCallback: OnLongItemClickCallback
 
     override fun getCount(): Int {
         return list.size
@@ -46,6 +47,11 @@ class HubAdapter(
             onItemClickCallback.onItemClicked(list[position])
         }
 
+        card.setOnLongClickListener {
+            onLongItemClickCallback.onItemLongClicked(list[position])
+            true
+        }
+
         if (jkAnak != "Laki-Laki") {
             card.setCardBackgroundColor(
                 ContextCompat.getColor(
@@ -63,5 +69,13 @@ class HubAdapter(
 
     interface OnItemClickCallback {
         fun onItemClicked(data: HUB)
+    }
+
+    fun setOnItemLongClickCallback(onLongItemClickCallback: OnLongItemClickCallback) {
+        this.onLongItemClickCallback = onLongItemClickCallback
+    }
+
+    interface OnLongItemClickCallback {
+        fun onItemLongClicked(data: HUB)
     }
 }

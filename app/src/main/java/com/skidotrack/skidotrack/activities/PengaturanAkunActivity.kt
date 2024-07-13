@@ -209,6 +209,20 @@ class PengaturanAkunActivity : AppCompatActivity() {
                 )
             )
 
+            binding.noHp.setBackgroundResource(R.drawable.profil_input_cewe)
+            binding.noHp.setTextColor(
+                AppCompatResources.getColorStateList(
+                    this,
+                    R.color.darkPink
+                )
+            )
+            binding.noHp.setHintTextColor(
+                AppCompatResources.getColorStateList(
+                    this,
+                    R.color.darkPink70
+                )
+            )
+
             binding.pekerjaan.setBackgroundResource(R.drawable.profil_input_cewe)
             binding.pekerjaan.setTextColor(
                 AppCompatResources.getColorStateList(

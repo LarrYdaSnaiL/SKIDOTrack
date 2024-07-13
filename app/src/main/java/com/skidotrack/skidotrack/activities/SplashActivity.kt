@@ -3,6 +3,7 @@ package com.skidotrack.skidotrack.activities
 import android.app.Activity
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.util.Log
 import android.widget.RelativeLayout
@@ -30,7 +31,6 @@ class SplashActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_splash)
         val vid = findViewById<VideoView>(R.id.videoView)
-        val main = findViewById<RelativeLayout>(R.id.main)
         val videoAsi =
             Uri.parse("android.resource://" + packageName + "/" + R.raw.splash)
         vid.setVideoURI(videoAsi)
@@ -41,7 +41,7 @@ class SplashActivity : AppCompatActivity() {
         }
 
         vid.setOnCompletionListener {
-            checkForAppUpdates()
+            checkCurrentUser()
         }
     }
 
@@ -99,6 +99,7 @@ class SplashActivity : AppCompatActivity() {
                     AppUpdateOptions.newBuilder(AppUpdateType.IMMEDIATE).build()
                 )
             } else {
+                Log.v("MyActivity", "No Update Available!")
                 checkCurrentUser()
             }
         }

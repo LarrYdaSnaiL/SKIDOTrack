@@ -79,6 +79,29 @@ class AsiActivity : AppCompatActivity() {
 
             binding.titleManfaat.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
             binding.isiManfaat.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
+
+            binding.titleAlasan.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
+            binding.isiAlasan.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
+
+            binding.titleFaktor.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
+            binding.isiFaktor.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
+
+            binding.titleCara.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
+            binding.isiCara.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
+            binding.isiCaraA.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
+            binding.isiCaraB.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
+            binding.isiCaraC.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
+            binding.isiCaraD.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
+            binding.isiCaraE.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
+            binding.isiCaraF.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
+            binding.isiCaraG.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
+            binding.isiCaraG1.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
+            binding.isiCaraG2.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
+            binding.isiCaraG3.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
+            binding.isiCaraG4.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
+            binding.isiCaraGG.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
+            binding.isiCaraH.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
+            binding.isiCaraI.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
         }
     }
 

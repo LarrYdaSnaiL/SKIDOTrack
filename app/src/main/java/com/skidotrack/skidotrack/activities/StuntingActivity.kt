@@ -71,6 +71,7 @@ class StuntingActivity : AppCompatActivity() {
             binding.main.setBackgroundColor(ContextCompat.getColor(this, R.color.bgCewe))
 
             binding.back.setCardBackgroundColor(ContextCompat.getColor(this, R.color.darkPink))
+            binding.title.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
 
             binding.sourceStunting.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
             binding.sourcePenyebab.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
@@ -90,6 +91,34 @@ class StuntingActivity : AppCompatActivity() {
             binding.isiPenyebabF.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
             binding.isiPenyebabG.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
             binding.isiPenyebabH.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
+
+            binding.titleCiri.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
+            binding.isiCiri.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
+            binding.isiCiri2.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
+            binding.isiCiriA.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
+            binding.isiCiriB.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
+            binding.isiCiriC.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
+            binding.isiCiriD.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
+            binding.isiCiriE.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
+            binding.isiCiriF.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
+            binding.isiCiriG.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
+            binding.isiCiriH.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
+            binding.isiCiriI.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
+            binding.isiCiriJ.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
+            binding.isiCiriK.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
+            binding.isiCiriL.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
+
+            binding.titlePencegahan.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
+            binding.isiPencegahan.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
+            binding.isiPencegahanA.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
+            binding.isiPencegahanB.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
+            binding.isiPencegahanB1.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
+            binding.isiPencegahanB2.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
+            binding.isiPencegahanB3.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
+            binding.isiPencegahanB4.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
+            binding.isiPencegahanC.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
+            binding.isiPencegahanD.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
+            binding.isiPencegahanD1.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
         }
     }
 

@@ -26,6 +26,11 @@ class RecipeAdapter(private var items: MutableList<InputMenu>) :
         }
     }
 
+    fun removeAt(position: Int) {
+        items.removeAt(position)
+        notifyItemRemoved(position)
+    }
+
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val view =
             LayoutInflater.from(parent.context).inflate(R.layout.list_input_menu, parent, false)

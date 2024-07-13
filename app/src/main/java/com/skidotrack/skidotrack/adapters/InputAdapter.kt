@@ -26,6 +26,11 @@ class InputAdapter(private var items: MutableList<InputItem>) :
         }
     }
 
+    fun removeAt(position: Int) {
+        items.removeAt(position)
+        notifyItemRemoved(position)
+    }
+
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val view =
             LayoutInflater.from(parent.context).inflate(R.layout.list_input_nutrisi, parent, false)
@@ -59,7 +64,7 @@ class InputAdapter(private var items: MutableList<InputItem>) :
                 }
             })
 
-            nilai.setText(item.nilai)
+            nilai.setText(item.jumlah)
             nilai.addTextChangedListener(object : TextWatcher {
                 override fun beforeTextChanged(
                     s: CharSequence?,
@@ -71,7 +76,7 @@ class InputAdapter(private var items: MutableList<InputItem>) :
 
                 override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
                 override fun afterTextChanged(s: Editable?) {
-                    item.nilai = s.toString()
+                    item.jumlah = s.toString()
                 }
             })
         }

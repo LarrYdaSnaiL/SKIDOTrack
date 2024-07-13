@@ -1158,7 +1158,11 @@ fun calculateTPU(
         }
     }
 
-    val rounded = String.format("%.1f", number)
+    val rounded = String.format("%.2f", number)
+
+    if(rounded.contains(",")){
+        return rounded.replace(",", ".").toFloat()
+    }
     return rounded.toFloat()
 }
 

@@ -48,44 +48,92 @@
         android:textColorHint="@color/white"
         android:textSize="14sp" />
 
-    <LinearLayout
+    <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/back"
-        android:layout_marginStart="15dp"
-        android:layout_marginTop="15dp"
-        android:layout_marginEnd="15dp"
-        android:orientation="vertical">
-
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/recyclerView"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="2dp"
-            tools:listitem="@layout/list_input_menu" />
+        android:layout_height="match_parent"
+        android:layout_below="@id/back">
 
         <LinearLayout
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="10dp"
-            android:orientation="horizontal">
+            android:layout_marginStart="15dp"
+            android:layout_marginTop="15dp"
+            android:layout_marginEnd="15dp"
+            android:orientation="vertical"
+            android:paddingBottom="10dp">
 
-            <ImageButton
-                android:id="@+id/addButton"
-                android:layout_width="50dp"
-                android:layout_height="50dp"
-                android:layout_marginEnd="10dp"
-                android:background="@drawable/forum_inp_cowo"
-                android:src="@drawable/app_add"
-                app:tint="@color/darkBlue" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppinssemibold"
+                android:includeFontPadding="false"
+                android:text="Kandungan Nutrisi per 100g"
+                android:textColor="@color/darkBlue"
+                android:textSize="14sp" />
 
-            <ImageButton
-                android:id="@+id/removeButton"
-                android:layout_width="50dp"
-                android:layout_height="50dp"
-                android:background="@drawable/forum_inp_cowo"
-                android:src="@drawable/app_remove"
-                app:tint="@color/darkBlue" />
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/nutrisiRecyclerView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                tools:itemCount="5"
+                tools:listitem="@layout/list_input_nutrisi" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:orientation="horizontal">
+
+                <ImageButton
+                    android:id="@+id/addNutrisi"
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
+                    android:layout_marginEnd="10dp"
+                    android:background="@drawable/forum_inp_cowo"
+                    android:src="@drawable/app_add"
+                    app:tint="@color/darkBlue" />
+
+                <ImageButton
+                    android:id="@+id/removeNutrisi"
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
+                    android:background="@drawable/forum_inp_cowo"
+                    android:src="@drawable/app_remove"
+                    app:tint="@color/darkBlue" />
+            </LinearLayout>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="2dp"
+                tools:itemCount="5"
+                tools:listitem="@layout/list_input_menu" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:orientation="horizontal">
+
+                <ImageButton
+                    android:id="@+id/addButton"
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
+                    android:layout_marginEnd="10dp"
+                    android:background="@drawable/forum_inp_cowo"
+                    android:src="@drawable/app_add"
+                    app:tint="@color/darkBlue" />
+
+                <ImageButton
+                    android:id="@+id/removeButton"
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
+                    android:background="@drawable/forum_inp_cowo"
+                    android:src="@drawable/app_remove"
+                    app:tint="@color/darkBlue" />
+            </LinearLayout>
         </LinearLayout>
-    </LinearLayout>
+    </ScrollView>
 </RelativeLayout>

@@ -103,7 +103,7 @@
                 android:id="@+id/titlePenyebab"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
+
                 android:fontFamily="@font/poppinssemibold"
                 android:includeFontPadding="false"
                 android:text="Penyebab Stunting"
@@ -186,7 +186,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/poppinsregular"
-                android:text="2. Penyebab Lainnya"
+                android:text="3. Penyebab Lainnya"
                 android:textColor="@color/darkBlue"
                 android:textSize="12sp" />
 
@@ -250,9 +250,293 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="10dp"
+                android:layout_marginBottom="10dp"
                 android:fontFamily="@font/poppinsregular"
                 android:justificationMode="inter_word"
-                android:text="● Anak mengalami penyakit tertentu yang menghambat penyerapan nutrisi dari makanan yang dikonsumsi."
+                android:text="● Anak mengalami suatu penyakit yang menghambat penyerapan nutrisi dari makanan yang dikonsumsi."
+                android:textColor="@color/darkBlue"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/titleCiri"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+
+                android:fontFamily="@font/poppinssemibold"
+                android:includeFontPadding="false"
+                android:text="Ciri-Ciri Anak Mengalami Stunting"
+                android:textColor="@color/darkBlue"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/isiCiri"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppinsregular"
+                android:justificationMode="inter_word"
+                android:text="\tAnak yang berperawakan pendek tidak serta-merta mengalami stunting. Adapun ciri-ciri lain untuk mengetahui balita mengalami stunting antara lain sebagai berikut:"
+                android:textColor="@color/darkBlue"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/isiCiriA"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:fontFamily="@font/poppinsregular"
+                android:justificationMode="inter_word"
+                android:text="●	Tumbuh kembangnya lambat"
+                android:textColor="@color/darkBlue"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/isiCiriB"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:fontFamily="@font/poppinsregular"
+                android:justificationMode="inter_word"
+                android:text="●	Wajah tampak lebih muda dari anak seusianya"
+                android:textColor="@color/darkBlue"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/isiCiriC"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:fontFamily="@font/poppinsregular"
+                android:justificationMode="inter_word"
+                android:text="● Berat badan tidak naik bahkan akan cenderung menurun"
+                android:textColor="@color/darkBlue"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/isiCiriD"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:fontFamily="@font/poppinsregular"
+                android:justificationMode="inter_word"
+                android:text="●	Kemampuan fokus dan memori belajarnya tidak baik"
+                android:textColor="@color/darkBlue"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/isiCiriE"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:fontFamily="@font/poppinsregular"
+                android:justificationMode="inter_word"
+                android:text="●	Anak cenderung lebih pendiam"
+                android:textColor="@color/darkBlue"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/isiCiriF"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:fontFamily="@font/poppinsregular"
+                android:justificationMode="inter_word"
+                android:text="●	Fase pertumbuhan gigi pada anak melambat"
+                android:textColor="@color/darkBlue"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/isiCiriG"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:fontFamily="@font/poppinsregular"
+                android:justificationMode="inter_word"
+                android:text="●	Anak lebih mudah terserang atau terinfeksi berbagai penyakit"
+                android:textColor="@color/darkBlue"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/isiCiri2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppinsregular"
+                android:justificationMode="inter_word"
+                android:text="\tSementara, dalam jangka panjang, dampak stunting adalah sebagai berikut:"
+                android:textColor="@color/darkBlue"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/isiCiriH"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:fontFamily="@font/poppinsregular"
+                android:justificationMode="inter_word"
+                android:text="●	Kesulitan belajar"
+                android:textColor="@color/darkBlue"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/isiCiriI"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:fontFamily="@font/poppinsregular"
+                android:justificationMode="inter_word"
+                android:text="●	Penyakit jantung dan pembuluh darah"
+                android:textColor="@color/darkBlue"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/isiCiriJ"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:fontFamily="@font/poppinsregular"
+                android:justificationMode="inter_word"
+                android:text="●	Kemampuan perkembangan kognitif menurun"
+                android:textColor="@color/darkBlue"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/isiCiriK"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:fontFamily="@font/poppinsregular"
+                android:justificationMode="inter_word"
+                android:text="●	Meningkatkan risiko obesitas pada anak"
+                android:textColor="@color/darkBlue"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/isiCiriL"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:fontFamily="@font/poppinsregular"
+                android:justificationMode="inter_word"
+                android:text="●	Daya tahan tubuh  anak melemah sehingga mudah terinfeksi penyakit"
+                android:textColor="@color/darkBlue"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/titlePencegahan"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+
+                android:fontFamily="@font/poppinssemibold"
+                android:includeFontPadding="false"
+                android:text="Cara Pencegahan"
+                android:textColor="@color/darkBlue"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/isiPencegahan"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppinsregular"
+                android:justificationMode="inter_word"
+                android:text="\tTentu stunting dapat dicegah. Berikut beberapa tips mencegah stunting:"
+                android:textColor="@color/darkBlue"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/isiPencegahanA"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:fontFamily="@font/poppinsregular"
+                android:justificationMode="inter_word"
+                android:text="\t1. Saat Masa Kehamilan, Disarankan untuk rutin memeriksakan kondisi kehamilan ke dokter. Perlu juga memenuhi asupan nutrisi yang baik selama kehamilan. Dengan makanan sehat dan juga asupan mineral seperti zat besi, asam folat, dan yodium harus tercukupi."
+                android:textColor="@color/darkBlue"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/isiPencegahanB"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:fontFamily="@font/poppinsregular"
+                android:justificationMode="inter_word"
+                android:text="\t2. Pada Saat Anak Berusia Dibawah 5 Tahun: "
+                android:textColor="@color/darkBlue"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/isiPencegahanB1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:fontFamily="@font/poppinsregular"
+                android:justificationMode="inter_word"
+                android:text="a. Terapkan Inisiasi Menyusui Dini (IMD). \n\tSesaat setelah bayi lahir, segera lakukan IMD agar berhasil menjalankan ASI Eksklusif. Setelah itu, lakukan pemeriksaan ke dokter atau ke Posyandu dan Puskesmas secara berkala untuk memantau pertumbuhan dan perkembangan anak."
+                android:textColor="@color/darkBlue"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/isiPencegahanB2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:fontFamily="@font/poppinsregular"
+                android:justificationMode="inter_word"
+                android:text="b. Imunisasi. \n\tPerhatikan jadwal imunisasi rutin yang diterapkan oleh Pemerintah agar anak terlindungi dari berbagai macam penyakit."
+                android:textColor="@color/darkBlue"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/isiPencegahanB3"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:fontFamily="@font/poppinsregular"
+                android:justificationMode="inter_word"
+                android:text="c.	ASI Eksklusif. \n\tBerikan ASI eksklusif sampai anak berusia 6 (enam) bulan dan diteruskan dengan MPASI yang sehat dan bergizi."
+                android:textColor="@color/darkBlue"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/isiPencegahanB4"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:fontFamily="@font/poppinsregular"
+                android:justificationMode="inter_word"
+                android:text="d.	Pemantauan tumbuh kembang. \n\tà weight faltering (Weight Faltering) adalah kenaikan berat badan yang tidak cukup, artinya dibawah rata-rata dari kenaikan berat badan minimal setiap bulannya."
+                android:textColor="@color/darkBlue"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/isiPencegahanC"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:fontFamily="@font/poppinsregular"
+                android:justificationMode="inter_word"
+                android:text="\t3. Saat Remaja Lakukan Skrining anemia dan konsumsi tablet tambah darah."
+                android:textColor="@color/darkBlue"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/isiPencegahanD"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:fontFamily="@font/poppinsregular"
+                android:justificationMode="inter_word"
+                android:text="\t4. Gaya Hidup Bersih dan Sehat."
+                android:textColor="@color/darkBlue"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/isiPencegahanD1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:fontFamily="@font/poppinsregular"
+                android:justificationMode="inter_word"
+                android:text="\tIbu yang biasanya sebagai mengasuh memiliki peran penting dalam menjaga sanitasi sehari-hari, terutama saat merawat anak. Misalnya, mencuci tangan sebelum dan setelah memberi makan anak adalah langkah penting untuk mencegah penularan kuman dan infeksi. Selain itu, memastikan bahwa lingkungan sekitar anak, termasuk peralatan makan dan mainan, tetap bersih dan steril juga menjadi faktor kunci dalam mencegah stunting. \n\tSelain ibu, seluruh anggota keluarga juga harus turut serta dalam menjaga kebersihan dan sanitasi. Air bersih adalah kebutuhan dasar yang harus dipastikan tersedia secara cukup dan bersih di rumah. Menggunakan air bersih untuk minum dan memasak sangat penting untuk mencegah penyakit yang dapat mempengaruhi pertumbuhan dan perkembangan anak. Selain itu, menjaga kebersihan lingkungan sekitar, seperti menjaga kebersihan toilet dan membuang sampah dengan benar, akan membantu mencegah kontaminasi air dan tanah yang dapat menyebabkan penyakit seperti diare, yang dapat menghambat pertumbuhan anak."
                 android:textColor="@color/darkBlue"
                 android:textSize="12sp" />
 

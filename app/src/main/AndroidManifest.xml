@@ -22,6 +22,9 @@
         android:theme="@style/Theme.SKIDOTrack"
         tools:targetApi="34">
         <activity
+            android:name=".activities.EditHubActivity"
+            android:exported="false" />
+        <activity
             android:name=".activities.AddRecipeActivity"
             android:exported="false" />
         <activity

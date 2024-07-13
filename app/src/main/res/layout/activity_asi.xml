@@ -138,7 +138,220 @@
                 android:textColor="@color/darkBlue"
                 android:textSize="12sp" />
 
+            <TextView
+                android:id="@+id/titleAlasan"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppinssemibold"
+                android:includeFontPadding="false"
+                android:text="Mengapa Ibu Tidak Memberikan ASI Eksklusif Pada Bayi?"
+                android:textColor="@color/darkBlue"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/isiAlasan"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppinsregular"
+                android:justificationMode="inter_word"
+                android:text="\tAlasan mengapa tidak memberikan ASI eksklusif kepada anak sangat beragam. Pertama ASI yang keluar saat menyusui tidak banyak sehingga kurang mencukupi kebutuhan bayi dan balita. Kedua sesaat setelah melahirkan hingga 3 atau 5 hari setelahnya ASI tidak keluar sehingga harus memberikan makanan tambahan lebih dini seperti dengan memberi madu, susu formula, atau pisang. Ketiga bayi rewel menurut penilaian ibu,  anak tidak cukup kenyang hanya dengan ASI sehingga perlu tambahan makanan. Keempat ibu memiliki aktifitas yang padat seperti bekerja atau sekolah sehingga pengasuhan diberikan kepada nenek. Kelima yaitu adanya faktor budaya yang menyatakan bahwa pemberian makanan tambahan sudah dilakukan secara turun temurun sejak nenek moyang dan tidak pernah ada masalah."
+                android:textColor="@color/darkBlue"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/titleFaktor"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppinssemibold"
+                android:includeFontPadding="false"
+                android:text="Pentingnya ASI Eksklusif"
+                android:textColor="@color/darkBlue"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/isiFaktor"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppinsregular"
+                android:justificationMode="inter_word"
+                android:text="\tASI eksklusif merupakan faktor protektor penting yang dapat menurunkan risiko terjadinya stunting. Namun, seringkali ibu mengalami kesulitan dalam memberikan ASI eksklusif kepada bayi mereka. Beberapa ibu mungkin menghadapi tantangan seperti masalah produksi ASI yang kurang, sulitnya menemukan waktu dan tempat yang tepat untuk menyusui, atau masalah kesehatan yang memengaruhi kemampuan ibu untuk menyusui. Dalam situasi seperti ini, penting bagi ibu untuk mencari bantuan dan dukungan dari tenaga medis, seperti dokter atau bidan, yang dapat memberikan saran dan solusi yang sesuai. Selain itu, peran kader kesehatan dan promotor kesehatan sangatlah penting dalam memberikan edukasi dan dukungan kepada ibu mengenai pentingnya ASI eksklusif serta cara mengatasi kendala-kendala yang mungkin dihadapi. Dengan dukungan yang tepat dari keluarga, tenaga kesehatan, dan masyarakat, diharapkan dapat lebih banyak ibu yang mampu memberikan ASI eksklusif kepada bayi dan balita mereka, sehingga dapat membantu mencegah terjadinya stunting pada anak-anak."
+                android:textColor="@color/darkBlue"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/titleCara"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppinssemibold"
+                android:includeFontPadding="false"
+                android:text="Cara Memperbanyak Produksi ASI"
+                android:textColor="@color/darkBlue"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/isiCara"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppinsregular"
+                android:justificationMode="inter_word"
+                android:text="\tBeberapa cara yang dapat dilakukan untuk memperbanyak dan memperlancar ASI adalah:"
+                android:textColor="@color/darkBlue"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/isiCaraA"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:fontFamily="@font/poppinsregular"
+                android:justificationMode="inter_word"
+                android:text="1. Rutin Memompa ASI\n\tUsai menyusui si kecil, payudara ibu biasanya masih terasa kencang dan keras karena terdapat sisa ASI di dalamnya. Sebaiknya ibu segera mengosongkannya menggunakan pompa ASI dan menyimpannya di dalam lemari pendingin dengan suhu yang pas agar tetap awet untuk jadwal menyusui selanjutnya. Aktivitas ini diketahui dapat memperbanyak ASI karena payudara yang kosong dapat memicu produksi ASI tetap berjalan."
+                android:textColor="@color/darkBlue"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/isiCaraB"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:fontFamily="@font/poppinsregular"
+                android:justificationMode="inter_word"
+                android:text="2. Lebih Sering Menyusui\n\tPada beberapa minggu di awal kelahiran bayi, jadwal pemberian ASI bisanya belum teratur. Meski begitu, ibu dapat memberikan ASI kapan pun bayi membutuhkannya. Ibu disarankan memberi ASI setidaknya 2–3 jam sekali atau 8–12 kali dalam sehari.\n\tSemakin sering ibu memberikan ASI, maka produksinya juga akan bertambah. Hal ini karena menyusui lebih sering dapat meningkatkan pelepasan hormon prolaktin yang bekerja merangsang produksi ASI pada ibu."
+                android:textColor="@color/darkBlue"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/isiCaraC"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:fontFamily="@font/poppinsregular"
+                android:justificationMode="inter_word"
+                android:text="3. Pastikan Lingkungan Sudah Nyaman\n\tSelama masa menyusui, ibu disarankan untuk mengelola perasaan cemas, stres, atau depresi dengan baik. Berbagai masalah psikologis tersebut diketahui dapat memengaruhi produksi ASI. Karenanya, usahakan ibu menciptakan lingkungan tenang dan santai agar tubuh lebih nyaman saat menyusui.\n\tApabila ibu tengah mengalami stres, coba lakukan sejumlah aktivitas atau hobi yang dirasa dapat meningkatkan mood seperti melukis, perawatan ke salon, hingga meditasi. Selain memicu perasaan senang, hal ini juga efektif sebagai cara memperlancar ASI."
+                android:textColor="@color/darkBlue"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/isiCaraD"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:fontFamily="@font/poppinsregular"
+                android:justificationMode="inter_word"
+                android:text="4. Menggunakan Kedua Sisi Payudara\nt\tCara agar ASI melimpah berikutnya adalah dengan membiarkan bayi menyusui secara bergantian di kedua payudara. Biarkan bayi menyusu di payudara sebelah kanan hingga berhenti dengan sendirinya kemudian gantikan dengan payudara sebelah kiri. Rangsangan atau stimulasi pada kedua payudara dapat membantu menambah produksi ASI."
+                android:textColor="@color/darkBlue"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/isiCaraE"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:fontFamily="@font/poppinsregular"
+                android:justificationMode="inter_word"
+                android:text="5. Memperhatikan Perlekatan Bayi\n\tApabila ASI yang keluar selama bayi menyusu tidak terlalu banyak, maka ada kemungkinan perlekatan bayi kurang tepat. Perlekatan (latch on) adalah menempatkan mulut bayi dengan puting susu di posisi yang tepat. Tak hanya memperlancar ASI, latch on yang tepat pun akan meminimalkan munculnya luka atau nyeri pada puting ibu."
+                android:textColor="@color/darkBlue"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/isiCaraF"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:fontFamily="@font/poppinsregular"
+                android:justificationMode="inter_word"
+                android:text="6. Memastikan Nutrisi Ibu Terpenuhi\n\tSalah satu cara memperbanyak ASI berikutnya adalah memastikan kebutuhan nutrisi ibu telah terpenuhi setiap hari. Sejumlah makanan yang disarankan bagi ibu menyusui yaitu asupan yang kaya akan vitamin dan mineral, seperti buah-buahan, sayuran hijau, telur, ikan, ayam, hingga daging. Selain itu, ibu juga harus rutin mengonsumsi air putih kurang lebih dua liter per hari untuk mencegah terjadinya dehidrasi."
+                android:textColor="@color/darkBlue"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/isiCaraG"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:fontFamily="@font/poppinsregular"
+                android:justificationMode="inter_word"
+                android:text="7. Mengonsumsi Makanan Pelancar ASI\n\tIbu juga bisa memenuhi kebutuhan nutrisinya dengan mengonsumsi beberapa makanan pelancar ASI berikut:"
+                android:textColor="@color/darkBlue"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/isiCaraG1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:fontFamily="@font/poppinsregular"
+                android:justificationMode="inter_word"
+                android:text="●	Bawang putih, karena mengandung senyawa galactagogue yang dapat meningkatkan produksi ASI."
+                android:textColor="@color/darkBlue"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/isiCaraG2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:fontFamily="@font/poppinsregular"
+                android:justificationMode="inter_word"
+                android:text="●	Oatmeal, karena memiliki kandungan zat besi yang tinggi, kandungan zat besi diketahui dapat memicu produksi ASI."
+                android:textColor="@color/darkBlue"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/isiCaraG3"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:fontFamily="@font/poppinsregular"
+                android:justificationMode="inter_word"
+                android:text="●	Sayuran, seperti wortel, bayam, brokoli, dan ubi, karena sayuran tersebut mengandung vitamin, zat besi, kalsium, hingga folat yang dapat melengkapi nutrisi dalam ASI."
+                android:textColor="@color/darkBlue"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/isiCaraG4"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:fontFamily="@font/poppinsregular"
+                android:justificationMode="inter_word"
+                android:text="●	Biji wijen, karena mengandung mineral kalsium yang tinggi sehingga bermanfaat memperbanyak ASI dan menunjang pertumbuhan tulang serta gigi bayi."
+                android:textColor="@color/darkBlue"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/isiCaraGG"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:fontFamily="@font/poppinsregular"
+                android:justificationMode="inter_word"
+                android:text="\tMakanan lain yang mengandung protein, seperti kacang, susu almond, telur, dan daging rendah lemak."
+                android:textColor="@color/darkBlue"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/isiCaraH"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:fontFamily="@font/poppinsregular"
+                android:justificationMode="inter_word"
+                android:text="8. Melakukan Pijat Laktasi\n\tPijat laktasi merupakan salah satu ASI booster yang dapat membantu memperbanyak produksi ASI, terutama jika terdapat sumbatan pada payudara. Gerakan pada pijat laktasi dapat merangsang produksi hormon oksitosin yang berperan dalam proses pengeluaran ASI.\n\tPijat laktasi dilakukan dengan memijat bagian payudara secara lembut, kemudian berlanjut ke tengkuk, punggung, bahu, dan pinggang. Pijatan ini dapat membuat otot menjadi rileks serta memperlancar sirkulasi darah dan kerja hormon oksitosin."
+                android:textColor="@color/darkBlue"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/isiCaraI"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:fontFamily="@font/poppinsregular"
+                android:justificationMode="inter_word"
+                android:text="9. Istirahat yang Cukup\n\tUntuk menjaga kestabilan produksi ASI, ibu disarankan untuk beristirahat dengan cukup dan mengurangi kegiatan di luar rumah atau menghindari aktivitas berat agar tidak lelah berlebihan. Habiskanlah lebih banyak waktu bersantai bersama bayi dan hindari kebiasaan kurang baik seperti mengonsumsi minuman beralkohol dan rokok karena berpotensi menyebabkan ASI seret."
+                android:textColor="@color/darkBlue"
+                android:textSize="12sp" />
+
         </LinearLayout>
     </ScrollView>
-
 </RelativeLayout>

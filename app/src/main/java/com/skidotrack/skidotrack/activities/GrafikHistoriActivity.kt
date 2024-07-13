@@ -64,6 +64,7 @@ class GrafikHistoriActivity : AppCompatActivity() {
 
     private fun theme() {
         if (intent.extras?.getString("jkAnak").toString() != "Laki-Laki") {
+            binding.tvDialog.setTextColor(getColor(R.color.darkPink))
             binding.back.setCardBackgroundColor(getColor(R.color.pink))
             binding.main.setBackgroundColor(getColor(R.color.bgCewe))
         }

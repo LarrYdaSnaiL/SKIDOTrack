@@ -27,8 +27,8 @@
             <InsightsFilterSettings>
               <option name="connection">
                 <ConnectionSetting>
-                  <option name="appId" value="com.susaidsekuad.skidotrack" />
-                  <option name="mobileSdkAppId" value="1:743518516680:android:59a9649bf4fdf9e5d67cfd" />
+                  <option name="appId" value="com.skidotrack.skidotrack" />
+                  <option name="mobileSdkAppId" value="1:743518516680:android:ebaf6de497975e01d67cfd" />
                   <option name="projectId" value="skidotracck" />
                   <option name="projectNumber" value="743518516680" />
                 </ConnectionSetting>

@@ -57,6 +57,17 @@ class IpActivity : AppCompatActivity() {
 
             binding.titleIp.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
             binding.isiIp.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
+
+            binding.titleGizi.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
+
+            binding.subGizi1.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
+            binding.isiGizi1.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
+
+            binding.subGizi2.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
+            binding.isiGizi2.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
+
+            binding.subGizi3.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
+            binding.isiGizi3.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
         }
     }
 

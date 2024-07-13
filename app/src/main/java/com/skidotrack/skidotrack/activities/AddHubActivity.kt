@@ -71,7 +71,7 @@ class AddHubActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
-            if (inputItems.any { it.kandungan.isEmpty() || it.nilai.isEmpty() }) {
+            if (inputItems.any { it.kandungan.isEmpty() || it.jumlah.isEmpty() }) {
                 Toast.makeText(
                     this,
                     "Mohon isi semua kandungan dan nilai terlebih dahulu!",
@@ -105,7 +105,7 @@ class AddHubActivity : AppCompatActivity() {
                                         val nutrisiMap = hashMapOf(
                                             "id" to index,
                                             "kandungan" to inputMenu.kandungan,
-                                            "jumlah" to inputMenu.nilai
+                                            "jumlah" to inputMenu.jumlah
                                         )
                                         db.collection("HUB")
                                             .document(binding.namaBahan.text.toString())
@@ -135,4 +135,5 @@ class AddHubActivity : AppCompatActivity() {
                 value = true
             }
         }
+
 }

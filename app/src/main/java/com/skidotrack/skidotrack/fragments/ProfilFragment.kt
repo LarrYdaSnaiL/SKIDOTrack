@@ -37,10 +37,15 @@ class ProfilFragment : Fragment() {
         binding = FragmentProfilBinding.inflate(inflater, container, false)
         theme()
 
-        if(requireActivity().intent.getStringExtra("isUser").toString() == "false") {
-            binding.recyclerView.visibility = View.GONE
-            binding.tvAnak.visibility = View.GONE
-        }
+        Firebase.firestore.collection("Users")
+            .document(FirebaseAuth.getInstance().currentUser!!.uid)
+            .get()
+            .addOnSuccessListener {
+                if (!it.getBoolean("isUser").toString().toBoolean()) {
+                    binding.recyclerView.visibility = View.GONE
+                    binding.tvAnak.visibility = View.GONE
+                }
+            }
 
         binding.recyclerView.layoutManager =
             LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)

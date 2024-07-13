@@ -7,6 +7,7 @@ import com.jakewharton.threetenabp.AndroidThreeTen
 import java.text.SimpleDateFormat
 import java.time.LocalDate
 import java.time.Period
+import java.time.temporal.ChronoUnit
 import java.util.Calendar
 import java.util.Locale
 
@@ -44,6 +45,18 @@ fun totalMonths(birthDate: String): Int {
     val yearsInMonths = period.years * 12
     val months = period.months
     return yearsInMonths + months
+}
+
+@RequiresApi(Build.VERSION_CODES.O)
+fun totalDays(birthDate: String, dateInserted: String): Long {
+    val parts = birthDate.split("/")
+    val parsedBirthDate = LocalDate.of(parts[2].toInt(), parts[1].toInt(), parts[0].toInt())
+
+    val partsInserted = dateInserted.split("-")
+    val parsedInsertedDate =
+        LocalDate.of(partsInserted[2].toInt(), partsInserted[1].toInt(), partsInserted[0].toInt())
+
+    return ChronoUnit.DAYS.between(parsedBirthDate, parsedInsertedDate)
 }
 
 @RequiresApi(Build.VERSION_CODES.O)
@@ -87,6 +100,23 @@ fun totalMonths24(birthDate: String, context: Context): Int {
     val yearsInMonths = period.years * 12
     val months = period.months
     return yearsInMonths + months
+}
+
+fun totalDays24(birthDate: String, dateInserted: String, context: Context): Long {
+    AndroidThreeTen.init(context)
+    val parts = birthDate.split("/")
+    val parsedBirthDate =
+        org.threeten.bp.LocalDate.of(parts[2].toInt(), parts[1].toInt(), parts[0].toInt())
+
+    val partsInserted = dateInserted.split("-")
+    val parsedInsertedDate =
+        org.threeten.bp.LocalDate.of(
+            partsInserted[2].toInt(),
+            partsInserted[1].toInt(),
+            partsInserted[0].toInt()
+        )
+
+    return org.threeten.bp.temporal.ChronoUnit.DAYS.between(parsedBirthDate, parsedInsertedDate)
 }
 
 fun insertedMonths24(birthDate: String, insertDateString: String, context: Context): Int {
