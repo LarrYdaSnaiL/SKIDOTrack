@@ -1,7 +1,3 @@
-import com.android.build.api.variant.BuildConfigField
-import com.android.build.gradle.internal.generators.BuildConfigData
-import java.util.Properties
-
 plugins {
     alias(libs.plugins.androidApplication)
     alias(libs.plugins.jetbrainsKotlinAndroid)
@@ -9,25 +5,12 @@ plugins {
 }
 
 android {
-    val properties = Properties()
-    properties.load(project.rootProject.file("local.properties").inputStream())
-
     signingConfigs {
         create("release") {
-            storeFile =
-                file(
-                    BuildConfigField(
-                        "String",
-                        "storeFile",
-                        "\"${properties["storeFile"]}\""
-                    ).value
-                )
-            storePassword =
-                BuildConfigField("String", "storeFile", "\"${properties["storePassword"]}\"").value
-            keyAlias =
-                BuildConfigField("String", "storeFile", "\"${properties["keyAlias"]}\"").value
-            keyPassword =
-                BuildConfigField("String", "storeFile", "\"${properties["keyPassword"]}\"").value
+            storeFile = file("C\\:\\\\Users\\\\rafif\\\\StudioProjects\\\\SKIDOTrack\\\\app\\\\release.SusaidSekuad.jks")
+            storePassword = "susaidsekuad24"
+            keyAlias = "SusaidSekuad"
+            keyPassword = "susaidsekuad24"
         }
     }
     namespace = "com.skidotrack.skidotrack"
@@ -37,8 +20,8 @@ android {
         applicationId = "com.skidotrack.skidotrack"
         minSdk = 24
         targetSdk = 34
-        versionCode = 2
-        versionName = "1.1.0-alpha"
+        versionCode = 6
+        versionName = "2.1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {

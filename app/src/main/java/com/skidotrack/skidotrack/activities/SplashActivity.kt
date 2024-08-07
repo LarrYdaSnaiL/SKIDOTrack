@@ -41,7 +41,7 @@ class SplashActivity : AppCompatActivity() {
         }
 
         vid.setOnCompletionListener {
-            checkCurrentUser()
+            checkForAppUpdates()
         }
     }
 
@@ -90,9 +90,11 @@ class SplashActivity : AppCompatActivity() {
         appUpdateManager = AppUpdateManagerFactory.create(applicationContext)
         val appUpdateInfoTask = appUpdateManager.appUpdateInfo
         appUpdateInfoTask.addOnSuccessListener { info ->
+            Log.d("MyActivity", "Update info retrieved successfully")
             if (info.updateAvailability() == UpdateAvailability.UPDATE_AVAILABLE &&
                 info.isUpdateTypeAllowed(AppUpdateType.IMMEDIATE)
             ) {
+                Log.d("MyActivity", "Update available and allowed")
                 appUpdateManager.startUpdateFlowForResult(
                     info,
                     activityResultLauncher,
@@ -102,13 +104,21 @@ class SplashActivity : AppCompatActivity() {
                 Log.v("MyActivity", "No Update Available!")
                 checkCurrentUser()
             }
+        }.addOnFailureListener { exception ->
+            if (exception.message?.contains("Install Error(-10)") == true) {
+                Log.e("MyActivity", "Failed to check for updates: ${exception.message}")
+                Toast.makeText(this, "Aplikasi tidak Diinstal dari PlayStore.", Toast.LENGTH_LONG)
+                    .show()
+            } else {
+                Log.e("MyActivity", "Failed to check for updates: ${exception.message}")
+            }
+            checkCurrentUser()
         }
     }
 
     private val activityResultLauncher =
         registerForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { result ->
-            val resultCode = result.resultCode
-            when (resultCode) {
+            when (val resultCode = result.resultCode) {
                 Activity.RESULT_OK -> {
                     Log.v("MyActivity", "Update flow completed!")
                     checkCurrentUser()

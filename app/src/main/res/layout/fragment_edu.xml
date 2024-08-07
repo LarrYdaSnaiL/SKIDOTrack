@@ -30,8 +30,9 @@
                 android:layout_height="0dp"
                 android:layout_gravity="center"
                 android:layout_weight="4"
+                android:adjustViewBounds="true"
                 android:scaleType="centerCrop"
-                android:src="@drawable/edu_malnutrisi"
+                android:src="@drawable/logo_stunting"
                 app:shapeAppearanceOverlay="@style/roundCorner" />
 
             <LinearLayout
@@ -80,8 +81,9 @@
                 android:layout_height="0dp"
                 android:layout_gravity="center"
                 android:layout_weight="4"
+                android:adjustViewBounds="true"
                 android:scaleType="centerCrop"
-                android:src="@drawable/edu_asi_eksklusif"
+                android:src="@drawable/logo_asi"
                 app:shapeAppearanceOverlay="@style/roundCorner" />
 
             <LinearLayout
@@ -130,8 +132,9 @@
                 android:layout_height="0dp"
                 android:layout_gravity="center"
                 android:layout_weight="4"
+                android:adjustViewBounds="true"
                 android:scaleType="centerCrop"
-                android:src="@drawable/edu_isipiringku"
+                android:src="@drawable/logo_mpasi"
                 app:shapeAppearanceOverlay="@style/roundCorner" />
 
             <LinearLayout
@@ -180,8 +183,9 @@
                 android:layout_height="0dp"
                 android:layout_gravity="center"
                 android:layout_weight="4"
+                android:adjustViewBounds="true"
                 android:scaleType="centerCrop"
-                android:src="@drawable/edu_hub"
+                android:src="@drawable/logo_hub"
                 app:shapeAppearanceOverlay="@style/roundCorner" />
 
             <LinearLayout

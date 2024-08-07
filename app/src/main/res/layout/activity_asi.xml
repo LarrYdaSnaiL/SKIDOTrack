@@ -73,7 +73,7 @@
                 android:layout_height="200dp">
 
                 <WebView
-                    android:id="@+id/web1"
+                    android:id="@+id/webAsi"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent" />
 
@@ -84,7 +84,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/poppinsextra"
-                android:text="Sumber Youtube: Dunia Gizi"
+                android:text="Sumber Youtube: Idang Rasyida"
                 android:textColor="@color/darkBlue"
                 android:textSize="10sp" />
 
@@ -92,19 +92,20 @@
                 android:id="@+id/isiAsi"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginBottom="5dp"
                 android:fontFamily="@font/poppinsregular"
                 android:justificationMode="inter_word"
-                android:text="\tASI eksklusif adalah pemberian ASI atau air susu ibu untuk bayi sejak baru lahir hingga berumur 6 bulan tanpa digantikan oleh minuman serta makanan lain. \n\tStunting berkaitan dengan ketidakadaan ASI. Anak yang tidak mendapatkan ASI proporsi perawakan pendek lebih besar dibandingkan dengan yang mendapatkan ASI. Hasil riset menunjukkan bahwa balita yang tidak mendapatkan inisiasi menyusui dini 1,3 kali lebih besar kemungkinannya mengalami stunting, artinya inisiasi dini untuk menyusui terutama ASI eksklusif merupakan bentuk dari pelayanan kesehatan ibu dan pemberian nutrisi sedini mungkin dapat mengurangi resiko terjadinya stunting pada balita. Selain itu beberapa hasil penelitian menunjukkan balita yang mendapatkan ASI Eksklusif berisiko 9,3 kali lebih rendah untuk mengalami stunting dibandingkan dengan balita yang tidak mendapatkan ASI Eksklusif. Kondisi stunting terjadi pada anak yang tidak diberikan ASI eksklusif dan mendapatkan makanan pendamping serta susu formula terlalu dini, mereka lebih mudah terkena penyakit infeksi seperti diare dan penyakit pernapasan."
+                android:text="\tASI eksklusif adalah pemberian ASI atau air susu ibu untuk bayi sejak baru lahir hingga berumur 6 bulan tanpa digantikan oleh minuman serta makanan lain. ASI eksklusif didefinisikan sebagai pemberian ASI tanpa suplementasi makanan maupun minuman lain kecuali obat."
                 android:textColor="@color/darkBlue"
                 android:textSize="12sp" />
 
             <TextView
-                android:id="@+id/titleManfaat"
+                android:id="@+id/titleKandungan"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/poppinssemibold"
                 android:includeFontPadding="false"
-                android:text="Apa Manfaat ASI Eksklusif?"
+                android:text="Kandungan ASI"
                 android:textColor="@color/darkBlue"
                 android:textSize="12sp" />
 
@@ -113,244 +114,154 @@
                 android:layout_height="200dp">
 
                 <WebView
-                    android:id="@+id/web2"
+                    android:id="@+id/webKandungan"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent" />
 
             </RelativeLayout>
 
             <TextView
-                android:id="@+id/sourceManfaat"
+                android:id="@+id/sourceKandungan"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/poppinsextra"
-                android:text="Sumber Youtube: PROMKESJATIM TV"
+                android:text="Sumber Youtube: Neuron"
                 android:textColor="@color/darkBlue"
                 android:textSize="10sp" />
+
+            <TextView
+                android:id="@+id/isiKandungan"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="5dp"
+                android:fontFamily="@font/poppinsregular"
+                android:justificationMode="inter_word"
+                android:text="\tASI Berubah untuk Memenuhi Kebutuhan Bayi Anda yang Sedang Tumbuh. Berikut beberapa Kompoisisinya:\n\t⦁ Air\n\t⦁ Protein\n\t⦁ Karbohidrat/Laktosa\n\t⦁ Antibodi\n\t⦁ Vitamin &amp; Mineral\n\t⦁ Human Milk Oligosaccharides (HMO)\n\t⦁ ~800 Jenis Bakteri\n\t⦁ Sel-Sel Imun Lainnya\n\n Sumber: Family &amp; Co. Nutrision. The Composition of Breast Milk Over Time"
+                android:textColor="@color/darkBlue"
+                android:textSize="12sp" />
+
+            <ImageView
+                android:id="@+id/komposisiAsi"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="5dp"
+                android:adjustViewBounds="true"
+                android:src="@drawable/edu_komposisi_asi" />
+
+            <TextView
+                android:id="@+id/titleManfaat"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppinssemibold"
+                android:text="Apa Manfaat ASI Eksklusif?"
+                android:textColor="@color/darkBlue"
+                android:textSize="12sp" />
 
             <TextView
                 android:id="@+id/isiManfaat"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/poppinsregular"
-                android:justificationMode="inter_word"
-                android:text="\tASI eksklusif memiliki manfaat besar bagi bayi, yaitu dalam memberikan perlindungan terhadap berbagai penyakit yang dapat mengancam kesehatan bayi, selain itu ASI juga berperan penting dalam membantu perkembangan otak dan fisiknya. Nutrisi dan antibodi yang terkandung dalam ASI memperkuat sistem kekebalan tubuh bayi dan mendukung pembentukan struktur otak serta proses kognitif yang penting bagi perkembangannya ke depannya. Dengan memberikan ASI eksklusif pada bayi selama enam bulan pertama kehidupannya, ibu memberikan kontribusi besar dalam memastikan kesehatan dan perkembangan yang optimal bagi sang buah hati."
+                android:text="⦁	Menyusui Bayi Bermanfaat untuk Pemulihan Rahim, Kesehatan Payudara, dan Selain itu, ASI adalah Gizi Terbaik bagi Bayi\n⦁ Air Susu Ibu Memberikan Nutrisi Ideal untuk Bayi. ASI Lebih Mudah Dicerna daripada Susu Formula\n⦁ ASI Mengandung Kolostrum yang Kaya Antibodi, Sehingga untuk Proteksi Lokal pada Permukaan Saluran Cerna\n⦁ Membantu Ikatan Batin Ibu dengan Bayo\n⦁ Meningkatkan Kecerdasan Anak. ASI Eksklusif Selama 6 Bulan Akan Menjamin Tercapainya Pengembangan Potensi Kecerdasan Anak Secara Optimal. Hal ini Karena ASI Mengandung Nutrien Khusus yang Diperlukan Otak.\n⦁ Bayi yang Diberi ASI Lebih Berpotensi Mendapatkan Berat Badan Ideal\n⦁ Menyusui dapat Mencegah Sudden Infant Death Syndrome (SIDS), Dapat Menurunkan Risiko Diabetes, Obesitas, dan Kanker Tertentu\n\n Sumber: Kementerian Kesehatan Republik Indonesia. (n.d.). ASI Eksklusif"
                 android:textColor="@color/darkBlue"
                 android:textSize="12sp" />
 
             <TextView
-                android:id="@+id/titleAlasan"
+                android:id="@+id/titlePosisi"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/poppinssemibold"
-                android:includeFontPadding="false"
-                android:text="Mengapa Ibu Tidak Memberikan ASI Eksklusif Pada Bayi?"
+                android:text="Posisi Menyusui yang Benar"
                 android:textColor="@color/darkBlue"
                 android:textSize="12sp" />
 
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="200dp">
+
+                <WebView
+                    android:id="@+id/webPosisi"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+
+            </RelativeLayout>
+
             <TextView
-                android:id="@+id/isiAlasan"
+                android:id="@+id/sourcePosisi"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppinsextra"
+                android:text="Sumber Youtube: KlikDokter"
+                android:textColor="@color/darkBlue"
+                android:textSize="10sp" />
+
+            <TextView
+                android:id="@+id/isiPosisi"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/poppinsregular"
-                android:justificationMode="inter_word"
-                android:text="\tAlasan mengapa tidak memberikan ASI eksklusif kepada anak sangat beragam. Pertama ASI yang keluar saat menyusui tidak banyak sehingga kurang mencukupi kebutuhan bayi dan balita. Kedua sesaat setelah melahirkan hingga 3 atau 5 hari setelahnya ASI tidak keluar sehingga harus memberikan makanan tambahan lebih dini seperti dengan memberi madu, susu formula, atau pisang. Ketiga bayi rewel menurut penilaian ibu,  anak tidak cukup kenyang hanya dengan ASI sehingga perlu tambahan makanan. Keempat ibu memiliki aktifitas yang padat seperti bekerja atau sekolah sehingga pengasuhan diberikan kepada nenek. Kelima yaitu adanya faktor budaya yang menyatakan bahwa pemberian makanan tambahan sudah dilakukan secara turun temurun sejak nenek moyang dan tidak pernah ada masalah."
+                android:text="⦁	Posisi\n\t⦁ Kepala dan Badan Bayi Membentuk Garis Lurus\n\t⦁ Wajah Bayi Menghadap Payudara, Hidung Berhadapan dengan Puting Susu\n\t⦁ Badan Bayi Dekat ke Tubuh Ibu\n\t⦁ Ibu Menggendong/Mendekap Badan Bayi secara Utuh\n⦁ Pelekatan\n\t⦁ Bayi Dekat dengan Payudara dengan Mulut Terbuka Lebar\n\t⦁ Dagu Bayi menyentuh Payudara\n\t⦁ Bagian Areola di atas Lebih Banyak Terlihat Dibanding di bawah Mulut Bayi\n\t⦁ Bibir Bawah Bayi Memutar Keluar (Dower)"
                 android:textColor="@color/darkBlue"
                 android:textSize="12sp" />
 
+            <ImageView
+                android:id="@+id/posisiMenyusui1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="5dp"
+                android:adjustViewBounds="true"
+                android:src="@drawable/edu_posisi_menyusui" />
+
             <TextView
-                android:id="@+id/titleFaktor"
+                android:id="@+id/isiPosisi2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppinsregular"
+                android:text="Posisi Menyusui Bayi Kembar: "
+                android:textColor="@color/darkBlue"
+                android:textSize="12sp" />
+
+            <ImageView
+                android:id="@+id/posisiMenyusui2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="5dp"
+                android:adjustViewBounds="true"
+                android:src="@drawable/edu_posisi_menyusui2" />
+
+            <TextView
+                android:id="@+id/titleMemerah"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/poppinssemibold"
-                android:includeFontPadding="false"
-                android:text="Pentingnya ASI Eksklusif"
+                android:text="Cara Memerah dan Menyimpan ASI"
                 android:textColor="@color/darkBlue"
                 android:textSize="12sp" />
 
-            <TextView
-                android:id="@+id/isiFaktor"
-                android:layout_width="wrap_content"
+            <ImageView
+                android:id="@+id/memerahAsi"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/poppinsregular"
-                android:justificationMode="inter_word"
-                android:text="\tASI eksklusif merupakan faktor protektor penting yang dapat menurunkan risiko terjadinya stunting. Namun, seringkali ibu mengalami kesulitan dalam memberikan ASI eksklusif kepada bayi mereka. Beberapa ibu mungkin menghadapi tantangan seperti masalah produksi ASI yang kurang, sulitnya menemukan waktu dan tempat yang tepat untuk menyusui, atau masalah kesehatan yang memengaruhi kemampuan ibu untuk menyusui. Dalam situasi seperti ini, penting bagi ibu untuk mencari bantuan dan dukungan dari tenaga medis, seperti dokter atau bidan, yang dapat memberikan saran dan solusi yang sesuai. Selain itu, peran kader kesehatan dan promotor kesehatan sangatlah penting dalam memberikan edukasi dan dukungan kepada ibu mengenai pentingnya ASI eksklusif serta cara mengatasi kendala-kendala yang mungkin dihadapi. Dengan dukungan yang tepat dari keluarga, tenaga kesehatan, dan masyarakat, diharapkan dapat lebih banyak ibu yang mampu memberikan ASI eksklusif kepada bayi dan balita mereka, sehingga dapat membantu mencegah terjadinya stunting pada anak-anak."
-                android:textColor="@color/darkBlue"
-                android:textSize="12sp" />
+                android:layout_marginBottom="5dp"
+                android:adjustViewBounds="true"
+                android:src="@drawable/edu_cara_memerah" />
 
             <TextView
-                android:id="@+id/titleCara"
+                android:id="@+id/titleMenyimpan"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/poppinssemibold"
-                android:includeFontPadding="false"
-                android:text="Cara Memperbanyak Produksi ASI"
+                android:text="Penyimpanan ASI Perah (ASIP)"
                 android:textColor="@color/darkBlue"
                 android:textSize="12sp" />
 
-            <TextView
-                android:id="@+id/isiCara"
-                android:layout_width="wrap_content"
+            <ImageView
+                android:id="@+id/menyimpanAsi"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/poppinsregular"
-                android:justificationMode="inter_word"
-                android:text="\tBeberapa cara yang dapat dilakukan untuk memperbanyak dan memperlancar ASI adalah:"
-                android:textColor="@color/darkBlue"
-                android:textSize="12sp" />
-
-            <TextView
-                android:id="@+id/isiCaraA"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="10dp"
-                android:fontFamily="@font/poppinsregular"
-                android:justificationMode="inter_word"
-                android:text="1. Rutin Memompa ASI\n\tUsai menyusui si kecil, payudara ibu biasanya masih terasa kencang dan keras karena terdapat sisa ASI di dalamnya. Sebaiknya ibu segera mengosongkannya menggunakan pompa ASI dan menyimpannya di dalam lemari pendingin dengan suhu yang pas agar tetap awet untuk jadwal menyusui selanjutnya. Aktivitas ini diketahui dapat memperbanyak ASI karena payudara yang kosong dapat memicu produksi ASI tetap berjalan."
-                android:textColor="@color/darkBlue"
-                android:textSize="12sp" />
-
-            <TextView
-                android:id="@+id/isiCaraB"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="10dp"
-                android:fontFamily="@font/poppinsregular"
-                android:justificationMode="inter_word"
-                android:text="2. Lebih Sering Menyusui\n\tPada beberapa minggu di awal kelahiran bayi, jadwal pemberian ASI bisanya belum teratur. Meski begitu, ibu dapat memberikan ASI kapan pun bayi membutuhkannya. Ibu disarankan memberi ASI setidaknya 2–3 jam sekali atau 8–12 kali dalam sehari.\n\tSemakin sering ibu memberikan ASI, maka produksinya juga akan bertambah. Hal ini karena menyusui lebih sering dapat meningkatkan pelepasan hormon prolaktin yang bekerja merangsang produksi ASI pada ibu."
-                android:textColor="@color/darkBlue"
-                android:textSize="12sp" />
-
-            <TextView
-                android:id="@+id/isiCaraC"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="10dp"
-                android:fontFamily="@font/poppinsregular"
-                android:justificationMode="inter_word"
-                android:text="3. Pastikan Lingkungan Sudah Nyaman\n\tSelama masa menyusui, ibu disarankan untuk mengelola perasaan cemas, stres, atau depresi dengan baik. Berbagai masalah psikologis tersebut diketahui dapat memengaruhi produksi ASI. Karenanya, usahakan ibu menciptakan lingkungan tenang dan santai agar tubuh lebih nyaman saat menyusui.\n\tApabila ibu tengah mengalami stres, coba lakukan sejumlah aktivitas atau hobi yang dirasa dapat meningkatkan mood seperti melukis, perawatan ke salon, hingga meditasi. Selain memicu perasaan senang, hal ini juga efektif sebagai cara memperlancar ASI."
-                android:textColor="@color/darkBlue"
-                android:textSize="12sp" />
-
-            <TextView
-                android:id="@+id/isiCaraD"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="10dp"
-                android:fontFamily="@font/poppinsregular"
-                android:justificationMode="inter_word"
-                android:text="4. Menggunakan Kedua Sisi Payudara\nt\tCara agar ASI melimpah berikutnya adalah dengan membiarkan bayi menyusui secara bergantian di kedua payudara. Biarkan bayi menyusu di payudara sebelah kanan hingga berhenti dengan sendirinya kemudian gantikan dengan payudara sebelah kiri. Rangsangan atau stimulasi pada kedua payudara dapat membantu menambah produksi ASI."
-                android:textColor="@color/darkBlue"
-                android:textSize="12sp" />
-
-            <TextView
-                android:id="@+id/isiCaraE"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="10dp"
-                android:fontFamily="@font/poppinsregular"
-                android:justificationMode="inter_word"
-                android:text="5. Memperhatikan Perlekatan Bayi\n\tApabila ASI yang keluar selama bayi menyusu tidak terlalu banyak, maka ada kemungkinan perlekatan bayi kurang tepat. Perlekatan (latch on) adalah menempatkan mulut bayi dengan puting susu di posisi yang tepat. Tak hanya memperlancar ASI, latch on yang tepat pun akan meminimalkan munculnya luka atau nyeri pada puting ibu."
-                android:textColor="@color/darkBlue"
-                android:textSize="12sp" />
-
-            <TextView
-                android:id="@+id/isiCaraF"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="10dp"
-                android:fontFamily="@font/poppinsregular"
-                android:justificationMode="inter_word"
-                android:text="6. Memastikan Nutrisi Ibu Terpenuhi\n\tSalah satu cara memperbanyak ASI berikutnya adalah memastikan kebutuhan nutrisi ibu telah terpenuhi setiap hari. Sejumlah makanan yang disarankan bagi ibu menyusui yaitu asupan yang kaya akan vitamin dan mineral, seperti buah-buahan, sayuran hijau, telur, ikan, ayam, hingga daging. Selain itu, ibu juga harus rutin mengonsumsi air putih kurang lebih dua liter per hari untuk mencegah terjadinya dehidrasi."
-                android:textColor="@color/darkBlue"
-                android:textSize="12sp" />
-
-            <TextView
-                android:id="@+id/isiCaraG"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="10dp"
-                android:fontFamily="@font/poppinsregular"
-                android:justificationMode="inter_word"
-                android:text="7. Mengonsumsi Makanan Pelancar ASI\n\tIbu juga bisa memenuhi kebutuhan nutrisinya dengan mengonsumsi beberapa makanan pelancar ASI berikut:"
-                android:textColor="@color/darkBlue"
-                android:textSize="12sp" />
-
-            <TextView
-                android:id="@+id/isiCaraG1"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="20dp"
-                android:fontFamily="@font/poppinsregular"
-                android:justificationMode="inter_word"
-                android:text="●	Bawang putih, karena mengandung senyawa galactagogue yang dapat meningkatkan produksi ASI."
-                android:textColor="@color/darkBlue"
-                android:textSize="12sp" />
-
-            <TextView
-                android:id="@+id/isiCaraG2"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="20dp"
-                android:fontFamily="@font/poppinsregular"
-                android:justificationMode="inter_word"
-                android:text="●	Oatmeal, karena memiliki kandungan zat besi yang tinggi, kandungan zat besi diketahui dapat memicu produksi ASI."
-                android:textColor="@color/darkBlue"
-                android:textSize="12sp" />
-
-            <TextView
-                android:id="@+id/isiCaraG3"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="20dp"
-                android:fontFamily="@font/poppinsregular"
-                android:justificationMode="inter_word"
-                android:text="●	Sayuran, seperti wortel, bayam, brokoli, dan ubi, karena sayuran tersebut mengandung vitamin, zat besi, kalsium, hingga folat yang dapat melengkapi nutrisi dalam ASI."
-                android:textColor="@color/darkBlue"
-                android:textSize="12sp" />
-
-            <TextView
-                android:id="@+id/isiCaraG4"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="20dp"
-                android:fontFamily="@font/poppinsregular"
-                android:justificationMode="inter_word"
-                android:text="●	Biji wijen, karena mengandung mineral kalsium yang tinggi sehingga bermanfaat memperbanyak ASI dan menunjang pertumbuhan tulang serta gigi bayi."
-                android:textColor="@color/darkBlue"
-                android:textSize="12sp" />
-
-            <TextView
-                android:id="@+id/isiCaraGG"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="10dp"
-                android:fontFamily="@font/poppinsregular"
-                android:justificationMode="inter_word"
-                android:text="\tMakanan lain yang mengandung protein, seperti kacang, susu almond, telur, dan daging rendah lemak."
-                android:textColor="@color/darkBlue"
-                android:textSize="12sp" />
-
-            <TextView
-                android:id="@+id/isiCaraH"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="10dp"
-                android:fontFamily="@font/poppinsregular"
-                android:justificationMode="inter_word"
-                android:text="8. Melakukan Pijat Laktasi\n\tPijat laktasi merupakan salah satu ASI booster yang dapat membantu memperbanyak produksi ASI, terutama jika terdapat sumbatan pada payudara. Gerakan pada pijat laktasi dapat merangsang produksi hormon oksitosin yang berperan dalam proses pengeluaran ASI.\n\tPijat laktasi dilakukan dengan memijat bagian payudara secara lembut, kemudian berlanjut ke tengkuk, punggung, bahu, dan pinggang. Pijatan ini dapat membuat otot menjadi rileks serta memperlancar sirkulasi darah dan kerja hormon oksitosin."
-                android:textColor="@color/darkBlue"
-                android:textSize="12sp" />
-
-            <TextView
-                android:id="@+id/isiCaraI"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="10dp"
-                android:fontFamily="@font/poppinsregular"
-                android:justificationMode="inter_word"
-                android:text="9. Istirahat yang Cukup\n\tUntuk menjaga kestabilan produksi ASI, ibu disarankan untuk beristirahat dengan cukup dan mengurangi kegiatan di luar rumah atau menghindari aktivitas berat agar tidak lelah berlebihan. Habiskanlah lebih banyak waktu bersantai bersama bayi dan hindari kebiasaan kurang baik seperti mengonsumsi minuman beralkohol dan rokok karena berpotensi menyebabkan ASI seret."
-                android:textColor="@color/darkBlue"
-                android:textSize="12sp" />
+                android:layout_marginBottom="5dp"
+                android:adjustViewBounds="true"
+                android:src="@drawable/edu_tempat_menyimpan" />
 
         </LinearLayout>
     </ScrollView>

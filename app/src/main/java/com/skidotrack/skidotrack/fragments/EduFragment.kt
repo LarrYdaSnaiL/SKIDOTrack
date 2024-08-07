@@ -10,7 +10,7 @@ import androidx.core.content.ContextCompat
 import com.skidotrack.skidotrack.R
 import com.skidotrack.skidotrack.activities.AsiActivity
 import com.skidotrack.skidotrack.activities.HubActivity
-import com.skidotrack.skidotrack.activities.IpActivity
+import com.skidotrack.skidotrack.activities.MpasiActivity
 import com.skidotrack.skidotrack.activities.StuntingActivity
 import com.skidotrack.skidotrack.databinding.FragmentEduBinding
 
@@ -41,7 +41,7 @@ class EduFragment : Fragment() {
 
         binding.cardIP.setOnClickListener {
             activity?.let {
-                val intent = Intent(it, IpActivity::class.java)
+                val intent = Intent(it, MpasiActivity::class.java)
                 intent.putExtra("jkAnak", requireActivity().intent.extras?.getString("jkAnak"))
                 it.startActivity(intent)
             }

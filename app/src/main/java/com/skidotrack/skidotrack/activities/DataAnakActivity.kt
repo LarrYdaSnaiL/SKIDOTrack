@@ -35,6 +35,7 @@ import com.skidotrack.skidotrack.R
 import com.skidotrack.skidotrack.adapters.DataAnakAdapter
 import com.skidotrack.skidotrack.databinding.ActivityDataAnakBinding
 import com.skidotrack.skidotrack.databinding.DialogDataAnakBinding
+import com.skidotrack.skidotrack.databinding.DialogFotoBinding
 import com.skidotrack.skidotrack.datas.DataAnak
 import com.skidotrack.skidotrack.functions.calculateAge
 import com.skidotrack.skidotrack.functions.calculateAge24
@@ -183,6 +184,24 @@ class DataAnakActivity : AppCompatActivity() {
 
             bind.fotoAnak.setOnClickListener {
                 picker.launch("image/*")
+                bind.lihatFoto.visibility = View.VISIBLE
+            }
+
+            bind.lihatFoto.setOnClickListener {
+                if (!value) {
+                    Toast.makeText(this, "Foto Belum Dipilih!", Toast.LENGTH_SHORT).show()
+                    return@setOnClickListener
+                }
+
+                val builder = android.app.AlertDialog.Builder(this)
+                val inflater = layoutInflater
+                val dialogLayout = inflater.inflate(R.layout.dialog_foto, null)
+                val lihatFoto = DialogFotoBinding.bind(dialogLayout)
+                val dialogFoto = builder.create()
+                dialogFoto.setView(dialogLayout)
+                dialogFoto.show()
+
+                lihatFoto.foto.setImageURI(pUri)
             }
 
             bind.radioGroup.setOnCheckedChangeListener(
@@ -198,6 +217,11 @@ class DataAnakActivity : AppCompatActivity() {
                 val tanggalLahir = bind.tanggalLahir.text.toString()
                 val beratBadan = bind.bb.text.toString()
                 val tinggiBadan = bind.tb.text.toString()
+
+                if (!namaAnak.all { it.isLetter() || it.isWhitespace() }) {
+                    Toast.makeText(this, "Nama Anak Hanya Boleh Mengandung Huruf!", Toast.LENGTH_SHORT).show()
+                    return@setOnClickListener
+                }
 
                 if (namaAnak.isNotEmpty() && jkAnak!!.isNotEmpty() && tanggalLahir.isNotEmpty() && value) {
                     totalAnak.document(namaAnak).get().addOnSuccessListener {

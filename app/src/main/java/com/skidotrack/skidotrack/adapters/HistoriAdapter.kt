@@ -36,7 +36,7 @@ class HistoriAdapter(
 
         if (jkAnak != "Laki-Laki") {
             v.tanggal.setTextColor(getColor(context, R.color.darkPink))
-            v.card.setCardBackgroundColor(getColor(context, R.color.pink))
+            v.card.setCardBackgroundColor(getColor(context, R.color.lightPink))
         }
     }
 

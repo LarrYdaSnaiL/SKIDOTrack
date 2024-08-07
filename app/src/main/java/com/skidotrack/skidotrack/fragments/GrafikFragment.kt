@@ -30,6 +30,7 @@ import com.google.firebase.firestore.firestore
 import com.google.firebase.storage.storage
 import com.skidotrack.skidotrack.R
 import com.skidotrack.skidotrack.activities.GrafikHistoriActivity
+import com.skidotrack.skidotrack.databinding.DialogFotoBinding
 import com.skidotrack.skidotrack.databinding.DialogGrafikBinding
 import com.skidotrack.skidotrack.databinding.DialogInfoGrafikBinding
 import com.skidotrack.skidotrack.databinding.FragmentGrafikBinding
@@ -119,15 +120,9 @@ class GrafikFragment : Fragment() {
                 bind.tanggal.setBackgroundResource(R.drawable.input_button_cewe)
                 bind.beratBadan.setBackgroundResource(R.drawable.input_button_cewe)
                 bind.tinggiBadan.setBackgroundResource(R.drawable.input_button_cewe)
-                bind.tvUkur.setTextColor(requireContext().getColor(R.color.darkPink))
-                bind.rbTelentang.buttonTintList =
-                    AppCompatResources.getColorStateList(requireContext(), R.color.darkPink)
-                bind.rbTelentang.setTextColor(requireContext().getColor(R.color.darkPink))
-                bind.rbBerdiri.buttonTintList =
-                    AppCompatResources.getColorStateList(requireContext(), R.color.darkPink)
-                bind.rbBerdiri.setTextColor(requireContext().getColor(R.color.darkPink))
                 bind.foto.setBackgroundResource(R.drawable.input_box_cewe)
                 bind.btnAdd.setBackgroundResource(R.drawable.forum_btn_cewe)
+                bind.lihatFoto.setTextColor(requireContext().getColor(R.color.darkPink))
             }
 
             bind.tanggal.setText(
@@ -145,43 +140,21 @@ class GrafikFragment : Fragment() {
                 picker.launch("image/*")
             }
 
-            Firebase.firestore.collection("Users")
-                .document(FirebaseAuth.getInstance().currentUser?.uid.toString())
-                .collection("DataAnak")
-                .document(requireActivity().intent.extras?.getString("namaAnak").toString())
-                .get().addOnSuccessListener {
-                    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
-                        if (totalMonths24(
-                                it.data?.get("tanggalLahir").toString(),
-                                requireActivity()
-                            ) > 24
-                        ) {
-                            bind.tvUkur.visibility = View.GONE
-                            bind.rgUkur.visibility = View.GONE
-                            rbItem = "Berdiri"
-                        } else {
-                            bind.rgUkur.setOnCheckedChangeListener(
-                                RadioGroup.OnCheckedChangeListener { _, checkedId ->
-                                    val radio: RadioButton = dialog.findViewById(checkedId)
-                                    rbItem = radio.text.toString()
-                                }
-                            )
-                        }
-                    } else {
-                        if (totalMonths(it.data?.get("tanggalLahir").toString()) > 24) {
-                            bind.tvUkur.visibility = View.GONE
-                            bind.rgUkur.visibility = View.GONE
-                            rbItem = "Berdiri"
-                        } else {
-                            bind.rgUkur.setOnCheckedChangeListener(
-                                RadioGroup.OnCheckedChangeListener { _, checkedId ->
-                                    val radio: RadioButton = dialog.findViewById(checkedId)
-                                    rbItem = radio.text.toString()
-                                }
-                            )
-                        }
-                    }
+            bind.lihatFoto.setOnClickListener {
+                if (!value) {
+                    Toast.makeText(context, "Foto Belum Dipilih!", Toast.LENGTH_SHORT).show()
+                    return@setOnClickListener
                 }
+
+                val builder = android.app.AlertDialog.Builder(context)
+                val dialogLayout = layoutInflater.inflate(R.layout.dialog_foto, null)
+                val lihatFoto = DialogFotoBinding.bind(dialogLayout)
+                val dialogFoto = builder.create()
+                dialogFoto.setView(dialogLayout)
+                dialogFoto.show()
+
+                lihatFoto.foto.setImageURI(pUri)
+            }
 
             bind.btnAdd.setOnClickListener {
                 Firebase.firestore.collection("Users")
@@ -227,7 +200,6 @@ class GrafikFragment : Fragment() {
                                                 "fotoAnak" to task,
                                                 "jenisKelamin" to jenisKelamin,
                                                 "tanggalLahir" to tanggalLahir,
-                                                "jenisUkur" to rbItem,
                                                 "umur" to "${umur[0]} Tahun ${umur[1]} Bulan ${umur[2]} Hari"
                                             )
 
