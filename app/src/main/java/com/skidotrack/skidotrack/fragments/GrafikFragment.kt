@@ -67,6 +67,7 @@ class GrafikFragment : Fragment() {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
+        Locale.setDefault(Locale.US)
         binding = FragmentGrafikBinding.inflate(inflater, container, false)
         theme()
 
