@@ -57,6 +57,7 @@ class DataAnakActivity : AppCompatActivity() {
 
     private lateinit var pUri: Uri
     private var value: Boolean = false
+    private lateinit var tanggal: String
 
     private var jkAnak: String? = null
 
@@ -174,6 +175,9 @@ class DataAnakActivity : AppCompatActivity() {
                         val dateFormat = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
                         val formattedDate = dateFormat.format(selectedDate.time)
                         bind.tanggalLahir.setText(formattedDate)
+
+                        val changedDateFormat = SimpleDateFormat("dd-MM-yyyy", Locale.getDefault())
+                        tanggal = changedDateFormat.format(selectedDate.time)
                     },
                     calendar.get(Calendar.YEAR),
                     calendar.get(Calendar.MONTH),
@@ -256,14 +260,6 @@ class DataAnakActivity : AppCompatActivity() {
                                                                 .collection("DataMingguan")
                                                                 .get()
                                                                 .addOnSuccessListener { task ->
-                                                                    val tanggal = SimpleDateFormat(
-                                                                        "dd-MM-yyyy",
-                                                                        Locale.getDefault()
-                                                                    ).format(Calendar.getInstance().time)
-                                                                    val umur = calculateAge24(
-                                                                        tanggalLahir,
-                                                                        this
-                                                                    )
                                                                     val id = task.size()
                                                                     val dataMingguan = hashMapOf(
                                                                         "id" to id,
@@ -274,7 +270,7 @@ class DataAnakActivity : AppCompatActivity() {
                                                                         "tanggalLahir" to tanggalLahir,
                                                                         "jenisKelamin" to jkAnak,
                                                                         "jenisUkur" to "Telentang",
-                                                                        "umur" to "${umur[0]} Tahun ${umur[1]} Bulan ${umur[2]} Hari"
+                                                                        "umur" to "0 Tahun 0 Bulan 0 Hari"
                                                                     )
 
                                                                     db.collection("Users")
@@ -343,14 +339,6 @@ class DataAnakActivity : AppCompatActivity() {
                                                                 .collection("DataMingguan")
                                                                 .get()
                                                                 .addOnSuccessListener { task ->
-                                                                    val tanggal = SimpleDateFormat(
-                                                                        "dd-MM-yyyy",
-                                                                        Locale.getDefault()
-                                                                    ).format(Calendar.getInstance().time)
-                                                                    val umur =
-                                                                        calculateAge(
-                                                                            tanggalLahir
-                                                                        )
                                                                     val id = task.size()
                                                                     val dataMingguan = hashMapOf(
                                                                         "id" to id,
@@ -361,7 +349,7 @@ class DataAnakActivity : AppCompatActivity() {
                                                                         "tanggalLahir" to tanggalLahir,
                                                                         "jenisKelamin" to jkAnak,
                                                                         "jenisUkur" to "Telentang",
-                                                                        "umur" to "${umur[0]} Tahun ${umur[1]} Bulan ${umur[2]} Hari"
+                                                                        "umur" to "0 Tahun 0 Bulan 0 Hari"
                                                                     )
 
                                                                     db.collection("Users")

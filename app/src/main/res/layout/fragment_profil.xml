@@ -46,6 +46,25 @@
         android:textSize="16sp" />
 
     <TextView
+        android:id="@+id/privacyPolicy"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:layout_marginEnd="10dp"
+        android:layout_marginBottom="10dp"
+        android:background="@drawable/profil_tv_cowo"
+        android:fontFamily="@font/poppinsbold"
+        android:includeFontPadding="false"
+        android:paddingStart="15dp"
+        android:paddingTop="3dp"
+        android:paddingEnd="15dp"
+        android:paddingBottom="3dp"
+        android:text="Privacy Policy"
+        android:textColor="@color/white"
+        android:textSize="16sp" />
+
+
+    <TextView
         android:id="@+id/bantuan"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

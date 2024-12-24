@@ -53,33 +53,13 @@ class StuntingActivity : AppCompatActivity() {
             }
         }
 
-        val vid2 =
-            "<iframe width=\"100%\" height=\"100%\" src=\"https://www.youtube.com/embed/67FI6DqVdNs?si=LkmHFdJAooZOFPLh\" title=\"YouTube video player\" frameborder=\"0\" allow=\"accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe>"
-        binding.webPenyebab.loadData(vid2, "text/html", "utf-8")
-        binding.webPenyebab.settings.javaScriptEnabled = true
-        binding.webPenyebab.webChromeClient = WebChromeClient()
-
-        binding.sourcePenyebab.setOnClickListener {
-            val videoId =
-                "67FI6DqVdNs?si=LkmHFdJAooZOFPLh"
-            val intent = Intent(Intent.ACTION_VIEW, Uri.parse("vnd.youtube:$videoId"))
-            intent.putExtra("VIDEO_ID", videoId)
-
-            if (intent.resolveActivity(packageManager) != null) {
-                startActivity(intent)
-            } else {
-                intent.data = Uri.parse("https://www.youtube.com/watch?v=$videoId")
-                startActivity(intent)
-            }
-        }
-
         val vid3 =
             "<iframe width=\"100%\" height=\"100%\" src=\"https://www.youtube.com/embed/nMbskCQ6N7M?si=BsbMIZQRccT8TURK\" title=\"YouTube video player\" frameborder=\"0\" allow=\"accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe>"
         binding.webDampak.loadData(vid3, "text/html", "utf-8")
         binding.webDampak.settings.javaScriptEnabled = true
         binding.webDampak.webChromeClient = WebChromeClient()
 
-        binding.sourcePenyebab.setOnClickListener {
+        binding.sourceDampak.setOnClickListener {
             val videoId =
                 "nMbskCQ6N7M?si=BsbMIZQRccT8TURK"
             val intent = Intent(Intent.ACTION_VIEW, Uri.parse("vnd.youtube:$videoId"))
@@ -99,7 +79,7 @@ class StuntingActivity : AppCompatActivity() {
         binding.webPencegahan.settings.javaScriptEnabled = true
         binding.webPencegahan.webChromeClient = WebChromeClient()
 
-        binding.sourcePenyebab.setOnClickListener {
+        binding.webPencegahan.setOnClickListener {
             val videoId =
                 "AHzG3AHSFW4?si=pf6MFxmFZsDKpUUi"
             val intent = Intent(Intent.ACTION_VIEW, Uri.parse("vnd.youtube:$videoId"))
@@ -154,7 +134,6 @@ class StuntingActivity : AppCompatActivity() {
             binding.title.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
 
             binding.sourceStunting.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
-            binding.sourcePenyebab.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
             binding.sourceDampak.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
             binding.sourcePencegahan.setTextColor(ContextCompat.getColor(this, R.color.darkPink))
 

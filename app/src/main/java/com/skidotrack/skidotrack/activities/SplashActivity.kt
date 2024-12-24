@@ -21,6 +21,7 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.auth
 import com.google.firebase.firestore.firestore
 import com.skidotrack.skidotrack.R
+import java.util.Locale
 
 class SplashActivity : AppCompatActivity() {
 
@@ -30,6 +31,7 @@ class SplashActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_splash)
+        Locale.setDefault(Locale.US)
         val vid = findViewById<VideoView>(R.id.videoView)
         val videoAsi =
             Uri.parse("android.resource://" + packageName + "/" + R.raw.splash)
@@ -105,13 +107,7 @@ class SplashActivity : AppCompatActivity() {
                 checkCurrentUser()
             }
         }.addOnFailureListener { exception ->
-            if (exception.message?.contains("Install Error(-10)") == true) {
-                Log.e("MyActivity", "Failed to check for updates: ${exception.message}")
-                Toast.makeText(this, "Aplikasi tidak Diinstal dari PlayStore.", Toast.LENGTH_LONG)
-                    .show()
-            } else {
-                Log.e("MyActivity", "Failed to check for updates: ${exception.message}")
-            }
+            Log.e("MyActivity", "Failed to check for updates: ${exception.message}")
             checkCurrentUser()
         }
     }

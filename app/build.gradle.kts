@@ -1,3 +1,5 @@
+    import org.jetbrains.kotlin.ir.backend.js.compile
+
 plugins {
     alias(libs.plugins.androidApplication)
     alias(libs.plugins.jetbrainsKotlinAndroid)
@@ -20,8 +22,8 @@ android {
         applicationId = "com.skidotrack.skidotrack"
         minSdk = 24
         targetSdk = 34
-        versionCode = 6
-        versionName = "2.1.0"
+        versionCode = 8
+        versionName = "2.1.1-release"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -103,4 +105,5 @@ dependencies {
     implementation(libs.threetenabp)
     implementation(libs.app.update)
     implementation(libs.app.update.ktx)
+    implementation("com.github.mhiew:android-pdf-viewer:3.2.0-beta.1")
 }

@@ -31,6 +31,10 @@ class MasukActivity : AppCompatActivity() {
             finish()
         }
 
+        binding.forgetPassword.setOnClickListener {
+            //            Do Nothing
+        }
+
         binding.btnLogin.setOnClickListener {
             hideKeyboard()
             val email = binding.loginEmail.text.toString()

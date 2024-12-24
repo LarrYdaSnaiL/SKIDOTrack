@@ -151,7 +151,7 @@
                 android:layout_weight="1"
                 android:fontFamily="@font/poppinssemibold"
                 android:includeFontPadding="false"
-                android:text="Isi Piringku"
+                android:text="Syarat MPASI"
                 android:textAlignment="center"
                 android:textColor="@color/white"
                 android:textSize="14sp" />

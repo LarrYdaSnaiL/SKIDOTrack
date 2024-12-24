@@ -19,6 +19,7 @@ import com.skidotrack.skidotrack.activities.DataAnakActivity
 import com.skidotrack.skidotrack.activities.HomeActivity
 import com.skidotrack.skidotrack.activities.MainActivity
 import com.skidotrack.skidotrack.activities.PengaturanAkunActivity
+import com.skidotrack.skidotrack.activities.PrivacyPolicyActivity
 import com.skidotrack.skidotrack.adapters.ProfilAnakAdapter
 import com.skidotrack.skidotrack.databinding.FragmentProfilBinding
 import com.skidotrack.skidotrack.datas.ProfilAnak
@@ -88,6 +89,16 @@ class ProfilFragment : Fragment() {
                     requireActivity().intent.extras?.getString("jkAnak").toString()
                 )
                 startActivity(intent)
+            }
+        }
+
+        binding.privacyPolicy.setOnClickListener {
+            activity?.let {
+                val intent = Intent(it, PrivacyPolicyActivity::class.java)
+                intent.putExtra(
+                    "jkAnak",
+                    requireActivity().intent.extras?.getString("jkAnak").toString()
+                )
             }
         }
 

@@ -14,6 +14,7 @@ import com.skidotrack.skidotrack.activities.DetailOrtuActivity
 import com.skidotrack.skidotrack.adapters.DataOrtuAdapter
 import com.skidotrack.skidotrack.databinding.FragmentDataOrtuBinding
 import com.skidotrack.skidotrack.datas.DataOrtu
+import java.util.Locale
 
 class DataOrtuFragment : Fragment() {
     private lateinit var binding: FragmentDataOrtuBinding
@@ -28,7 +29,7 @@ class DataOrtuFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View {
         binding = FragmentDataOrtuBinding.inflate(inflater, container, false)
-
+        Locale.setDefault(Locale.US)
         binding.recyclerView.layoutManager = LinearLayoutManager(context)
         binding.recyclerView.setHasFixedSize(true)
         list = ArrayList()

@@ -26,7 +26,7 @@ fun calculateTPA(
         totalDays24(birthDate, dateInserted, context)
     }
 
-    var number = 0f
+    var number = -99f
 
     if (jkAnak == "Laki-Laki") {
         val data = readCsvAndSetColumns(context, R.raw.tpacowo)

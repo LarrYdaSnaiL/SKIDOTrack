@@ -110,26 +110,6 @@
                 android:textColor="@color/darkBlue"
                 android:textSize="12sp" />
 
-            <RelativeLayout
-                android:layout_width="match_parent"
-                android:layout_height="200dp">
-
-                <WebView
-                    android:id="@+id/webPenyebab"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent" />
-
-            </RelativeLayout>
-
-            <TextView
-                android:id="@+id/sourcePenyebab"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:fontFamily="@font/poppinsextra"
-                android:text="Sumber Youtube: Dr. Sangita Reddy"
-                android:textColor="@color/darkBlue"
-                android:textSize="10sp" />
-
             <TextView
                 android:id="@+id/isiPenyebab"
                 android:layout_width="wrap_content"
