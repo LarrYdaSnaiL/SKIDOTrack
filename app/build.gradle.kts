@@ -1,14 +1,29 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.androidApplication)
 }
 
+val keystoreProps = Properties().apply {
+    val file = rootProject.file("keystore.properties")
+    if (file.exists()) {
+        file.inputStream().use { load(it) }
+    }
+}
+
 android {
     signingConfigs {
-        create("release") {
-            storeFile = file("C\\:\\\\Users\\\\rafif\\\\StudioProjects\\\\SKIDOTrack\\\\app\\\\release.SusaidSekuad.jks")
-            storePassword = "susaidsekuad24"
-            keyAlias = "SusaidSekuad"
-            keyPassword = "susaidsekuad24"
+        val ksPath = keystoreProps.getProperty("storeFile") ?: System.getenv("KEYSTORE_FILE")
+        val ksPass = keystoreProps.getProperty("storePassword") ?: System.getenv("KEYSTORE_PASSWORD")
+        val kAlias = keystoreProps.getProperty("keyAlias") ?: System.getenv("KEY_ALIAS")
+        val kPass = keystoreProps.getProperty("keyPassword") ?: System.getenv("KEY_PASSWORD")
+        if (!ksPath.isNullOrBlank() && !ksPass.isNullOrBlank() && !kAlias.isNullOrBlank() && !kPass.isNullOrBlank()) {
+            create("release") {
+                storeFile = file(ksPath)
+                storePassword = ksPass
+                keyAlias = kAlias
+                keyPassword = kPass
+            }
         }
     }
     namespace = "com.skidotrack.skidotrack"
@@ -35,7 +50,7 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            signingConfig = signingConfigs.getByName("release")
+            signingConfig = signingConfigs.findByName("release")
         }
     }
     compileOptions {

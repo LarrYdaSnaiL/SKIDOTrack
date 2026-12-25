@@ -13,3 +13,20 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Secrets, Keystores & Signing Configs
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+*.crt
+*.cer
+keystore.properties
+signing.properties
+secrets.properties
+.env
+.env.*
+google-services.json
+service-account*.json
