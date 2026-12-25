@@ -1,167 +1,178 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="10dp"
+    android:layout_margin="14dp"
     app:cardBackgroundColor="@color/white"
-    app:cardCornerRadius="20dp"
+    app:cardCornerRadius="22dp"
     app:cardElevation="6dp">
 
-    <RelativeLayout
+    <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_margin="10dp">
+        android:layout_height="wrap_content">
 
-        <androidx.cardview.widget.CardView
-            android:id="@+id/back"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_alignParentStart="true"
-            android:layout_alignParentTop="true"
-            app:cardBackgroundColor="@color/darkBlue"
-            app:cardCornerRadius="100dp"
-            app:cardElevation="0dp">
-
-            <ImageView
-                android:layout_width="35dp"
-                android:layout_height="35dp"
-                android:src="@drawable/app_back"
-                app:tint="@color/white" />
-
-        </androidx.cardview.widget.CardView>
-
-        <TextView
-            android:id="@+id/tvDialog"
-            android:layout_width="match_parent"
-            android:layout_height="35dp"
-            android:layout_alignParentTop="true"
-            android:layout_toEndOf="@id/back"
-            android:fontFamily="@font/poppinsextra"
-            android:gravity="center"
-            android:includeFontPadding="false"
-            android:text="Tambahkan Data Anak"
-            android:textAlignment="center"
-            android:textColor="@color/darkBlue"
-            android:textSize="20sp" />
-
-        <EditText
-            android:id="@+id/tanggal"
-            android:layout_width="match_parent"
-            android:layout_height="40dp"
-            android:layout_below="@id/back"
-            android:layout_marginStart="20dp"
-            android:layout_marginTop="10dp"
-            android:layout_marginEnd="20dp"
-            android:layout_marginBottom="10dp"
-            android:background="@drawable/input_button_cowo"
-            android:drawableStart="@drawable/app_calendar"
-            android:drawablePadding="5dp"
-            android:drawableTint="@color/white"
-            android:enabled="false"
-            android:focusable="false"
-            android:fontFamily="@font/poppinssemibold"
-            android:hint="Tanggal"
-            android:includeFontPadding="false"
-            android:inputType="date"
-            android:paddingStart="5dp"
-            android:textColor="@color/white"
-            android:textColorHint="@color/white"
-            android:textSize="14sp" />
-
-        <EditText
-            android:id="@+id/beratBadan"
-            android:layout_width="match_parent"
-            android:layout_height="40dp"
-            android:layout_below="@id/tanggal"
-            android:layout_marginStart="20dp"
-            android:layout_marginEnd="20dp"
-            android:layout_marginBottom="10dp"
-            android:background="@drawable/input_button_cowo"
-            android:drawableStart="@drawable/grafik_bb"
-            android:drawablePadding="5dp"
-            android:drawableTint="@color/white"
-            android:fontFamily="@font/poppinssemibold"
-            android:hint="Berat Badan (kg)"
-            android:includeFontPadding="false"
-            android:inputType="date"
-            android:paddingStart="5dp"
-            android:textColor="@color/white"
-            android:textColorHint="@color/white"
-            android:textSize="14sp" />
-
-        <EditText
-            android:id="@+id/tinggiBadan"
-            android:layout_width="match_parent"
-            android:layout_height="40dp"
-            android:layout_below="@id/beratBadan"
-            android:layout_marginStart="20dp"
-            android:layout_marginEnd="20dp"
-            android:layout_marginBottom="10dp"
-            android:background="@drawable/input_button_cowo"
-            android:drawableStart="@drawable/grafik_tb"
-            android:drawablePadding="5dp"
-            android:drawableTint="@color/white"
-            android:fontFamily="@font/poppinssemibold"
-            android:hint="Tinggi Badan (cm)"
-            android:includeFontPadding="false"
-            android:inputType="date"
-            android:paddingStart="5dp"
-            android:textColor="@color/white"
-            android:textColorHint="@color/white"
-            android:textSize="14sp" />
-
-        <Button
-            android:id="@+id/foto"
-            android:layout_width="wrap_content"
-            android:layout_height="40dp"
-            android:layout_below="@id/tinggiBadan"
-            android:layout_gravity="center"
-            android:layout_marginStart="20dp"
-            android:layout_marginBottom="30dp"
-            android:background="@drawable/input_box_cowo"
-            android:drawableStart="@drawable/app_camera"
-            android:drawablePadding="5dp"
-            android:drawableTint="@color/white"
-            android:elevation="10dp"
-            android:fontFamily="@font/poppinsbold"
-            android:includeFontPadding="false"
-            android:paddingStart="10dp"
-            android:paddingEnd="10dp"
-            android:text="Foto Anak"
-            android:textColor="@color/white"
-            android:textSize="14sp" />
-
-        <TextView
-            android:id="@+id/lihatFoto"
-            android:layout_width="wrap_content"
-            android:layout_height="40dp"
-            android:layout_toEndOf="@id/foto"
-            android:gravity="center"
-            android:layout_below="@id/tinggiBadan"
-            android:layout_marginStart="10dp"
-            android:layout_marginBottom="30dp"
-            android:fontFamily="@font/poppinsmedium"
-            android:includeFontPadding="false"
-            android:text="@string/lihat_foto"
-            android:textColor="@color/darkBlue"
-            android:textSize="16sp" />
-
-        <Button
-            android:id="@+id/btnAdd"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_below="@id/foto"
-            android:layout_gravity="center"
-            android:layout_marginStart="50dp"
-            android:layout_marginEnd="50dp"
-            android:layout_marginBottom="10dp"
-            android:background="@drawable/forum_btn_cowo"
-            android:fontFamily="@font/poppinsbold"
-            android:includeFontPadding="false"
-            android:text="TAMBAH DATA"
-            android:textColor="@color/white"
-            android:textSize="14sp" />
+            android:orientation="vertical"
+            android:padding="20dp">
 
-    </RelativeLayout>
-</androidx.cardview.widget.CardView>
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp">
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/back"
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:layout_alignParentStart="true"
+                    android:layout_centerVertical="true"
+                    app:cardBackgroundColor="@color/lightBlue"
+                    app:cardCornerRadius="19dp"
+                    app:cardElevation="0dp">
+
+                    <ImageView
+                        android:id="@+id/icBack"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:padding="8dp"
+                        android:src="@drawable/app_back"
+                        app:tint="@color/darkBlue"
+                        tools:ignore="ContentDescription" />
+                </androidx.cardview.widget.CardView>
+
+                <TextView
+                    android:id="@+id/tvDialog"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerInParent="true"
+                    android:fontFamily="@font/poppinsbold"
+                    android:includeFontPadding="false"
+                    android:text="Catat Pengukuran"
+                    android:textColor="@color/darkBlue"
+                    android:textSize="17sp" />
+            </RelativeLayout>
+
+            <TextView
+                android:id="@+id/lblTanggal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:fontFamily="@font/poppinssemibold"
+                android:text="Tanggal Pengukuran"
+                android:textColor="@color/darkBlue"
+                android:textSize="13sp" />
+
+            <EditText
+                android:id="@+id/tanggal"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginBottom="14dp"
+                android:clickable="true"
+                android:drawableStart="@drawable/app_calendar"
+                android:drawablePadding="10dp"
+                android:focusable="false"
+                android:fontFamily="@font/poppinsmedium"
+                android:hint="Pilih tanggal pengukuran"
+                android:includeFontPadding="false"
+                android:inputType="none"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/lblBerat"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:fontFamily="@font/poppinssemibold"
+                android:text="Berat Badan (kg)"
+                android:textColor="@color/darkBlue"
+                android:textSize="13sp" />
+
+            <EditText
+                android:id="@+id/beratBadan"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginBottom="14dp"
+                android:drawableStart="@drawable/grafik_bb"
+                android:drawablePadding="10dp"
+                android:fontFamily="@font/poppinsmedium"
+                android:hint="Contoh: 7.5"
+                android:includeFontPadding="false"
+                android:inputType="numberDecimal"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/lblTinggi"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:fontFamily="@font/poppinssemibold"
+                android:text="Tinggi / Panjang Badan (cm)"
+                android:textColor="@color/darkBlue"
+                android:textSize="13sp" />
+
+            <EditText
+                android:id="@+id/tinggiBadan"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginBottom="16dp"
+                android:drawableStart="@drawable/grafik_tb"
+                android:drawablePadding="10dp"
+                android:fontFamily="@font/poppinsmedium"
+                android:hint="Contoh: 68.5"
+                android:includeFontPadding="false"
+                android:inputType="numberDecimal"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:textSize="14sp" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/foto"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:layout_marginBottom="8dp"
+                android:drawableStart="@drawable/app_camera"
+                android:drawablePadding="8dp"
+                android:fontFamily="@font/poppinssemibold"
+                android:includeFontPadding="false"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:text="Pilih Foto Anak (Opsional)"
+                android:textAllCaps="false"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/lihatFoto"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginBottom="12dp"
+                android:fontFamily="@font/poppinssemibold"
+                android:includeFontPadding="false"
+                android:padding="4dp"
+                android:text="@string/lihat_foto"
+                android:textSize="13sp"
+                android:visibility="gone" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnAdd"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="8dp"
+                android:fontFamily="@font/poppinsbold"
+                android:includeFontPadding="false"
+                android:text="Simpan Pengukuran"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="15sp" />
+
+        </LinearLayout>
+    </ScrollView>
+</com.google.android.material.card.MaterialCardView>

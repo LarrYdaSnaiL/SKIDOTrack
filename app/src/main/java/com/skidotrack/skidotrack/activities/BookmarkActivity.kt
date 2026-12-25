@@ -2,132 +2,122 @@ package com.skidotrack.skidotrack.activities
 
 import android.annotation.SuppressLint
 import android.content.Intent
-import android.content.res.ColorStateList
 import android.os.Bundle
 import android.util.Log
+import android.view.View
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import androidx.appcompat.content.res.AppCompatResources
-import androidx.core.content.ContextCompat
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.google.firebase.Firebase
-import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.database.DataSnapshot
-import com.google.firebase.database.DatabaseError
-import com.google.firebase.database.ValueEventListener
-import com.google.firebase.database.database
-import com.google.firebase.firestore.firestore
-import com.google.firebase.storage.storage
-import com.skidotrack.skidotrack.R
-import com.skidotrack.skidotrack.adapters.BookmarkAdapter
+import com.skidotrack.skidotrack.adapters.ForumAdapter
 import com.skidotrack.skidotrack.databinding.ActivityBookmarkBinding
-import com.skidotrack.skidotrack.datas.Bookmark
+import com.skidotrack.skidotrack.datas.Forum
+import com.skidotrack.skidotrack.network.ApiClient
+import com.skidotrack.skidotrack.network.toForum
+import com.skidotrack.skidotrack.ui.AppTheme
+import com.skidotrack.skidotrack.ui.ThemePalette
+import kotlinx.coroutines.launch
 
 class BookmarkActivity : AppCompatActivity() {
     private lateinit var binding: ActivityBookmarkBinding
+    private lateinit var palette: ThemePalette
 
-    private var db = Firebase.firestore
-    private var str = Firebase.storage.reference
-    private var auth = FirebaseAuth.getInstance()
-
-    private lateinit var dataAnak: ArrayList<Bookmark>
-    private lateinit var adapter: BookmarkAdapter
-
-    private var idForum = ArrayList<String>()
+    private lateinit var bookmarkedPosts: ArrayList<Forum>
+    private lateinit var adapter: ForumAdapter
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        if (intent.extras?.getString("jkAnak") == "Laki-Laki") {
-            setTheme(R.style.Boy)
-        } else {
-            setTheme(R.style.Girl)
-        }
+        palette = AppTheme.applyActivityTheme(this)
         super.onCreate(savedInstanceState)
         binding = ActivityBookmarkBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        applyTheme()
 
-        binding.back.setOnClickListener {
-            finish()
-        }
+        binding.back.setOnClickListener { finish() }
 
         binding.recyclerView.layoutManager = LinearLayoutManager(this)
         binding.recyclerView.setHasFixedSize(true)
-        dataAnak = ArrayList()
-        adapter = BookmarkAdapter(this, dataAnak, intent.extras?.getString("jkAnak").toString())
+        bookmarkedPosts = ArrayList()
+        adapter = ForumAdapter(
+            this,
+            bookmarkedPosts,
+            palette,
+            alwaysBookmarked = true
+        )
         binding.recyclerView.adapter = adapter
-        eventChangeListener()
 
-        adapter.setOnClickCallback(object : BookmarkAdapter.OnItemClickCallback {
-            override fun onItemClicked(data: Bookmark) {
+        adapter.setOnClickCallback(object : ForumAdapter.OnItemClickCallback {
+            override fun onItemClicked(data: Forum) {
                 val intent = Intent(this@BookmarkActivity, ForumActivity::class.java)
-                intent.putExtra("idForum", data.idForum!!)
-                intent.putExtra("jkAnak", intent.extras?.getString("jkAnak").toString())
+                intent.putExtra("postId", data.id)
+                intent.putExtra("idForum", data.idForum)
+                AppTheme.putThemeExtra(intent, palette.mode)
                 startActivity(intent)
             }
         })
 
-        adapter.setBookmarkCallback(object : BookmarkAdapter.OnBookmarkClickCallback {
+        adapter.setBookmarkCallback(object : ForumAdapter.OnBookmarkClickCallback {
             @SuppressLint("NotifyDataSetChanged")
-            override fun onBookmarkClicked(data: Bookmark) {
-                val saved = Firebase.database.reference.child("Forum")
-                    .child(data.idForum.toString())
-                    .child("BookmarkedBy")
-                    .child(FirebaseAuth.getInstance().currentUser!!.uid)
-                saved.get().addOnSuccessListener {
-                    if (it.exists()) {
-                        saved.removeValue().addOnSuccessListener {
-                            dataAnak.removeAt(dataAnak.indexOf(data))
-                            adapter.notifyDataSetChanged()
+            override fun onBookmarkClicked(data: Forum) {
+                lifecycleScope.launch {
+                    try {
+                        val res = ApiClient.getService(this@BookmarkActivity).toggleBookmark(data.id)
+                        if (!res.bookmarked) {
+                            val idx = bookmarkedPosts.indexOfFirst { it.id == data.id }
+                            if (idx >= 0) {
+                                bookmarkedPosts.removeAt(idx)
+                                adapter.notifyDataSetChanged()
+                                binding.emptyState.visibility =
+                                    if (bookmarkedPosts.isEmpty()) View.VISIBLE else View.GONE
+                            }
                         }
+                    } catch (e: Exception) {
+                        Log.e("BookmarkActivity", "Failed to remove bookmark", e)
+                        Toast.makeText(
+                            this@BookmarkActivity,
+                            ApiClient.extractErrorMessage(e, "Gagal menghapus bookmark"),
+                            Toast.LENGTH_SHORT
+                        ).show()
                     }
                 }
             }
         })
     }
 
-    @SuppressLint("NotifyDataSetChanged")
-    override fun onStart() {
-        super.onStart()
-        theme()
-        adapter.notifyDataSetChanged()
+    override fun onResume() {
+        super.onResume()
+        loadBookmarks()
     }
 
     @SuppressLint("NotifyDataSetChanged")
-    private fun eventChangeListener() {
-        Firebase.database.reference.child("Forum")
-            .addValueEventListener(object : ValueEventListener {
-                override fun onDataChange(snapshot: DataSnapshot) {
-                    if (snapshot.exists()) {
-                        for (dc in snapshot.children) {
-                            Firebase.database.reference.child("Forum")
-                                .child(dc.key.toString())
-                                .child("BookmarkedBy")
-                                .child(FirebaseAuth.getInstance().currentUser!!.uid)
-                                .get().addOnSuccessListener {
-                                    if (it.exists()) {
-                                        dataAnak.add(dc.getValue(Bookmark::class.java)!!)
-                                        adapter.notifyDataSetChanged()
-                                    }
-                                }
-                        }
-                    }
-                }
-
-                override fun onCancelled(error: DatabaseError) {
-                    Log.d("DataAnak", "Error: ${error.message}")
-                }
-
-            })
-    }
-
-    private fun theme() {
-        if (intent.extras?.getString("jkAnak") != "Laki-Laki") {
-            binding.main.background = AppCompatResources.getDrawable(this, R.color.bgCewe)
-            binding.back.backgroundTintList =
-                ColorStateList.valueOf(ContextCompat.getColor(this, R.color.darkPink))
+    private fun loadBookmarks() {
+        binding.progressBar.visibility = View.VISIBLE
+        binding.emptyState.visibility = View.GONE
+        lifecycleScope.launch {
+            try {
+                val posts = ApiClient.getService(this@BookmarkActivity).listBookmarkedPosts().posts
+                bookmarkedPosts.clear()
+                bookmarkedPosts.addAll(posts.map { it.toForum() })
+                adapter.notifyDataSetChanged()
+                binding.emptyState.visibility =
+                    if (bookmarkedPosts.isEmpty()) View.VISIBLE else View.GONE
+            } catch (e: Exception) {
+                Log.e("BookmarkActivity", "Failed to load bookmarks", e)
+                Toast.makeText(
+                    this@BookmarkActivity,
+                    ApiClient.extractErrorMessage(e, "Gagal memuat bookmark"),
+                    Toast.LENGTH_SHORT
+                ).show()
+            } finally {
+                binding.progressBar.visibility = View.GONE
+            }
         }
     }
 
-    override fun onBackPressed() {
-        super.onBackPressed()
-        finish()
+    private fun applyTheme() {
+        val darkColor = palette.darkColor(this)
+        binding.main.setBackgroundColor(palette.bgColor(this))
+        binding.back.setCardBackgroundColor(darkColor)
+        binding.title.setTextColor(darkColor)
+        binding.emptyState.setTextColor(palette.darkHintColor(this))
     }
 }

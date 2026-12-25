@@ -5,7 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bgCowo"
+    android:background="@color/bgDefault"
     tools:context=".activities.DetailHubActivity">
 
     <androidx.cardview.widget.CardView
@@ -16,7 +16,7 @@
         android:layout_alignParentTop="true"
         android:layout_marginStart="15dp"
         android:layout_marginTop="15dp"
-        app:cardBackgroundColor="@color/darkBlue"
+        app:cardBackgroundColor="@color/darkBrown"
         app:cardCornerRadius="100dp"
         app:cardElevation="0dp">
 
@@ -25,7 +25,6 @@
             android:layout_height="35dp"
             android:src="@drawable/app_back"
             app:tint="@color/white" />
-
     </androidx.cardview.widget.CardView>
 
     <TextView
@@ -33,23 +32,31 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_alignParentTop="true"
-        android:layout_marginTop="15dp"
+        android:layout_marginStart="60dp"
+        android:layout_marginTop="18dp"
+        android:layout_marginEnd="60dp"
         android:layout_marginBottom="10dp"
+        android:ellipsize="end"
         android:fontFamily="@font/poppinsbold"
         android:includeFontPadding="false"
+        android:maxLines="2"
         android:textAlignment="center"
-        android:textColor="@color/darkBlue"
-        android:textSize="20sp" />
+        android:textColor="@color/darkBrown"
+        android:textSize="19sp" />
 
-    <ScrollView
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scrollContent"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_below="@id/title"
-        android:layout_marginTop="15dp">
+        android:layout_below="@id/back"
+        android:layout_marginTop="12dp"
+        android:fillViewport="true">
 
-        <RelativeLayout
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="88dp">
 
             <TextView
                 android:id="@+id/nutrisi"
@@ -60,40 +67,70 @@
                 android:includeFontPadding="false"
                 android:text="Kandungan Nutrisi Per 100g"
                 android:textAlignment="center"
-                android:textColor="@color/darkBlue"
-                android:textSize="20sp" />
+                android:textColor="@color/darkBrown"
+                android:textSize="18sp" />
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/recyclerView"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_below="@id/nutrisi"
                 android:layout_marginStart="20dp"
                 android:layout_marginEnd="20dp"
+                android:nestedScrollingEnabled="false"
                 tools:listitem="@layout/table_nutrisi" />
+
+            <TextView
+                android:id="@+id/emptyNutrisi"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppinsregular"
+                android:padding="12dp"
+                android:text="Belum ada data nutrisi."
+                android:textAlignment="center"
+                android:textColor="@color/darkBrown70"
+                android:textSize="13sp"
+                android:visibility="gone" />
 
             <TextView
                 android:id="@+id/resep"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_below="@id/recyclerView"
-                android:layout_marginTop="15dp"
+                android:layout_marginTop="18dp"
                 android:layout_marginBottom="10dp"
                 android:fontFamily="@font/poppinsbold"
                 android:includeFontPadding="false"
                 android:text="Pilihan Menu MPASI"
                 android:textAlignment="center"
-                android:textColor="@color/darkBlue"
-                android:textSize="20sp" />
+                android:textColor="@color/darkBrown"
+                android:textSize="18sp" />
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/recyclerView2"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_below="@id/resep"
+                android:nestedScrollingEnabled="false"
                 tools:listitem="@layout/list_menu" />
-        </RelativeLayout>
-    </ScrollView>
+
+            <TextView
+                android:id="@+id/emptyResep"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppinsregular"
+                android:padding="12dp"
+                android:text="Belum ada menu MPASI."
+                android:textAlignment="center"
+                android:textColor="@color/darkBrown70"
+                android:textSize="13sp"
+                android:visibility="gone" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <ProgressBar
+        android:id="@+id/progressBar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:visibility="gone" />
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/fab"
@@ -105,10 +142,10 @@
         android:layout_marginBottom="20dp"
         android:elevation="6dp"
         android:src="@drawable/forum_add"
-        android:tint="@color/white"
         android:visibility="gone"
-        app:backgroundTint="@color/lightBlue"
+        app:backgroundTint="@color/brown"
         app:maxImageSize="25dp"
+        app:tint="@color/white"
         tools:ignore="ContentDescription" />
 
 </RelativeLayout>

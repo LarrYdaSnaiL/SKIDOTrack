@@ -1,43 +1,41 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!--    Default Palette  -->
-    <color name="transparent">#00000000</color>
-
+    <!-- Neutral Palette (Broken White & Warm Brown) -->
     <color name="white">#FFFFFF</color>
-    <color name="black">#000000</color>
-
-    <color name="lightBrown">#FFF2E1</color>
-    <color name="brown">#A79277</color>
-
-    <color name="lightGray">#D3D3D3</color>
-    <color name="gray">#808080</color>
-    <color name="darkGray">#515151</color>
-
-    <color name="yellow">#FEC600</color>
-    <color name="orange">#FF9A00</color>
-    <color name="red">#E30900</color>
-
-    <color name="lightGreen">#B9D800</color>
-    <color name="green">#85B700</color>
-    <color name="darkGreen">#00826C</color>
+    <color name="black">#2B2118</color>
 
     <color name="bgDefault">#FFFEF2</color>
-    <!--    Default Palette  -->
+    <color name="lightBrown">#FBF0DF</color>
+    <color name="borderNeutral">#E6D9C5</color>
+    <color name="brown">#8E7358</color>
+    <color name="darkBrown">#4E3B2B</color>
+    <color name="darkBrown70">#806E5E</color>
 
-    <!--    Boy Palette    -->
-    <color name="lightBlue">#00A6DA</color>
-    <color name="blue">#006BB9</color>
-    <color name="darkBlue">#3B289C</color>
-    <color name="darkBlue70">#B33B289C</color>
-    <color name="bgCowo">#E4F8FF</color>
-    <!--    Boy Palette    -->
+    <color name="gray">#7D766F</color>
+    <color name="red">#C62828</color>
+    <color name="redSoftBg">#FDECEC</color>
 
-    <!--    Girl Palette    -->
-    <color name="lightPink">#EC84BC</color>
-    <color name="pink">#DC458C</color>
-    <color name="darkPink">#B72B82</color>
-    <color name="darkPink70">#B3B72B82</color>
-    <color name="bgCewe">#FBE9F3</color>
-    <!--    Girl Palette    -->
+    <!-- Boy Palette (Calm Modern Sky & Ocean Blue) -->
+    <color name="bgCowo">#F3F8FD</color>
+    <color name="lightBlue">#E1F0FB</color>
+    <color name="borderBoy">#CBE2F5</color>
+    <color name="blue">#1F7BBF</color>
+    <color name="darkBlue">#144C7A</color>
+    <color name="darkBlue70">#547899</color>
 
+    <!-- Girl Palette (Calm Modern Blush & Blossom Pink) -->
+    <color name="bgCewe">#FDF5F8</color>
+    <color name="lightPink">#FBE2EC</color>
+    <color name="borderGirl">#F2CADB</color>
+    <color name="pink">#D44D85</color>
+    <color name="darkPink">#7E224B</color>
+    <color name="darkPink70">#9B5674</color>
+
+    <!-- Semantic Health Status Colors -->
+    <color name="statusGoodBg">#E8F5E9</color>
+    <color name="statusGoodText">#2E7D32</color>
+    <color name="statusWarnBg">#FFF4E5</color>
+    <color name="statusWarnText">#B85D00</color>
+    <color name="statusAlertBg">#FDECEC</color>
+    <color name="statusAlertText">#C62828</color>
 </resources>

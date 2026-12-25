@@ -1,41 +1,70 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
 
-    <!--    Default Theme   -->
-    <style name="Theme.SKIDOTrack" parent="Theme.AppCompat.Light.NoActionBar">
+    <!-- Neutral Theme (Broken White & Warm Brown) -->
+    <style name="Theme.SKIDOTrack" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">@color/brown</item>
+        <item name="colorPrimaryVariant">@color/darkBrown</item>
+        <item name="colorSecondary">@color/brown</item>
         <item name="android:statusBarColor">@color/brown</item>
-        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@color/bgDefault</item>
+        <item name="android:soundEffectsEnabled">false</item>
+        <item name="android:alertDialogTheme">@style/ThemeOverlay.SKIDOTrack.AlertDialog</item>
+        <item name="alertDialogTheme">@style/ThemeOverlay.SKIDOTrack.AlertDialog</item>
+        <item name="android:datePickerDialogTheme">@style/ThemeOverlay.SKIDOTrack.DatePickerDialog</item>
     </style>
-    <!--    Default Theme   -->
 
-    <!--    Splash Screen   -->
-    <style name="SplashScreen" parent="Theme.AppCompat.Light.NoActionBar">
+    <style name="ThemeOverlay.SKIDOTrack.AlertDialog" parent="Theme.MaterialComponents.Light.Dialog.Alert">
+        <item name="colorPrimary">@color/brown</item>
+        <item name="colorSecondary">@color/brown</item>
+        <item name="android:soundEffectsEnabled">false</item>
+    </style>
+
+    <style name="ThemeOverlay.SKIDOTrack.DatePickerDialog" parent="android:Theme.Material.Light.Dialog">
+        <item name="android:colorAccent">@color/brown</item>
+        <item name="android:soundEffectsEnabled">false</item>
+    </style>
+
+    <!-- Seamless Pure White Splash Theme matching splash.mp4 frame 0 -->
+    <style name="Theme.SKIDOTrack.Splash" parent="Theme.SKIDOTrack">
+        <item name="android:windowBackground">@color/white</item>
         <item name="android:statusBarColor">@color/white</item>
+        <item name="android:navigationBarColor">@color/white</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowSplashScreenBackground" tools:targetApi="s">@color/white</item>
     </style>
-    <!--    Splash Screen   -->
 
-    <!--    Boy Theme   -->
+    <!-- Boy Theme -->
     <style name="Boy" parent="Theme.SKIDOTrack">
+        <item name="colorPrimary">@color/blue</item>
+        <item name="colorPrimaryVariant">@color/darkBlue</item>
+        <item name="colorSecondary">@color/blue</item>
         <item name="android:statusBarColor">@color/blue</item>
+        <item name="android:windowBackground">@color/bgCowo</item>
     </style>
-    <!--    Boy Theme   -->
 
-    <!--    Girl Theme  -->
+    <!-- Girl Theme -->
     <style name="Girl" parent="Theme.SKIDOTrack">
+        <item name="colorPrimary">@color/pink</item>
+        <item name="colorPrimaryVariant">@color/darkPink</item>
+        <item name="colorSecondary">@color/pink</item>
         <item name="android:statusBarColor">@color/pink</item>
+        <item name="android:windowBackground">@color/bgCewe</item>
     </style>
-    <!--    Girl Theme  -->
 
     <style name="CustomText">
         <item name="android:fontFamily">@font/poppinsmedium</item>
         <item name="android:textSize">12sp</item>
     </style>
 
-    <style name="LineChart">
-        <item name="color">@color/blue</item>
-        <item name="thickness">2dp</item>
-        <item name="strokeColor">@color/darkBlue</item>
-        <item name="strokeWidth">15dp</item>
+    <style name="BottomNavLabelActive" parent="TextAppearance.AppCompat.Caption">
+        <item name="android:fontFamily">@font/poppinssemibold</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+
+    <style name="BottomNavLabelInactive" parent="TextAppearance.AppCompat.Caption">
+        <item name="android:fontFamily">@font/poppinsmedium</item>
+        <item name="android:textSize">11sp</item>
     </style>
 
     <style name="table_row_item" parent="@android:style/TextAppearance.Small">
@@ -45,7 +74,15 @@
         <item name="android:layout_marginEnd">1dp</item>
         <item name="android:paddingStart">10dp</item>
         <item name="android:paddingLeft">10dp</item>
-        <item name="android:layout_height">30dp</item>
+        <item name="android:layout_height">34dp</item>
+    </style>
+
+    <style name="circle">
+        <item name="cornerSize">50%</item>
+    </style>
+
+    <style name="roundCorner">
+        <item name="cornerSize">16dp</item>
     </style>
 
 </resources>

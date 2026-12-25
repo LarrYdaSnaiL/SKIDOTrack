@@ -1,142 +1,266 @@
 package com.skidotrack.skidotrack.activities
 
 import android.app.Activity
+import android.content.Context
 import android.content.Intent
-import android.net.Uri
+import android.graphics.SurfaceTexture
+import android.media.AudioAttributes
+import android.media.AudioManager
+import android.media.MediaPlayer
 import android.os.Build
 import android.os.Bundle
 import android.util.Log
-import android.widget.RelativeLayout
+import android.view.Surface
+import android.view.TextureView
+import android.view.View
 import android.widget.Toast
-import android.widget.VideoView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
 import com.google.android.play.core.appupdate.AppUpdateManager
 import com.google.android.play.core.appupdate.AppUpdateManagerFactory
 import com.google.android.play.core.appupdate.AppUpdateOptions
 import com.google.android.play.core.install.model.AppUpdateType
 import com.google.android.play.core.install.model.UpdateAvailability
-import com.google.firebase.Firebase
-import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.auth.auth
-import com.google.firebase.firestore.firestore
 import com.skidotrack.skidotrack.R
+import com.skidotrack.skidotrack.network.ApiClient
+import com.skidotrack.skidotrack.network.SessionManager
+import com.skidotrack.skidotrack.ui.AppNavigator
+import kotlinx.coroutines.Deferred
+import kotlinx.coroutines.async
+import kotlinx.coroutines.launch
 import java.util.Locale
 
-class SplashActivity : AppCompatActivity() {
+class SplashActivity : AppCompatActivity(), TextureView.SurfaceTextureListener {
 
     private lateinit var appUpdateManager: AppUpdateManager
-    private val updateType = AppUpdateType.IMMEDIATE
+    private lateinit var textureView: TextureView
+
+    private var mediaPlayer: MediaPlayer? = null
+    private var videoSurface: Surface? = null
+    private var playbackStarted = false
+    private var videoRevealed = false
+    private var proceeding = false
+    private var navigated = false
+    private var sessionCheckJob: Deferred<Intent>? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_splash)
         Locale.setDefault(Locale.US)
-        val vid = findViewById<VideoView>(R.id.videoView)
-        val videoAsi =
-            Uri.parse("android.resource://" + packageName + "/" + R.raw.splash)
-        vid.setVideoURI(videoAsi)
 
-        vid.setOnPreparedListener { mediaPlayer ->
-            mediaPlayer.isLooping = false
-            mediaPlayer.start()
-        }
+        sessionCheckJob = lifecycleScope.async { resolveDestinationIntent() }
 
-        vid.setOnCompletionListener {
-            checkForAppUpdates()
+        val rootContainer = findViewById<View>(R.id.main)
+        textureView = findViewById(R.id.splashTexture)
+        textureView.surfaceTextureListener = this
+
+        rootContainer.setOnClickListener {
+            releasePlayer()
+            proceedAfterSplash()
         }
     }
 
-    private fun checkCurrentUser() {
-        if (Firebase.auth.currentUser != null) {
-            Firebase.firestore.collection("Users")
-                .document(FirebaseAuth.getInstance().currentUser!!.uid)
-                .get().addOnSuccessListener {
-                    if (it.exists()) {
-                        if (it.data?.get("isUser").toString().toBoolean()) {
-                            if (it.getBoolean("isCheck") == false) {
-                                val intent = Intent(this, IsiDataActivity::class.java)
-                                startActivity(intent)
-                                finish()
-                            } else {
-                                val intent = Intent(this, DataAnakActivity::class.java)
-                                startActivity(intent)
-                                finish()
-                            }
-                        } else if (!it.data?.get("isUser").toString().toBoolean()) {
-                            val intent = Intent(this, HomeAdminActivity::class.java)
-                            intent.putExtra("jkAnak", "Laki-Laki")
-                            startActivity(intent)
-                            finish()
-                        } else {
-                            val intent = Intent(this, MainActivity::class.java)
-                            startActivity(intent)
-                            finish()
-                        }
-                    } else {
-                        Firebase.auth.currentUser!!.delete().addOnSuccessListener {
-                            val intent = Intent(this, MainActivity::class.java)
-                            startActivity(intent)
-                            finish()
-                        }
-                    }
+    override fun onSurfaceTextureAvailable(surfaceTexture: SurfaceTexture, width: Int, height: Int) {
+        startSplashVideo(surfaceTexture)
+    }
+
+    override fun onSurfaceTextureSizeChanged(surface: SurfaceTexture, width: Int, height: Int) = Unit
+
+    override fun onSurfaceTextureDestroyed(surface: SurfaceTexture): Boolean {
+        releasePlayer()
+        return true
+    }
+
+    override fun onSurfaceTextureUpdated(surface: SurfaceTexture) {
+        if (playbackStarted && !videoRevealed) {
+            revealVideo()
+        }
+    }
+
+    private fun startSplashVideo(surfaceTexture: SurfaceTexture) {
+        releasePlayer()
+        playbackStarted = false
+        videoRevealed = false
+
+        val surface = Surface(surfaceTexture)
+        videoSurface = surface
+
+        val player = MediaPlayer()
+        mediaPlayer = player
+
+        try {
+            // Direct MediaPlayer never calls AudioManager.requestAudioFocus,
+            // so background music/podcasts keep playing uninterrupted.
+            player.setAudioAttributes(
+                AudioAttributes.Builder()
+                    .setUsage(AudioAttributes.USAGE_MEDIA)
+                    .setContentType(AudioAttributes.CONTENT_TYPE_MOVIE)
+                    .build()
+            )
+
+            val audioManager = getSystemService(Context.AUDIO_SERVICE) as? AudioManager
+            if (audioManager?.isMusicActive == true) {
+                player.setVolume(0f, 0f)
+            }
+
+            resources.openRawResourceFd(R.raw.splash).use { afd ->
+                player.setDataSource(afd.fileDescriptor, afd.startOffset, afd.length)
+            }
+
+            player.setSurface(surface)
+            player.isLooping = false
+
+            player.setOnInfoListener { _, what, _ ->
+                if (what == MediaPlayer.MEDIA_INFO_VIDEO_RENDERING_START) {
+                    revealVideo()
+                    true
+                } else {
+                    false
                 }
-        } else {
-            val intent = Intent(this, MainActivity::class.java)
-            startActivity(intent)
+            }
+
+            player.setOnPreparedListener { mp ->
+                if (isFinishing || isDestroyed || proceeding) return@setOnPreparedListener
+                playbackStarted = true
+                mp.start()
+            }
+
+            player.setOnCompletionListener {
+                proceedAfterSplash()
+            }
+
+            player.setOnErrorListener { _, _, _ ->
+                releasePlayer()
+                proceedAfterSplash()
+                true
+            }
+
+            player.prepareAsync()
+        } catch (e: Exception) {
+            Log.e("SplashActivity", "Failed to prepare splash video", e)
+            releasePlayer()
+            proceedAfterSplash()
+        }
+    }
+
+    private fun revealVideo() {
+        if (videoRevealed) return
+        videoRevealed = true
+        textureView.alpha = 1f
+    }
+
+    private fun releasePlayer() {
+        playbackStarted = false
+        mediaPlayer?.let { mp ->
+            runCatching {
+                if (mp.isPlaying) mp.stop()
+            }
+            runCatching { mp.release() }
+        }
+        mediaPlayer = null
+        videoSurface?.let { runCatching { it.release() } }
+        videoSurface = null
+    }
+
+    override fun onPause() {
+        super.onPause()
+        runCatching {
+            mediaPlayer?.takeIf { it.isPlaying }?.pause()
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (!proceeding && playbackStarted) {
+            runCatching {
+                mediaPlayer?.takeIf { !it.isPlaying }?.start()
+            }
+        }
+    }
+
+    override fun onDestroy() {
+        releasePlayer()
+        super.onDestroy()
+    }
+
+    private fun proceedAfterSplash() {
+        if (proceeding || navigated) return
+        proceeding = true
+        checkForAppUpdates()
+    }
+
+    @Suppress("DEPRECATION")
+    private fun finishNavigation() {
+        if (navigated) return
+        navigated = true
+        lifecycleScope.launch {
+            val nextIntent = sessionCheckJob?.await() ?: resolveDestinationIntent()
+            startActivity(nextIntent)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+                overrideActivityTransition(
+                    OVERRIDE_TRANSITION_OPEN,
+                    android.R.anim.fade_in,
+                    android.R.anim.fade_out
+                )
+            } else {
+                overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out)
+            }
             finish()
+        }
+    }
+
+    private suspend fun resolveDestinationIntent(): Intent {
+        val session = SessionManager(this)
+        if (!session.isLoggedIn()) {
+            return Intent(this, MainActivity::class.java)
+        }
+
+        return try {
+            val api = ApiClient.getService(this)
+            val user = api.getMe().user
+            session.updateUser(user)
+            AppNavigator.resolveAuthenticatedIntent(this, api, session, user)
+        } catch (e: Exception) {
+            Log.e("SplashActivity", "Failed to verify session", e)
+            if (ApiClient.isUnauthorized(e)) {
+                session.clear()
+            } else {
+                Toast.makeText(
+                    this,
+                    ApiClient.extractErrorMessage(e, "Gagal memverifikasi sesi"),
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+            Intent(this, MainActivity::class.java)
         }
     }
 
     private fun checkForAppUpdates() {
         appUpdateManager = AppUpdateManagerFactory.create(applicationContext)
-        val appUpdateInfoTask = appUpdateManager.appUpdateInfo
-        appUpdateInfoTask.addOnSuccessListener { info ->
-            Log.d("MyActivity", "Update info retrieved successfully")
+        appUpdateManager.appUpdateInfo.addOnSuccessListener { info ->
             if (info.updateAvailability() == UpdateAvailability.UPDATE_AVAILABLE &&
                 info.isUpdateTypeAllowed(AppUpdateType.IMMEDIATE)
             ) {
-                Log.d("MyActivity", "Update available and allowed")
                 appUpdateManager.startUpdateFlowForResult(
                     info,
                     activityResultLauncher,
                     AppUpdateOptions.newBuilder(AppUpdateType.IMMEDIATE).build()
                 )
             } else {
-                Log.v("MyActivity", "No Update Available!")
-                checkCurrentUser()
+                finishNavigation()
             }
         }.addOnFailureListener { exception ->
-            Log.e("MyActivity", "Failed to check for updates: ${exception.message}")
-            checkCurrentUser()
+            Log.e("SplashActivity", "Failed to check for updates: ${exception.message}")
+            finishNavigation()
         }
     }
 
     private val activityResultLauncher =
         registerForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { result ->
-            when (val resultCode = result.resultCode) {
-                Activity.RESULT_OK -> {
-                    Log.v("MyActivity", "Update flow completed!")
-                    checkCurrentUser()
-                }
-
-                Activity.RESULT_CANCELED -> {
-                    Log.v("MyActivity", "User cancelled Update flow!")
-                    Toast.makeText(
-                        this,
-                        "Update Aplikasi Terlebih Dahulu!",
-                        Toast.LENGTH_LONG
-                    ).show()
-                }
-
-                else -> {
-                    Log.v("MyActivity", "Update flow failed with resultCode:$resultCode")
-                    Toast.makeText(
-                        this,
-                        "Update Aplikasi Terlebih Dahulu!",
-                        Toast.LENGTH_LONG
-                    ).show()
-                }
+            when (result.resultCode) {
+                Activity.RESULT_OK -> finishNavigation()
+                else -> Toast.makeText(this, "Update Aplikasi Terlebih Dahulu!", Toast.LENGTH_LONG).show()
             }
         }
 }

@@ -5,7 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bgCowo"
+    android:background="@color/bgDefault"
     tools:context=".activities.AddHubActivity">
 
     <androidx.cardview.widget.CardView
@@ -16,7 +16,7 @@
         android:layout_alignParentTop="true"
         android:layout_marginStart="15dp"
         android:layout_marginTop="15dp"
-        app:cardBackgroundColor="@color/darkBlue"
+        app:cardBackgroundColor="@color/darkBrown"
         app:cardCornerRadius="100dp"
         app:cardElevation="0dp">
 
@@ -25,114 +25,141 @@
             android:layout_height="35dp"
             android:src="@drawable/app_back"
             app:tint="@color/white" />
-
     </androidx.cardview.widget.CardView>
 
-    <Button
+    <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/kirim"
         android:layout_width="wrap_content"
-        android:layout_height="35dp"
+        android:layout_height="38dp"
         android:layout_alignParentTop="true"
         android:layout_alignParentEnd="true"
-        android:layout_marginTop="15dp"
+        android:layout_marginTop="14dp"
         android:layout_marginEnd="15dp"
         android:background="@drawable/forum_btn_cowo"
         android:drawableEnd="@drawable/forum_send"
-        android:drawablePadding="10dp"
+        android:drawablePadding="8dp"
         android:drawableTint="@color/white"
         android:fontFamily="@font/poppinsbold"
-        android:hint="Tambah"
         android:includeFontPadding="false"
-        android:paddingStart="10dp"
-        android:paddingEnd="10dp"
-        android:textColorHint="@color/white"
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp"
+        android:text="Tambah"
+        android:textAllCaps="false"
+        android:textColor="@color/white"
         android:textSize="14sp" />
 
-    <LinearLayout
+    <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="match_parent"
         android:layout_below="@id/back"
-        android:layout_marginStart="15dp"
-        android:layout_marginTop="15dp"
-        android:layout_marginEnd="15dp"
-        android:orientation="vertical">
-
-        <EditText
-            android:id="@+id/namaBahan"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="10dp"
-            android:background="@drawable/forum_inp_cowo"
-            android:ems="20"
-            android:fontFamily="@font/poppinsregular"
-            android:hint="Nama Bahan"
-            android:includeFontPadding="false"
-            android:inputType="textMultiLine"
-            android:padding="10dp"
-            android:textColor="@color/darkBlue"
-            android:textColorHint="@color/darkBlue"
-            android:textSize="14sp" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:fontFamily="@font/poppinssemibold"
-            android:includeFontPadding="false"
-            android:text="Kandungan Nutrisi per 100g"
-            android:textColor="@color/darkBlue"
-            android:textSize="14sp" />
-
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/recyclerView"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="2dp"
-            tools:listitem="@layout/list_input_nutrisi" />
+        android:layout_marginTop="12dp"
+        android:fillViewport="true">
 
         <LinearLayout
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="10dp"
-            android:orientation="horizontal">
+            android:orientation="vertical"
+            android:paddingStart="15dp"
+            android:paddingEnd="15dp"
+            android:paddingBottom="24dp">
 
-            <ImageButton
-                android:id="@+id/addButton"
-                android:layout_width="50dp"
-                android:layout_height="50dp"
-                android:layout_marginEnd="10dp"
+            <EditText
+                android:id="@+id/namaBahan"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
                 android:background="@drawable/forum_inp_cowo"
-                android:src="@drawable/app_add"
-                app:tint="@color/darkBlue" />
+                android:fontFamily="@font/poppinsregular"
+                android:hint="Nama Bahan"
+                android:includeFontPadding="false"
+                android:inputType="text"
+                android:padding="12dp"
+                android:textColor="@color/darkBrown"
+                android:textColorHint="@color/darkBrown70"
+                android:textSize="14sp" />
 
-            <ImageButton
-                android:id="@+id/removeButton"
-                android:layout_width="50dp"
-                android:layout_height="50dp"
-                android:background="@drawable/forum_inp_cowo"
-                android:src="@drawable/app_remove"
-                app:tint="@color/darkBlue" />
+            <TextView
+                android:id="@+id/labelNutrisi"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:fontFamily="@font/poppinssemibold"
+                android:includeFontPadding="false"
+                android:text="Kandungan Nutrisi per 100g"
+                android:textColor="@color/darkBrown"
+                android:textSize="14sp" />
 
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:nestedScrollingEnabled="false"
+                tools:listitem="@layout/list_input_nutrisi" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="14dp"
+                android:orientation="horizontal">
+
+                <ImageButton
+                    android:id="@+id/addButton"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_marginEnd="10dp"
+                    android:background="@drawable/forum_inp_cowo"
+                    android:contentDescription="Tambah baris nutrisi"
+                    android:src="@drawable/app_add"
+                    app:tint="@color/darkBrown" />
+
+                <ImageButton
+                    android:id="@+id/removeButton"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="@drawable/forum_inp_cowo"
+                    android:contentDescription="Hapus baris nutrisi"
+                    android:src="@drawable/app_remove"
+                    app:tint="@color/darkBrown" />
+            </LinearLayout>
+
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/fotoPesan"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:adjustViewBounds="true"
+                android:maxHeight="250dp"
+                android:scaleType="centerCrop"
+                android:visibility="gone"
+                app:shapeAppearanceOverlay="@style/roundCorner" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:id="@+id/gallery"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:background="@drawable/forum_inp_cowo"
+                    android:contentDescription="Pilih foto bahan"
+                    android:padding="8dp"
+                    android:src="@drawable/app_image"
+                    app:tint="@color/darkBrown" />
+
+                <TextView
+                    android:id="@+id/labelFoto"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:fontFamily="@font/poppinsmedium"
+                    android:text="Pilih foto bahan"
+                    android:textColor="@color/darkBrown70"
+                    android:textSize="13sp" />
+            </LinearLayout>
         </LinearLayout>
-
-
-        <com.google.android.material.imageview.ShapeableImageView
-            android:id="@+id/fotoPesan"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:adjustViewBounds="true"
-            android:maxHeight="250dp"
-            android:visibility="gone"
-            app:shapeAppearanceOverlay="@style/roundCorner" />
-
-        <ImageView
-            android:id="@+id/gallery"
-            android:layout_width="35dp"
-            android:layout_height="35dp"
-            android:layout_marginTop="5dp"
-            android:background="@drawable/forum_inp_cowo"
-            android:src="@drawable/app_image"
-            app:tint="@color/darkBlue" />
-
-    </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
 </RelativeLayout>

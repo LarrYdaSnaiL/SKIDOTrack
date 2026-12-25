@@ -17,17 +17,23 @@
             </InsightsFilterSettings>
           </value>
         </entry>
-        <entry key="Firebase Crashlytics">
+        <entry key="Android vitals">
           <value>
             <InsightsFilterSettings>
               <option name="connection">
                 <ConnectionSetting>
-                  <option name="appId" value="com.skidotrack.skidotrack" />
-                  <option name="mobileSdkAppId" value="1:743518516680:android:ebaf6de497975e01d67cfd" />
-                  <option name="projectId" value="skidotracck" />
-                  <option name="projectNumber" value="743518516680" />
+                  <option name="appId" value="com.multilogika.multilogika" />
                 </ConnectionSetting>
               </option>
+              <option name="signal" value="SIGNAL_UNSPECIFIED" />
+              <option name="timeIntervalDays" value="SEVEN_DAYS" />
+              <option name="visibilityType" value="ALL" />
+            </InsightsFilterSettings>
+          </value>
+        </entry>
+        <entry key="Firebase Crashlytics">
+          <value>
+            <InsightsFilterSettings>
               <option name="signal" value="SIGNAL_UNSPECIFIED" />
               <option name="timeIntervalDays" value="THIRTY_DAYS" />
               <option name="visibilityType" value="ALL" />

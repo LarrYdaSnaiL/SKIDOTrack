@@ -1,216 +1,261 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    app:cardBackgroundColor="@color/brown"
-    app:cardCornerRadius="10dp">
+    android:layout_margin="14dp"
+    app:cardBackgroundColor="@color/white"
+    app:cardCornerRadius="22dp"
+    app:cardElevation="6dp"
+    app:strokeColor="@color/borderNeutral"
+    app:strokeWidth="1dp">
 
-    <LinearLayout
+    <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_margin="10dp"
-        android:orientation="vertical">
-
-        <ImageView
-            android:id="@+id/back"
-            android:layout_width="35dp"
-            android:layout_height="35dp"
-            android:src="@drawable/app_back"
-            app:tint="@color/white" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
-            android:layout_marginEnd="10dp"
-            android:fontFamily="@font/poppinsbold"
-            android:includeFontPadding="false"
-            android:text="TAMBAHKAN DATA ANAK"
-            android:textAlignment="center"
-            android:textColor="@color/white"
-            android:textSize="16sp" />
-
-        <EditText
-            android:id="@+id/namaAnak"
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:layout_marginStart="20dp"
-            android:layout_marginEnd="20dp"
-            android:layout_marginBottom="10dp"
-            android:background="@drawable/input_button"
-            android:drawableStart="@drawable/app_person"
-            android:drawablePadding="5dp"
-            android:drawableTint="@color/brown"
-            android:fontFamily="@font/poppinssemibold"
-            android:hint="Nama Lengkap"
-            android:includeFontPadding="false"
-            android:inputType="text"
-            android:paddingStart="5dp"
-            android:textColor="@color/black"
-            android:textCursorDrawable="@null"
-            android:textSize="14sp" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="25dp"
-            android:layout_marginEnd="10dp"
-            android:fontFamily="@font/poppinsbold"
-            android:includeFontPadding="false"
-            android:text="Jenis Kelamin"
-            android:textAlignment="center"
-            android:textColor="@color/white"
-            android:textSize="16sp" />
-
-        <RadioGroup
-            android:id="@+id/radioGroup"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="20dp"
-            android:layout_marginEnd="20dp"
-            android:layout_marginBottom="10dp"
-            android:background="@drawable/input_button"
-            android:orientation="horizontal">
-
-            <RadioButton
-                android:id="@+id/cowo"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="20dp"
-                android:buttonTint="@color/brown"
-                android:fontFamily="@font/poppinsmedium"
-                android:includeFontPadding="false"
-                android:text="Laki-Laki"
-                android:textColor="@color/black"
-                android:textSize="14sp" />
-
-            <RadioButton
-                android:id="@+id/cewe"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:buttonTint="@color/brown"
-                android:fontFamily="@font/poppinsmedium"
-                android:includeFontPadding="false"
-                android:text="Perempuan"
-                android:textColor="@color/black"
-                android:textSize="14sp" />
-
-        </RadioGroup>
-
-        <EditText
-            android:id="@+id/tanggalLahir"
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:layout_marginStart="20dp"
-            android:layout_marginEnd="20dp"
-            android:layout_marginBottom="10dp"
-            android:background="@drawable/input_button"
-            android:clickable="false"
-            android:drawableStart="@drawable/app_calendar"
-            android:drawablePadding="5dp"
-            android:drawableTint="@color/brown"
-            android:focusable="false"
-            android:fontFamily="@font/poppinssemibold"
-            android:hint="HH/BB/TTTT"
-            android:includeFontPadding="false"
-            android:inputType="date"
-            android:paddingStart="5dp"
-            android:textColor="@color/black"
-            android:textSize="14sp" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:fontFamily="@font/poppinsextra"
-            android:text="Berat dan Tinggi Badan Saat Lahir"
-            android:textColor="@color/white"
-            android:textSize="14sp" />
+        android:layout_height="wrap_content">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="20dp"
-            android:orientation="horizontal">
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp">
+
+                <ImageView
+                    android:id="@+id/back"
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:layout_alignParentStart="true"
+                    android:layout_centerVertical="true"
+                    android:background="@drawable/input_button"
+                    android:padding="8dp"
+                    android:src="@drawable/app_back"
+                    app:tint="@color/darkBrown"
+                    tools:ignore="ContentDescription" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerInParent="true"
+                    android:fontFamily="@font/poppinsbold"
+                    android:includeFontPadding="false"
+                    android:text="Tambah Profil Anak"
+                    android:textColor="@color/darkBrown"
+                    android:textSize="17sp" />
+            </RelativeLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:fontFamily="@font/poppinssemibold"
+                android:text="Nama Lengkap Anak"
+                android:textColor="@color/darkBrown"
+                android:textSize="13sp" />
 
             <EditText
-                android:id="@+id/bb"
-                android:layout_width="0dp"
+                android:id="@+id/namaAnak"
+                android:layout_width="match_parent"
                 android:layout_height="50dp"
-                android:layout_marginEnd="10dp"
-                android:layout_weight="1"
-                android:background="@drawable/input_button"
-                android:fontFamily="@font/poppinssemibold"
-                android:hint="Berat Badan (kg)"
+                android:layout_marginBottom="14dp"
+                android:background="@drawable/isi_data_input"
+                android:drawableStart="@drawable/app_person"
+                android:drawablePadding="10dp"
+                android:drawableTint="@color/brown"
+                android:fontFamily="@font/poppinsmedium"
+                android:hint="Contoh: Budi Santoso"
                 android:includeFontPadding="false"
-                android:inputType="numberDecimal"
-                android:textAlignment="center"
+                android:inputType="textPersonName"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:textColor="@color/darkBrown"
+                android:textColorHint="@color/darkBrown70"
                 android:textCursorDrawable="@null"
                 android:textSize="14sp" />
 
-            <EditText
-                android:id="@+id/tb"
-                android:layout_width="0dp"
-                android:layout_height="50dp"
-                android:layout_marginStart="10dp"
-                android:layout_weight="1"
-                android:background="@drawable/input_button"
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
                 android:fontFamily="@font/poppinssemibold"
-                android:hint="Tinggi Badan (cm)"
+                android:text="Jenis Kelamin"
+                android:textColor="@color/darkBrown"
+                android:textSize="13sp" />
+
+            <RadioGroup
+                android:id="@+id/radioGroup"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="14dp"
+                android:background="@drawable/input_button"
+                android:orientation="horizontal"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp">
+
+                <RadioButton
+                    android:id="@+id/cowo"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:buttonTint="@color/blue"
+                    android:fontFamily="@font/poppinssemibold"
+                    android:includeFontPadding="false"
+                    android:text="Laki-Laki"
+                    android:textColor="@color/darkBrown"
+                    android:textSize="14sp" />
+
+                <RadioButton
+                    android:id="@+id/cewe"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:buttonTint="@color/pink"
+                    android:fontFamily="@font/poppinssemibold"
+                    android:includeFontPadding="false"
+                    android:text="Perempuan"
+                    android:textColor="@color/darkBrown"
+                    android:textSize="14sp" />
+            </RadioGroup>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:fontFamily="@font/poppinssemibold"
+                android:text="Tanggal Lahir (Usia 0–5 Tahun)"
+                android:textColor="@color/darkBrown"
+                android:textSize="13sp" />
+
+            <EditText
+                android:id="@+id/tanggalLahir"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginBottom="14dp"
+                android:background="@drawable/isi_data_input"
+                android:clickable="true"
+                android:drawableStart="@drawable/app_calendar"
+                android:drawablePadding="10dp"
+                android:drawableTint="@color/brown"
+                android:focusable="false"
+                android:fontFamily="@font/poppinsmedium"
+                android:hint="Ketuk untuk pilih tanggal lahir"
                 android:includeFontPadding="false"
-                android:inputType="numberDecimal"
-                android:textAlignment="center"
-                android:textCursorDrawable="@null"
+                android:inputType="none"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:textColor="@color/darkBrown"
+                android:textColorHint="@color/darkBrown70"
                 android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:fontFamily="@font/poppinssemibold"
+                android:text="Berat &amp; Tinggi Badan Saat Lahir"
+                android:textColor="@color/darkBrown"
+                android:textSize="13sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:orientation="horizontal">
+
+                <EditText
+                    android:id="@+id/bb"
+                    android:layout_width="0dp"
+                    android:layout_height="50dp"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/isi_data_input"
+                    android:fontFamily="@font/poppinsmedium"
+                    android:hint="Berat (kg)"
+                    android:includeFontPadding="false"
+                    android:inputType="numberDecimal"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:textAlignment="center"
+                    android:textColor="@color/darkBrown"
+                    android:textColorHint="@color/darkBrown70"
+                    android:textCursorDrawable="@null"
+                    android:textSize="14sp" />
+
+                <EditText
+                    android:id="@+id/tb"
+                    android:layout_width="0dp"
+                    android:layout_height="50dp"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/isi_data_input"
+                    android:fontFamily="@font/poppinsmedium"
+                    android:hint="Tinggi (cm)"
+                    android:includeFontPadding="false"
+                    android:inputType="numberDecimal"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:textAlignment="center"
+                    android:textColor="@color/darkBrown"
+                    android:textColorHint="@color/darkBrown70"
+                    android:textCursorDrawable="@null"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/fotoAnak"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginBottom="8dp"
+                android:fontFamily="@font/poppinssemibold"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:text="Pilih Foto Anak (Opsional)"
+                android:textAllCaps="false"
+                android:textColor="@color/darkBrown"
+                android:textSize="13sp"
+                app:backgroundTint="@color/lightBrown"
+                app:cornerRadius="12dp"
+                app:icon="@drawable/app_camera"
+                app:iconGravity="textStart"
+                app:iconTint="@color/brown"
+                app:strokeColor="@color/borderNeutral"
+                app:strokeWidth="1dp" />
+
+            <TextView
+                android:id="@+id/lihatFoto"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginBottom="10dp"
+                android:fontFamily="@font/poppinssemibold"
+                android:includeFontPadding="false"
+                android:padding="4dp"
+                android:text="@string/lihat_foto"
+                android:textColor="@color/brown"
+                android:textSize="13sp"
+                android:visibility="gone" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAdd"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="8dp"
+                android:fontFamily="@font/poppinsbold"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:text="Simpan Profil Anak"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="15sp"
+                app:backgroundTint="@color/brown"
+                app:cornerRadius="14dp" />
 
         </LinearLayout>
-
-        <Button
-            android:id="@+id/fotoAnak"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:background="@drawable/input_box"
-            android:drawableStart="@drawable/app_camera"
-            android:drawablePadding="5dp"
-            android:drawableTint="@color/brown"
-            android:elevation="10dp"
-            android:fontFamily="@font/poppinsbold"
-            android:includeFontPadding="false"
-            android:paddingStart="10dp"
-            android:paddingEnd="10dp"
-            android:text="Foto Anak"
-            android:textColor="@color/brown"
-            android:textSize="14sp" />
-
-        <TextView
-            android:id="@+id/lihatFoto"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:layout_marginTop="5dp"
-            android:layout_marginBottom="30dp"
-            android:fontFamily="@font/poppinsmedium"
-            android:includeFontPadding="false"
-            android:text="@string/lihat_foto"
-            android:textColor="@color/black"
-            android:textSize="16sp" />
-
-        <Button
-            android:id="@+id/btnAdd"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:layout_marginStart="50dp"
-            android:layout_marginEnd="50dp"
-            android:layout_marginBottom="10dp"
-            android:background="@drawable/input_button"
-            android:fontFamily="@font/poppinsbold"
-            android:includeFontPadding="false"
-            android:text="TAMBAH DATA"
-            android:textColor="@color/black"
-            android:textSize="14sp" />
-
-    </LinearLayout>
-</androidx.cardview.widget.CardView>
+    </ScrollView>
+</com.google.android.material.card.MaterialCardView>

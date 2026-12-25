@@ -2,158 +2,188 @@ package com.skidotrack.skidotrack.activities
 
 import android.annotation.SuppressLint
 import android.os.Bundle
+import android.util.Log
+import android.view.View
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.google.firebase.Firebase
-import com.google.firebase.firestore.firestore
-import com.skidotrack.skidotrack.R
 import com.skidotrack.skidotrack.adapters.InputAdapter
 import com.skidotrack.skidotrack.adapters.RecipeAdapter
 import com.skidotrack.skidotrack.databinding.ActivityAddRecipeBinding
 import com.skidotrack.skidotrack.datas.InputItem
 import com.skidotrack.skidotrack.datas.InputMenu
+import com.skidotrack.skidotrack.network.ApiClient
+import com.skidotrack.skidotrack.network.ReplaceHubDetailsRequest
+import com.skidotrack.skidotrack.ui.AppTheme
+import com.skidotrack.skidotrack.ui.ThemePalette
+import kotlinx.coroutines.launch
 
 class AddRecipeActivity : AppCompatActivity() {
     private lateinit var binding: ActivityAddRecipeBinding
+    private lateinit var palette: ThemePalette
 
     @SuppressLint("NotifyDataSetChanged")
     override fun onCreate(savedInstanceState: Bundle?) {
-        setTheme(R.style.Boy)
+        palette = AppTheme.applyActivityTheme(this)
         super.onCreate(savedInstanceState)
         binding = ActivityAddRecipeBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        applyTheme()
 
-        binding.back.setOnClickListener {
-            finish()
-        }
+        val hubId = intent.getIntExtra("hubId", -1)
+        val api = ApiClient.getService(this)
+
+        binding.back.setOnClickListener { finish() }
 
         val inputItems = mutableListOf(InputMenu())
-        val adapter = RecipeAdapter(inputItems)
-        binding.recyclerView.adapter = adapter
+        val adapter = RecipeAdapter(inputItems, palette)
         binding.recyclerView.layoutManager = LinearLayoutManager(this)
+        binding.recyclerView.isNestedScrollingEnabled = false
+        binding.recyclerView.adapter = adapter
 
-        binding.addButton.setOnClickListener {
-            adapter.addItem()
-            binding.recyclerView.scrollToPosition(inputItems.size - 1)
-        }
-        binding.removeButton.setOnClickListener {
-            adapter.removeItem()
-        }
+        binding.addButton.setOnClickListener { adapter.addItem() }
+        binding.removeButton.setOnClickListener { adapter.removeItem() }
 
         val inputNutrisi = mutableListOf(InputItem())
-        val adapterNutrisi = InputAdapter(inputNutrisi)
-        binding.nutrisiRecyclerView.adapter = adapterNutrisi
+        val adapterNutrisi = InputAdapter(inputNutrisi, palette)
         binding.nutrisiRecyclerView.layoutManager = LinearLayoutManager(this)
+        binding.nutrisiRecyclerView.isNestedScrollingEnabled = false
+        binding.nutrisiRecyclerView.adapter = adapterNutrisi
 
-        binding.addNutrisi.setOnClickListener {
-            adapterNutrisi.addItem()
-            binding.nutrisiRecyclerView.scrollToPosition(inputItems.size - 1)
-        }
-        binding.removeNutrisi.setOnClickListener {
-            adapterNutrisi.removeItem()
-        }
+        binding.addNutrisi.setOnClickListener { adapterNutrisi.addItem() }
+        binding.removeNutrisi.setOnClickListener { adapterNutrisi.removeItem() }
 
-        Firebase.firestore.collection("HUB")
-            .document(intent.getStringExtra("hubId").toString())
-            .collection("Recipes").get().addOnSuccessListener {
-                if (it.documents.isNotEmpty()) {
-                    it.documents.forEach { document ->
-                        val inputMenu = InputMenu(
-                            document.getString("namaMasakan").toString(),
-                            document.getString("linkYoutube").toString()
+        if (hubId > 0) {
+            binding.progressBar.visibility = View.VISIBLE
+            lifecycleScope.launch {
+                try {
+                    val item = api.getHubDetail(hubId).item
+                    if (item.recipes.isNotEmpty()) {
+                        inputItems.clear()
+                        inputItems.addAll(
+                            item.recipes.map { InputMenu(it.namaMasakan, it.linkYoutube) }
                         )
-                        inputItems.add(inputMenu)
+                        adapter.notifyDataSetChanged()
                     }
-                    adapter.removeAt(0)
-                    adapter.notifyDataSetChanged()
+                    if (item.nutrisi.isNotEmpty()) {
+                        inputNutrisi.clear()
+                        inputNutrisi.addAll(
+                            item.nutrisi.map { InputItem(it.kandungan, it.jumlah) }
+                        )
+                        adapterNutrisi.notifyDataSetChanged()
+                    }
+                } catch (e: Exception) {
+                    Log.e("AddRecipeActivity", "Failed to load HUB details", e)
+                    Toast.makeText(
+                        this@AddRecipeActivity,
+                        ApiClient.extractErrorMessage(e, "Gagal memuat resep dan nutrisi"),
+                        Toast.LENGTH_SHORT
+                    ).show()
+                } finally {
+                    binding.progressBar.visibility = View.GONE
                 }
             }
-
-        Firebase.firestore.collection("HUB")
-            .document(intent.getStringExtra("hubId").toString())
-            .collection("Nutrisi").get().addOnSuccessListener {
-                if (it.documents.isNotEmpty()) {
-                    it.documents.forEach { document ->
-                        val inputItem = InputItem(
-                            document.getString("kandungan").toString(),
-                            document.getString("jumlah").toString()
-                        )
-                        inputNutrisi.add(inputItem)
-                    }
-                    adapterNutrisi.removeAt(0)
-                    adapterNutrisi.notifyDataSetChanged()
-                }
-            }
+        }
 
         binding.kirim.setOnClickListener {
-            binding.kirim.isEnabled = false
-
-            if (inputItems.any { it.namaMasakan.isEmpty() || it.linkYoutube.isEmpty() }) {
-                Toast.makeText(this, "Mohon isi semua kolom!", Toast.LENGTH_SHORT).show()
-                binding.kirim.isEnabled = true
+            if (hubId <= 0) {
+                Toast.makeText(this, "ID bahan HUB tidak valid.", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
-            if (inputItems.any() { it.linkYoutube.isEmpty() } ||
-                inputItems.any() { !it.linkYoutube.contains("https://youtu.be/") }
-            ) {
-                Toast.makeText(this, "Mohon masukkan link youtube yang valid!", Toast.LENGTH_SHORT)
+            if (inputNutrisi.any { it.kandungan.isBlank() != it.jumlah.isBlank() }) {
+                Toast.makeText(this, "Lengkapi semua kolom kandungan dan nilai gizi!", Toast.LENGTH_SHORT)
                     .show()
-                binding.kirim.isEnabled = true
                 return@setOnClickListener
             }
 
-            if (inputNutrisi.any { it.kandungan.isEmpty() }) {
-                Toast.makeText(this, "Mohon isi semua kolom nutrisi!", Toast.LENGTH_SHORT).show()
-                binding.kirim.isEnabled = true
+            val validNutrisi = inputNutrisi
+                .filter { it.kandungan.isNotBlank() && it.jumlah.isNotBlank() }
+                .map { InputItem(it.kandungan.trim(), it.jumlah.trim()) }
+
+            if (validNutrisi.isEmpty()) {
+                Toast.makeText(this, "Mohon isi minimal satu kandungan nutrisi!", Toast.LENGTH_SHORT)
+                    .show()
                 return@setOnClickListener
             }
 
-            if (inputNutrisi.any { it.jumlah.isEmpty() }) {
-                Toast.makeText(this, "Mohon isi semua kolom kandungan!", Toast.LENGTH_SHORT).show()
-                binding.kirim.isEnabled = true
+            if (inputItems.any { it.namaMasakan.isBlank() != it.linkYoutube.isBlank() }) {
+                Toast.makeText(
+                    this,
+                    "Lengkapi nama masakan dan link YouTube pada baris resep!",
+                    Toast.LENGTH_SHORT
+                ).show()
                 return@setOnClickListener
             }
 
-            val db = Firebase.firestore
-            db.collection("HUB")
-                .document(intent.getStringExtra("hubId").toString())
-                .get().addOnSuccessListener {
-                    var index = 0
-                    inputItems.forEach { inputMenu ->
-                        val recipeMap = hashMapOf(
-                            "id" to index,
-                            "namaMasakan" to inputMenu.namaMasakan,
-                            "linkYoutube" to inputMenu.linkYoutube
+            val validRecipes = inputItems
+                .filter { it.namaMasakan.isNotBlank() && it.linkYoutube.isNotBlank() }
+                .map { InputMenu(it.namaMasakan.trim(), it.linkYoutube.trim()) }
+
+            if (validRecipes.any { !isValidYouTubeUrl(it.linkYoutube) }) {
+                Toast.makeText(this, "Mohon masukkan link YouTube yang valid!", Toast.LENGTH_SHORT)
+                    .show()
+                return@setOnClickListener
+            }
+
+            binding.kirim.isEnabled = false
+            lifecycleScope.launch {
+                try {
+                    api.replaceHubDetails(
+                        hubId = hubId,
+                        request = ReplaceHubDetailsRequest(
+                            nutrisi = validNutrisi,
+                            recipes = validRecipes
                         )
-                        db.collection("HUB")
-                            .document(intent.getStringExtra("hubId").toString())
-                            .collection("Recipes")
-                            .document(index.toString())
-                            .set(recipeMap)
-                        index++
-                    }
-
-                    var indexNutrisi = 0
-                    inputNutrisi.forEach { inputItem ->
-                        val nutrisiMap = hashMapOf(
-                            "id" to indexNutrisi,
-                            "kandungan" to inputItem.kandungan,
-                            "jumlah" to inputItem.jumlah
-                        )
-                        db.collection("HUB")
-                            .document(intent.getStringExtra("hubId").toString())
-                            .collection("Nutrisi")
-                            .document(indexNutrisi.toString())
-                            .set(nutrisiMap)
-                        indexNutrisi++
-                    }
-
-                    Toast.makeText(this, "Menu Mpasi Berhasil Ditambahkan!", Toast.LENGTH_SHORT)
-                        .show()
+                    )
+                    Toast.makeText(
+                        this@AddRecipeActivity,
+                        "Data nutrisi & menu MPASI berhasil disimpan!",
+                        Toast.LENGTH_SHORT
+                    ).show()
                     finish()
+                } catch (e: Exception) {
+                    Log.e("AddRecipeActivity", "Failed to save HUB details", e)
+                    Toast.makeText(
+                        this@AddRecipeActivity,
+                        ApiClient.extractErrorMessage(e, "Gagal menyimpan resep dan nutrisi"),
+                        Toast.LENGTH_SHORT
+                    ).show()
+                    binding.kirim.isEnabled = true
                 }
+            }
+        }
+    }
+
+    private fun isValidYouTubeUrl(url: String): Boolean {
+        val u = url.trim()
+        return u.startsWith("https://youtu.be/") ||
+            u.startsWith("http://youtu.be/") ||
+            u.startsWith("https://www.youtube.com/watch?v=") ||
+            u.startsWith("https://youtube.com/watch?v=") ||
+            u.startsWith("https://m.youtube.com/watch?v=") ||
+            u.startsWith("https://www.youtube.com/shorts/")
+    }
+
+    private fun applyTheme() {
+        val dark = palette.darkColor(this)
+        val darkTint = palette.colorStateList(this, palette.dark)
+
+        binding.main.setBackgroundColor(palette.bgColor(this))
+        binding.back.setCardBackgroundColor(dark)
+        binding.kirim.background = AppTheme.roundedFill(this, palette.primary, 10f)
+        binding.labelNutrisi.setTextColor(dark)
+        binding.labelResep.setTextColor(dark)
+
+        listOf(
+            binding.addNutrisi,
+            binding.removeNutrisi,
+            binding.addButton,
+            binding.removeButton,
+        ).forEach { btn ->
+            btn.background = AppTheme.roundedOutline(this, palette.dark, 10f, 2f)
+            btn.imageTintList = darkTint
         }
     }
 }

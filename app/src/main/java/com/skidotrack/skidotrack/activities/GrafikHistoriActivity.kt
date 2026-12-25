@@ -2,76 +2,79 @@ package com.skidotrack.skidotrack.activities
 
 import android.annotation.SuppressLint
 import android.os.Bundle
+import android.util.Log
+import android.view.View
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.google.firebase.Firebase
-import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.firestore.DocumentChange
-import com.google.firebase.firestore.Query
-import com.google.firebase.firestore.firestore
-import com.skidotrack.skidotrack.R
 import com.skidotrack.skidotrack.adapters.HistoriAdapter
 import com.skidotrack.skidotrack.databinding.ActivityGrafikHistoriBinding
 import com.skidotrack.skidotrack.datas.Histori
+import com.skidotrack.skidotrack.network.ApiClient
+import com.skidotrack.skidotrack.network.toHistori
+import com.skidotrack.skidotrack.ui.AppTheme
+import com.skidotrack.skidotrack.ui.ThemePalette
+import kotlinx.coroutines.launch
 
 class GrafikHistoriActivity : AppCompatActivity() {
     private lateinit var binding: ActivityGrafikHistoriBinding
-
-    private val db = Firebase.firestore
+    private lateinit var palette: ThemePalette
 
     private lateinit var data: ArrayList<Histori>
     private lateinit var adapter: HistoriAdapter
+
     override fun onCreate(savedInstanceState: Bundle?) {
-        if (intent.extras?.getString("jkAnak").toString() == "Laki-Laki") {
-            setTheme(R.style.Boy)
-        } else {
-            setTheme(R.style.Girl)
-        }
+        palette = AppTheme.applyActivityTheme(this)
         super.onCreate(savedInstanceState)
         binding = ActivityGrafikHistoriBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        theme()
+        applyTheme()
 
-        binding.back.setOnClickListener {
-            finish()
-        }
+        binding.back.setOnClickListener { finish() }
 
         binding.recyclerView.layoutManager = LinearLayoutManager(this)
         binding.recyclerView.setHasFixedSize(true)
         data = ArrayList()
         adapter = HistoriAdapter(this, data, intent.extras?.getString("jkAnak").toString())
         binding.recyclerView.adapter = adapter
-        eventChangeListener()
-    }
 
-    @SuppressLint("NotifyDataSetChanged")
-    private fun eventChangeListener() {
-        db.collection("Users").document(FirebaseAuth.getInstance().currentUser!!.uid)
-            .collection("DataAnak")
-            .document(intent.extras?.getString("namaAnak").toString())
-            .collection("DataMingguan")
-            .orderBy("id", Query.Direction.DESCENDING)
-            .addSnapshotListener { value, _ ->
-                for (dc: DocumentChange in value!!.documentChanges) {
-                    if (dc.type == DocumentChange.Type.ADDED) {
-                        val datas = dc.document.toObject(Histori::class.java)
-                        data.add(datas)
-                    }
-                }
-                adapter.notifyDataSetChanged()
-            }
-    }
-
-    private fun theme() {
-        if (intent.extras?.getString("jkAnak").toString() != "Laki-Laki") {
-            binding.tvDialog.setTextColor(getColor(R.color.darkPink))
-            binding.back.setCardBackgroundColor(getColor(R.color.pink))
-            binding.main.setBackgroundColor(getColor(R.color.bgCewe))
+        val childId = intent.getStringExtra("childId").orEmpty()
+        if (childId.isNotBlank()) {
+            loadHistory(childId)
         }
     }
 
-    override fun onBackPressed() {
-        super.onBackPressed()
-        finish()
+    @SuppressLint("NotifyDataSetChanged")
+    private fun loadHistory(childId: String) {
+        binding.progressBar.visibility = View.VISIBLE
+        binding.emptyState.visibility = View.GONE
+        lifecycleScope.launch {
+            try {
+                val records = ApiClient.getService(this@GrafikHistoriActivity)
+                    .listGrowthRecords(childId, "desc").records
+                data.clear()
+                data.addAll(records.map { it.toHistori() })
+                adapter.notifyDataSetChanged()
+                binding.emptyState.visibility = if (data.isEmpty()) View.VISIBLE else View.GONE
+            } catch (e: Exception) {
+                Log.e("GrafikHistoriActivity", "Failed to load growth history", e)
+                Toast.makeText(
+                    this@GrafikHistoriActivity,
+                    ApiClient.extractErrorMessage(e, "Gagal memuat riwayat"),
+                    Toast.LENGTH_SHORT
+                ).show()
+            } finally {
+                binding.progressBar.visibility = View.GONE
+            }
+        }
+    }
+
+    private fun applyTheme() {
+        val darkColor = palette.darkColor(this)
+        binding.main.setBackgroundColor(palette.bgColor(this))
+        binding.back.setCardBackgroundColor(darkColor)
+        binding.tvDialog.setTextColor(darkColor)
+        binding.emptyState.setTextColor(palette.darkHintColor(this))
     }
 }

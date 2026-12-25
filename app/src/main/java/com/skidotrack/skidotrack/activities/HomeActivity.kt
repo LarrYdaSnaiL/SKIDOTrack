@@ -1,15 +1,15 @@
 package com.skidotrack.skidotrack.activities
 
+import android.content.Intent
 import android.os.Build
 import android.os.Bundle
 import android.util.Log
+import android.widget.Toast
+import androidx.activity.OnBackPressedCallback
 import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
-import com.bumptech.glide.Glide
-import com.google.firebase.Firebase
-import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.firestore.firestore
+import androidx.lifecycle.lifecycleScope
 import com.skidotrack.skidotrack.R
 import com.skidotrack.skidotrack.databinding.ActivityHomeBinding
 import com.skidotrack.skidotrack.fragments.EduFragment
@@ -18,93 +18,125 @@ import com.skidotrack.skidotrack.fragments.GrafikFragment
 import com.skidotrack.skidotrack.fragments.ProfilFragment
 import com.skidotrack.skidotrack.functions.calculateAge
 import com.skidotrack.skidotrack.functions.calculateAge24
-import nl.joery.animatedbottombar.AnimatedBottomBar
+import com.skidotrack.skidotrack.network.ApiClient
+import com.skidotrack.skidotrack.network.SessionManager
+import com.skidotrack.skidotrack.ui.AppTheme
+import com.skidotrack.skidotrack.ui.ThemePalette
+import kotlinx.coroutines.launch
 
 class HomeActivity : AppCompatActivity() {
     private lateinit var binding: ActivityHomeBinding
+    private lateinit var palette: ThemePalette
+    private var currentTabId = R.id.grafik
 
     @RequiresApi(Build.VERSION_CODES.O)
     override fun onCreate(savedInstanceState: Bundle?) {
-        if (intent.extras?.getString("jkAnak") == "Laki-Laki") {
-            setTheme(R.style.Boy)
-        } else {
-            setTheme(R.style.Girl)
-        }
+        palette = AppTheme.applyActivityTheme(this)
         super.onCreate(savedInstanceState)
         binding = ActivityHomeBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        theme()
-        replaceFragment(GrafikFragment())
+        applyTheme()
 
-        Firebase.firestore.collection("Users")
-            .document(FirebaseAuth.getInstance().currentUser?.uid!!)
-            .collection("DataAnak")
-            .document(intent.extras?.getString("namaAnak").toString())
-            .get().addOnSuccessListener {
-                Glide.with(this)
-                    .load(it.data?.get("fotoAnak").toString())
-                    .into(binding.foto)
-                binding.namaAnak.text = it.data?.get("namaLengkap").toString()
+        val childId = intent.getStringExtra("childId").orEmpty()
+        if (childId.isNotBlank()) {
+            SessionManager(this).saveSelectedChildId(childId)
+        }
 
-                val tanggalLahir = it.data?.get("tanggalLahir").toString()
-                val umur = if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
-                    calculateAge24(tanggalLahir, this)
-                } else {
-                    calculateAge(tanggalLahir)
+        if (savedInstanceState == null) {
+            binding.botnav.selectedItemId = R.id.grafik
+            switchTab(R.id.grafik)
+        }
+
+        val openChildPicker = {
+            val intent = Intent(this, DataAnakActivity::class.java)
+            intent.putExtra(DataAnakActivity.EXTRA_FROM_HOME, true)
+            startActivity(intent)
+        }
+        binding.atas.setOnClickListener { openChildPicker() }
+        binding.btnGantiAnak.setOnClickListener { openChildPicker() }
+
+        binding.namaAnak.text = intent.getStringExtra("namaAnak").orEmpty()
+        AppTheme.loadAvatar(binding.foto, null, palette, paddingDp = 11f)
+
+        if (childId.isNotBlank()) {
+            lifecycleScope.launch {
+                try {
+                    val child = ApiClient.getService(this@HomeActivity).getChild(childId).child
+                    AppTheme.loadAvatar(binding.foto, child.fotoAnak, palette, paddingDp = 11f)
+                    binding.namaAnak.text = child.namaLengkap
+
+                    val umur = if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
+                        calculateAge24(child.tanggalLahir, this@HomeActivity)
+                    } else {
+                        calculateAge(child.tanggalLahir)
+                    }
+                    binding.umurAnak.text = AppTheme.formatFriendlyAge(umur[0], umur[1], umur[2])
+                } catch (e: Exception) {
+                    Log.e("HomeActivity", "Failed to load child header", e)
+                    Toast.makeText(
+                        this@HomeActivity,
+                        ApiClient.extractErrorMessage(e, "Gagal memuat data anak"),
+                        Toast.LENGTH_SHORT
+                    ).show()
                 }
-                binding.tahunAnak.text = "${umur[0]} Tahun"
-                binding.bulanAnak.text = "${umur[1]} Bulan"
-                binding.hariAnak.text = "${umur[2]} Hari"
             }
-            .addOnFailureListener { exception ->
-                Log.w("SKiRROR", "Error getting documents: ", exception)
-            }
+        }
 
-        binding.botnav.setOnTabSelectListener(object : AnimatedBottomBar.OnTabSelectListener {
-            override fun onTabSelected(
-                lastIndex: Int,
-                lastTab: AnimatedBottomBar.Tab?,
-                newIndex: Int,
-                newTab: AnimatedBottomBar.Tab
-            ) {
-                when (newIndex) {
-                    0 -> replaceFragment(ForumFragment())
-                    1 -> replaceFragment(GrafikFragment())
-                    2 -> replaceFragment(EduFragment())
-                    3 -> replaceFragment(ProfilFragment())
+        binding.botnav.setOnItemSelectedListener { item ->
+            if (item.itemId != currentTabId) {
+                switchTab(item.itemId)
+            }
+            true
+        }
+
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                if (currentTabId != R.id.grafik) {
+                    binding.botnav.selectedItemId = R.id.grafik
+                } else {
+                    finish()
                 }
             }
         })
     }
 
-    private fun replaceFragment(fragment: Fragment) {
-        val fragmentManager = supportFragmentManager
-        val fragmentTransaction = fragmentManager.beginTransaction()
+    private fun switchTab(menuItemId: Int) {
+        currentTabId = menuItemId
+        val tag = "tab_$menuItemId"
+        val fm = supportFragmentManager
+        val tx = fm.beginTransaction()
+            .setCustomAnimations(android.R.anim.fade_in, android.R.anim.fade_out)
 
-        fragmentTransaction.replace(R.id.FrameLayout, fragment)
-        fragmentTransaction.commit()
-    }
+        fm.fragments.forEach { if (it.isVisible) tx.hide(it) }
 
-    private fun theme() {
-        if (intent.extras?.getString("jkAnak") != "Laki-Laki") {
-            binding.main.setBackgroundColor(getColor(R.color.bgCewe))
-
-            binding.botnav.setBackgroundColor(getColor(R.color.lightPink))
-            binding.botnav.indicatorColor = getColor(R.color.bgCewe)
-            binding.botnav.tabColor = getColor(R.color.white)
-            binding.botnav.tabColorSelected = getColor(R.color.darkPink)
-
-            binding.atas.setBackgroundResource(R.drawable.home_user_cewe)
-            binding.namaAnak.setTextColor(getColor(R.color.darkPink))
-            binding.tahunAnak.setTextColor(getColor(R.color.darkPink))
-            binding.garis1.setTextColor(getColor(R.color.darkPink))
-            binding.bulanAnak.setTextColor(getColor(R.color.darkPink))
-            binding.garis2.setTextColor(getColor(R.color.darkPink))
-            binding.hariAnak.setTextColor(getColor(R.color.darkPink))
+        val existing = fm.findFragmentByTag(tag)
+        if (existing != null) {
+            tx.show(existing)
+        } else {
+            val fragment: Fragment = when (menuItemId) {
+                R.id.grafik -> GrafikFragment()
+                R.id.edunutri -> EduFragment()
+                R.id.forum -> ForumFragment()
+                else -> ProfilFragment()
+            }
+            tx.add(R.id.FrameLayout, fragment, tag)
         }
+        tx.commit()
     }
 
-    override fun onBackPressed() {
-        //        Do Nothing
+    private fun applyTheme() {
+        val dark = palette.darkColor(this)
+        val hint = palette.darkHintColor(this)
+        val border = palette.borderColor(this)
+
+        binding.main.setBackgroundColor(palette.bgColor(this))
+        binding.headerDivider.setBackgroundColor(border)
+        binding.navDivider.setBackgroundColor(border)
+        binding.namaAnak.setTextColor(dark)
+        binding.umurAnak.setTextColor(hint)
+        binding.btnGantiAnak.background = AppTheme.roundedFill(this, palette.softSurface, 12f)
+        binding.btnGantiAnak.setTextColor(dark)
+
+        AppTheme.styleBottomNav(binding.botnav, palette)
     }
 }

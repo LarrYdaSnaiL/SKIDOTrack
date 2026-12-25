@@ -2,23 +2,23 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
 
     <item
+        android:id="@+id/grafik"
+        android:icon="@drawable/botnav_data_ortu"
+        android:title="Orang Tua" />
+
+    <item
+        android:id="@+id/edunutri"
+        android:icon="@drawable/botnav_edunutri"
+        android:title="Edukasi" />
+
+    <item
         android:id="@+id/forum"
         android:icon="@drawable/botnav_forum"
         android:title="Forum" />
 
     <item
-        android:id="@+id/grafik"
-        android:icon="@drawable/botnav_data_ortu"
-        android:title="Data Orang Tua" />
-
-    <item
-        android:id="@+id/edunutri"
-        android:icon="@drawable/botnav_edunutri"
-        android:title="EduNutri" />
-
-    <item
         android:id="@+id/profil"
         android:icon="@drawable/botnav_profile"
-        android:title="Profil Saya" />
+        android:title="Profil" />
 
 </menu>

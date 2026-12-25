@@ -1,114 +1,308 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
+    android:fillViewport="true"
     tools:context=".fragments.ProfilFragment">
 
-    <TextView
-        android:id="@+id/tvAnak"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_margin="10dp"
-        android:background="@drawable/profil_tv_cowo"
-        android:fontFamily="@font/poppinsbold"
-        android:includeFontPadding="false"
-        android:padding="3dp"
-        android:text="Kelola Profil Anak"
-        android:textAlignment="center"
-        android:textColor="@color/white"
-        android:textSize="16sp" />
+        android:orientation="vertical"
+        android:padding="20dp">
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/recyclerView"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="10dp"
-        android:layout_marginEnd="10dp"
-        tools:itemCount="1"
-        tools:listitem="@layout/list_profil" />
+        <!-- Parent Child Switcher Section -->
+        <LinearLayout
+            android:id="@+id/sectionAnak"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp"
+            android:orientation="vertical">
 
-    <TextView
-        android:id="@+id/pengaturanAkun"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_margin="10dp"
-        android:background="@drawable/profil_tv_cowo"
-        android:fontFamily="@font/poppinsbold"
-        android:includeFontPadding="false"
-        android:paddingStart="15dp"
-        android:paddingTop="3dp"
-        android:paddingEnd="15dp"
-        android:paddingBottom="3dp"
-        android:text="Pengaturan Akun"
-        android:textColor="@color/white"
-        android:textSize="16sp" />
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp">
 
-    <TextView
-        android:id="@+id/privacyPolicy"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="10dp"
-        android:layout_marginEnd="10dp"
-        android:layout_marginBottom="10dp"
-        android:background="@drawable/profil_tv_cowo"
-        android:fontFamily="@font/poppinsbold"
-        android:includeFontPadding="false"
-        android:paddingStart="15dp"
-        android:paddingTop="3dp"
-        android:paddingEnd="15dp"
-        android:paddingBottom="3dp"
-        android:text="Privacy Policy"
-        android:textColor="@color/white"
-        android:textSize="16sp" />
+                <TextView
+                    android:id="@+id/tvSectionAnak"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentStart="true"
+                    android:layout_centerVertical="true"
+                    android:fontFamily="@font/poppinsbold"
+                    android:text="Profil Si Kecil"
+                    android:textColor="@color/darkBrown"
+                    android:textSize="16sp" />
 
+                <TextView
+                    android:id="@+id/tvAnak"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:fontFamily="@font/poppinssemibold"
+                    android:includeFontPadding="false"
+                    android:paddingStart="12dp"
+                    android:paddingTop="6dp"
+                    android:paddingEnd="12dp"
+                    android:paddingBottom="6dp"
+                    android:text="Kelola Semua ›"
+                    android:textColor="@color/darkBrown"
+                    android:textSize="12sp" />
+            </RelativeLayout>
 
-    <TextView
-        android:id="@+id/bantuan"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="10dp"
-        android:layout_marginEnd="10dp"
-        android:layout_marginBottom="10dp"
-        android:background="@drawable/profil_tv_cowo"
-        android:fontFamily="@font/poppinsbold"
-        android:includeFontPadding="false"
-        android:paddingStart="15dp"
-        android:paddingTop="3dp"
-        android:paddingEnd="15dp"
-        android:paddingBottom="3dp"
-        android:text="Bantuan"
-        android:textColor="@color/white"
-        android:textSize="16sp" />
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clipToPadding="false"
+                tools:itemCount="2"
+                tools:listitem="@layout/list_profil" />
+        </LinearLayout>
 
-    <TextView
-        android:id="@+id/keluar"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="10dp"
-        android:layout_marginEnd="10dp"
-        android:layout_marginBottom="10dp"
-        android:background="@drawable/profil_tv_cowo"
-        android:fontFamily="@font/poppinsbold"
-        android:includeFontPadding="false"
-        android:paddingStart="15dp"
-        android:paddingTop="3dp"
-        android:paddingEnd="15dp"
-        android:paddingBottom="3dp"
-        android:text="Keluar"
-        android:textColor="@color/white"
-        android:textSize="16sp" />
+        <TextView
+            android:id="@+id/tvSectionMenu"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:fontFamily="@font/poppinsbold"
+            android:text="Akun &amp; Bantuan"
+            android:textColor="@color/darkBrown"
+            android:textSize="16sp" />
 
-    <TextView
-        android:id="@+id/privacy"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="bottom|center_horizontal"
-        android:layout_marginBottom="10dp"
-        android:fontFamily="@font/poppinsregular"
-        android:includeFontPadding="false"
-        android:text="@string/privacy_policy"
-        android:textColor="@color/darkBlue"
-        android:textSize="12sp" />
-</LinearLayout>
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardMenu"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="18dp"
+            app:cardBackgroundColor="@color/white"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="2dp"
+            app:strokeColor="@color/borderNeutral"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- Pengaturan Akun -->
+                <LinearLayout
+                    android:id="@+id/pengaturanAkun"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="?attr/selectableItemBackground"
+                    android:gravity="center_vertical"
+                    android:minHeight="62dp"
+                    android:orientation="horizontal"
+                    android:paddingStart="16dp"
+                    android:paddingTop="12dp"
+                    android:paddingEnd="16dp"
+                    android:paddingBottom="12dp">
+
+                    <ImageView
+                        android:id="@+id/icPengaturan"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:padding="8dp"
+                        android:src="@drawable/app_person"
+                        tools:ignore="ContentDescription" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="14dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvPengaturanTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/poppinssemibold"
+                            android:includeFontPadding="false"
+                            android:text="Pengaturan Akun"
+                            android:textColor="@color/darkBrown"
+                            android:textSize="15sp" />
+
+                        <TextView
+                            android:id="@+id/tvPengaturanSub"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:fontFamily="@font/poppinsregular"
+                            android:text="Ubah nama, email, foto, atau alamat"
+                            android:textColor="@color/darkBrown70"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/chev1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/poppinsbold"
+                        android:text="›"
+                        android:textColor="@color/brown"
+                        android:textSize="22sp" />
+                </LinearLayout>
+
+                <View
+                    android:id="@+id/div1"
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginEnd="16dp"
+                    android:background="@color/borderNeutral" />
+
+                <!-- Bantuan -->
+                <LinearLayout
+                    android:id="@+id/bantuan"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="?attr/selectableItemBackground"
+                    android:gravity="center_vertical"
+                    android:minHeight="62dp"
+                    android:orientation="horizontal"
+                    android:paddingStart="16dp"
+                    android:paddingTop="12dp"
+                    android:paddingEnd="16dp"
+                    android:paddingBottom="12dp">
+
+                    <ImageView
+                        android:id="@+id/icBantuan"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:padding="8dp"
+                        android:src="@drawable/app_email"
+                        tools:ignore="ContentDescription" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="14dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvBantuanTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/poppinssemibold"
+                            android:includeFontPadding="false"
+                            android:text="Bantuan"
+                            android:textColor="@color/darkBrown"
+                            android:textSize="15sp" />
+
+                        <TextView
+                            android:id="@+id/tvBantuanSub"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:fontFamily="@font/poppinsregular"
+                            android:text="Hubungi tim SKiDOTrack melalui email"
+                            android:textColor="@color/darkBrown70"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/chev2"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/poppinsbold"
+                        android:text="›"
+                        android:textColor="@color/brown"
+                        android:textSize="22sp" />
+                </LinearLayout>
+
+                <View
+                    android:id="@+id/div2"
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginEnd="16dp"
+                    android:background="@color/borderNeutral" />
+
+                <!-- Kebijakan Privasi -->
+                <LinearLayout
+                    android:id="@+id/privacy"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="?attr/selectableItemBackground"
+                    android:gravity="center_vertical"
+                    android:minHeight="62dp"
+                    android:orientation="horizontal"
+                    android:paddingStart="16dp"
+                    android:paddingTop="12dp"
+                    android:paddingEnd="16dp"
+                    android:paddingBottom="12dp">
+
+                    <ImageView
+                        android:id="@+id/icPrivacy"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:padding="8dp"
+                        android:src="@drawable/grafik_info"
+                        tools:ignore="ContentDescription" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="14dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvPrivacyTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/poppinssemibold"
+                            android:includeFontPadding="false"
+                            android:text="Kebijakan Privasi"
+                            android:textColor="@color/darkBrown"
+                            android:textSize="15sp" />
+
+                        <TextView
+                            android:id="@+id/tvPrivacySub"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:fontFamily="@font/poppinsregular"
+                            android:text="Informasi perlindungan data akun"
+                            android:textColor="@color/darkBrown70"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/chev3"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/poppinsbold"
+                        android:text="›"
+                        android:textColor="@color/brown"
+                        android:textSize="22sp" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/keluar"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:fontFamily="@font/poppinsbold"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:text="Keluar dari Akun"
+            android:textAllCaps="false"
+            android:textColor="@color/red"
+            android:textSize="15sp"
+            app:backgroundTint="@color/redSoftBg"
+            app:cornerRadius="14dp"
+            app:strokeColor="@color/red"
+            app:strokeWidth="1dp" />
+
+    </LinearLayout>
+</ScrollView>

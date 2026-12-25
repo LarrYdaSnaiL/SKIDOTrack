@@ -1,270 +1,70 @@
 package com.skidotrack.skidotrack.activities
 
-import android.app.Activity
-import android.content.Context
-import android.content.res.ColorStateList
 import android.net.Uri
-import android.os.Build
 import android.os.Bundle
 import android.util.Log
 import android.view.View
-import android.view.inputmethod.InputMethodManager
+import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
-import androidx.appcompat.content.res.AppCompatResources
-import androidx.documentfile.provider.DocumentFile
-import com.google.firebase.Firebase
-import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.database.DataSnapshot
-import com.google.firebase.database.DatabaseError
-import com.google.firebase.database.ValueEventListener
-import com.google.firebase.database.database
-import com.google.firebase.firestore.firestore
-import com.google.firebase.storage.storage
-import com.skidotrack.skidotrack.R
+import androidx.lifecycle.lifecycleScope
 import com.skidotrack.skidotrack.databinding.ActivityAddForumBinding
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
+import com.skidotrack.skidotrack.functions.hideKeyboard
+import com.skidotrack.skidotrack.network.ApiClient
+import com.skidotrack.skidotrack.network.toTextPart
+import com.skidotrack.skidotrack.network.uriToImagePart
+import com.skidotrack.skidotrack.ui.AppTheme
+import com.skidotrack.skidotrack.ui.ThemePalette
+import kotlinx.coroutines.launch
 
 class AddForumActivity : AppCompatActivity() {
     private lateinit var binding: ActivityAddForumBinding
+    private lateinit var palette: ThemePalette
 
-    private var db = Firebase.firestore
-    private var dbRef = Firebase.database.reference
-    private var str = Firebase.storage.reference
+    private var pUri: Uri? = null
 
-    private var namaFile: String? = null
-    private lateinit var pUri: Uri
-    private var value: Boolean = false
-
-    @RequiresApi(Build.VERSION_CODES.O)
     override fun onCreate(savedInstanceState: Bundle?) {
-        if (intent.extras?.getString("jkAnak") == "Laki-Laki") {
-            setTheme(R.style.Boy)
-        } else {
-            setTheme(R.style.Girl)
-        }
+        palette = AppTheme.applyActivityTheme(this)
         super.onCreate(savedInstanceState)
         binding = ActivityAddForumBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        theme()
+        applyTheme()
 
-        binding.back.setOnClickListener {
-            finish()
-        }
+        binding.back.setOnClickListener { finish() }
 
         binding.gallery.setOnClickListener {
             picker.launch("image/*")
         }
 
-        val ref = db.collection("Users")
-            .document(FirebaseAuth.getInstance().currentUser!!.uid)
-            .get()
-        var foto: String? = null
-        var nama: String? = null
-
-        ref.addOnSuccessListener {
-            nama = it.data?.get("namaLengkap")?.toString()
-            foto = it.data?.get("fotoOrtu")?.toString()
-        }
-
         binding.kirim.setOnClickListener {
-            binding.kirim.isEnabled = false
             hideKeyboard()
+            val pesan = binding.isiPesan.text.toString().trim()
+            if (pesan.isEmpty()) {
+                binding.isiPesan.error = "Pesan Tidak Boleh Kosong!"
+                return@setOnClickListener
+            }
 
-            val pesan = binding.isiPesan.text.toString()
-
-            val currentTime = SimpleDateFormat("HH:mm", Locale("in", "ID"))
-            val formattedTime = currentTime.format(Date())
-
-            val currentDate = SimpleDateFormat("dd MMMM yyyy", Locale("in", "ID"))
-            val formattedDate = currentDate.format(Date())
-
-            val forumId = getRandomString()
-            dbRef.child("Forum").addListenerForSingleValueEvent(object : ValueEventListener {
-                override fun onDataChange(snapshot: DataSnapshot) {
-                    if (snapshot.exists() && forumId.isNotEmpty()) {
-                        val size = snapshot.childrenCount.toInt()
-
-                        if (pesan.isNotEmpty() && !value) {
-                            Firebase.firestore.collection("Users")
-                                .document(FirebaseAuth.getInstance().currentUser!!.uid)
-                                .get().addOnSuccessListener { fs ->
-                                    if (fs.data?.get("isUser").toString().toBoolean()) {
-                                        val data = hashMapOf(
-                                            "id" to size,
-                                            "idForum" to forumId,
-                                            "isiPesan" to pesan,
-                                            "fotoOrtu" to foto,
-                                            "namaOrtu" to nama,
-                                            "fotoPesan" to null,
-                                            "tanggal" to formattedDate,
-                                            "jam" to formattedTime
-                                        )
-                                        dbRef.child("Forum").child(forumId).setValue(data)
-                                            .addOnCompleteListener {
-                                                finish()
-                                                binding.kirim.isEnabled = true
-                                            }
-                                    } else {
-                                        val data = hashMapOf(
-                                            "id" to size,
-                                            "idForum" to forumId,
-                                            "isiPesan" to pesan,
-                                            "fotoOrtu" to foto,
-                                            "namaOrtu" to nama,
-                                            "status" to fs.data?.get("status").toString(),
-                                            "fotoPesan" to null,
-                                            "tanggal" to formattedDate,
-                                            "jam" to formattedTime
-                                        )
-                                        dbRef.child("Forum").child(forumId).setValue(data)
-                                            .addOnCompleteListener {
-                                                finish()
-                                                binding.kirim.isEnabled = true
-                                            }
-                                    }
-                                }
-                        } else if (pesan.isNotEmpty() && value) {
-                            val storage = str.child("Forum/${forumId}/$namaFile")
-                            storage.putFile(pUri).addOnCompleteListener {
-                                storage.downloadUrl.addOnCompleteListener { task ->
-                                    Firebase.firestore.collection("Users")
-                                        .document(FirebaseAuth.getInstance().currentUser!!.uid)
-                                        .get().addOnSuccessListener { fs ->
-                                            if (fs.data?.get("isUser").toString().toBoolean()) {
-                                                val data = hashMapOf(
-                                                    "id" to size,
-                                                    "idForum" to forumId,
-                                                    "isiPesan" to pesan,
-                                                    "fotoOrtu" to foto,
-                                                    "namaOrtu" to nama,
-                                                    "fotoPesan" to task.result.toString(),
-                                                    "tanggal" to formattedDate,
-                                                    "jam" to formattedTime
-                                                )
-                                                dbRef.child("Forum").child(forumId).setValue(data)
-                                                    .addOnCompleteListener {
-                                                        finish()
-                                                        binding.kirim.isEnabled = true
-                                                    }
-                                            } else {
-                                                val data = hashMapOf(
-                                                    "id" to size,
-                                                    "idForum" to forumId,
-                                                    "isiPesan" to pesan,
-                                                    "fotoOrtu" to foto,
-                                                    "namaOrtu" to nama,
-                                                    "status" to fs.data?.get("status").toString(),
-                                                    "fotoPesan" to task.result.toString(),
-                                                    "tanggal" to formattedDate,
-                                                    "jam" to formattedTime
-                                                )
-                                                dbRef.child("Forum").child(forumId).setValue(data)
-                                                    .addOnCompleteListener {
-                                                        finish()
-                                                        binding.kirim.isEnabled = true
-                                                    }
-                                            }
-                                        }
-                                }
-                            }
-                        } else {
-                            binding.isiPesan.error = "Pesan Tidak Boleh Kosong!"
-                        }
-                    } else {
-                        if (pesan.isNotEmpty() && !value) {
-                            Firebase.firestore.collection("Users")
-                                .document(FirebaseAuth.getInstance().currentUser!!.uid)
-                                .get().addOnSuccessListener { fs ->
-                                    if (fs.data?.get("isUser").toString().toBoolean()) {
-                                        val data = hashMapOf(
-                                            "id" to 0,
-                                            "idForum" to forumId,
-                                            "isiPesan" to pesan,
-                                            "fotoOrtu" to foto,
-                                            "namaOrtu" to nama,
-                                            "fotoPesan" to null,
-                                            "tanggal" to formattedDate,
-                                            "jam" to formattedTime
-                                        )
-                                        dbRef.child("Forum").child(forumId).setValue(data)
-                                            .addOnCompleteListener {
-                                                finish()
-                                            }
-                                    } else {
-                                        val data = hashMapOf(
-                                            "id" to 0,
-                                            "idForum" to forumId,
-                                            "isiPesan" to pesan,
-                                            "fotoOrtu" to foto,
-                                            "namaOrtu" to nama,
-                                            "status" to fs.data?.get("status").toString(),
-                                            "fotoPesan" to null,
-                                            "tanggal" to formattedDate,
-                                            "jam" to formattedTime
-                                        )
-                                        dbRef.child("Forum").child(forumId).setValue(data)
-                                            .addOnCompleteListener {
-                                                finish()
-                                            }
-                                    }
-                                }
-                        } else if (pesan.isNotEmpty() && value) {
-                            val storage = str.child("Forum/${forumId}/$namaFile")
-                            storage.putFile(pUri).addOnCompleteListener {
-                                storage.downloadUrl.addOnCompleteListener { task ->
-                                    Firebase.firestore.collection("Users")
-                                        .document(FirebaseAuth.getInstance().currentUser!!.uid)
-                                        .get().addOnSuccessListener { fs ->
-                                            if (fs.data?.get("isUser").toString().toBoolean()) {
-                                                val data = hashMapOf(
-                                                    "id" to 0,
-                                                    "idForum" to forumId,
-                                                    "isiPesan" to pesan,
-                                                    "fotoOrtu" to foto,
-                                                    "namaOrtu" to nama,
-                                                    "fotoPesan" to task.result.toString(),
-                                                    "tanggal" to formattedDate,
-                                                    "jam" to formattedTime
-                                                )
-                                                dbRef.child("Forum").child(forumId).setValue(data)
-                                                    .addOnCompleteListener {
-                                                        finish()
-                                                    }
-                                            } else {
-                                                val data = hashMapOf(
-                                                    "id" to 0,
-                                                    "idForum" to forumId,
-                                                    "isiPesan" to pesan,
-                                                    "fotoOrtu" to foto,
-                                                    "namaOrtu" to nama,
-                                                    "status" to fs.data?.get("status").toString(),
-                                                    "fotoPesan" to task.result.toString(),
-                                                    "tanggal" to formattedDate,
-                                                    "jam" to formattedTime
-                                                )
-                                                dbRef.child("Forum").child(forumId).setValue(data)
-                                                    .addOnCompleteListener {
-                                                        finish()
-                                                    }
-                                            }
-                                        }
-                                }
-                            }
-                        } else {
-                            binding.isiPesan.error = "Pesan Tidak Boleh Kosong!"
-                        }
-                    }
+            binding.kirim.isEnabled = false
+            binding.kirim.text = "Mengirim..."
+            lifecycleScope.launch {
+                try {
+                    val photoPart = pUri?.let { uriToImagePart(this@AddForumActivity, it, "fotoPesan") }
+                    ApiClient.getService(this@AddForumActivity).createForumPost(
+                        isiPesan = pesan.toTextPart(),
+                        fotoPesan = photoPart
+                    )
+                    finish()
+                } catch (e: Exception) {
+                    Log.e("AddForumActivity", "Failed to create forum post", e)
+                    Toast.makeText(
+                        this@AddForumActivity,
+                        ApiClient.extractErrorMessage(e, "Gagal mengirim pesan"),
+                        Toast.LENGTH_SHORT
+                    ).show()
+                    binding.kirim.isEnabled = true
+                    binding.kirim.text = "Kirim"
                 }
-
-                override fun onCancelled(error: DatabaseError) {
-                    // Handle the error
-                    Log.e("DataAnak", "Error: ${error.message}")
-                }
-            })
+            }
         }
     }
 
@@ -272,53 +72,22 @@ class AddForumActivity : AppCompatActivity() {
         registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
             if (uri != null) {
                 pUri = uri
-                value = true
-
-                namaFile = uri.let { DocumentFile.fromSingleUri(this, it)?.name }
-
                 binding.fotoPesan.visibility = View.VISIBLE
                 binding.fotoPesan.setImageURI(uri)
             }
         }
 
-    private fun theme() {
-        if (intent.extras?.getString("jkAnak") != "Laki-Laki") {
-            binding.main.setBackgroundColor(getColor(R.color.bgCewe))
+    private fun applyTheme() {
+        val darkColor = palette.darkColor(this)
+        binding.main.setBackgroundColor(palette.bgColor(this))
+        binding.back.setCardBackgroundColor(darkColor)
+        binding.kirim.background = AppTheme.roundedFill(this, palette.dark, 18f)
 
-            binding.back.setCardBackgroundColor(getColor(R.color.darkPink))
-            binding.kirim.backgroundTintList = ColorStateList.valueOf(getColor(R.color.darkPink))
+        binding.isiPesan.background = AppTheme.roundedOutline(this, palette.dark, 12f, 1.5f)
+        binding.isiPesan.setTextColor(darkColor)
+        binding.isiPesan.setHintTextColor(palette.darkHintColor(this))
 
-            binding.isiPesan.background =
-                AppCompatResources.getDrawable(this, R.drawable.forum_inp_cewe)
-            binding.isiPesan.setTextColor(getColor(R.color.darkPink))
-            binding.isiPesan.setHintTextColor(getColor(R.color.darkPink))
-
-            binding.gallery.imageTintList = ColorStateList.valueOf(getColor(R.color.darkPink))
-            binding.gallery.background =
-                AppCompatResources.getDrawable(this, R.drawable.forum_inp_cewe)
-        }
-    }
-
-    //    Untuk Menyembunyikan Keyboard
-    private fun hideKeyboard() {
-        hideKeyboard(currentFocus ?: View(this))
-    }
-
-    private fun Context.hideKeyboard(view: View) {
-        val imm = getSystemService(Activity.INPUT_METHOD_SERVICE) as InputMethodManager
-        imm.hideSoftInputFromWindow(view.windowToken, 0)
-    }
-
-    //    Bikin Random String
-    private fun getRandomString(): String {
-        val allowedChars = ('A'..'Z') + ('a'..'z') + ('0'..'9')
-        return (1..20)
-            .map { allowedChars.random() }
-            .joinToString("")
-    }
-
-    override fun onBackPressed() {
-        super.onBackPressed()
-        finish()
+        binding.gallery.background = AppTheme.roundedOutline(this, palette.dark, 10f, 1.5f)
+        binding.gallery.imageTintList = palette.colorStateList(this, palette.dark)
     }
 }

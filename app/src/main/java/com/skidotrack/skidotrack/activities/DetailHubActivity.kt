@@ -1,144 +1,121 @@
 package com.skidotrack.skidotrack.activities
 
+import android.annotation.SuppressLint
 import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
+import android.util.Log
 import android.view.View
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.content.ContextCompat
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.google.firebase.Firebase
-import com.google.firebase.auth.auth
-import com.google.firebase.database.database
-import com.google.firebase.firestore.DocumentChange
-import com.google.firebase.firestore.firestore
-import com.skidotrack.skidotrack.R
 import com.skidotrack.skidotrack.adapters.DetailHubAdapter
 import com.skidotrack.skidotrack.adapters.MenuHubAdapter
 import com.skidotrack.skidotrack.databinding.ActivityDetailHubBinding
 import com.skidotrack.skidotrack.datas.DetailHub
 import com.skidotrack.skidotrack.datas.MenuHub
+import com.skidotrack.skidotrack.network.ApiClient
+import com.skidotrack.skidotrack.network.SessionManager
+import com.skidotrack.skidotrack.network.toDetailHub
+import com.skidotrack.skidotrack.network.toMenuHub
+import com.skidotrack.skidotrack.ui.AppTheme
+import com.skidotrack.skidotrack.ui.ThemePalette
+import kotlinx.coroutines.launch
 
 class DetailHubActivity : AppCompatActivity() {
     private lateinit var binding: ActivityDetailHubBinding
+    private lateinit var palette: ThemePalette
 
-    private var db = Firebase.firestore
-
-    private lateinit var listTabel: ArrayList<DetailHub>
+    private val listTabel = ArrayList<DetailHub>()
     private lateinit var adapterTabel: DetailHubAdapter
 
-    private lateinit var listMenu: ArrayList<MenuHub>
+    private val listMenu = ArrayList<MenuHub>()
     private lateinit var adapterMenu: MenuHubAdapter
 
+    private var hubId: Int = -1
+
     override fun onCreate(savedInstanceState: Bundle?) {
-        if (intent.getStringExtra("jkAnak") == "Laki-Laki") {
-            setTheme(R.style.Boy)
-        } else {
-            setTheme(R.style.Girl)
-        }
+        palette = AppTheme.applyActivityTheme(this)
         super.onCreate(savedInstanceState)
         binding = ActivityDetailHubBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        theme()
-        checkAdmin()
+        applyTheme()
 
-        binding.back.setOnClickListener {
-            finish()
+        hubId = intent.getIntExtra("hubId", -1)
+
+        if (!SessionManager(this).isUser()) {
+            binding.fab.visibility = View.VISIBLE
+            binding.fab.setOnClickListener {
+                val intent = Intent(this, AddRecipeActivity::class.java).apply {
+                    putExtra("hubId", hubId)
+                    AppTheme.putThemeExtra(this, palette.mode)
+                }
+                startActivity(intent)
+            }
         }
 
-        db.collection("HUB").document(intent.getStringExtra("hubId").toString())
-            .get()
-            .addOnSuccessListener { result ->
-                binding.title.text = result.getString("namaBahan").toString()
-            }
+        binding.back.setOnClickListener { finish() }
 
         binding.recyclerView.layoutManager = LinearLayoutManager(this)
-        binding.recyclerView.setHasFixedSize(true)
-        listTabel = ArrayList()
-        adapterTabel = DetailHubAdapter(this, listTabel, intent.getStringExtra("jkAnak").toString())
+        binding.recyclerView.isNestedScrollingEnabled = false
+        adapterTabel = DetailHubAdapter(listTabel, palette)
         binding.recyclerView.adapter = adapterTabel
-        eventChangeListener()
 
         binding.recyclerView2.layoutManager = LinearLayoutManager(this)
-        binding.recyclerView2.setHasFixedSize(true)
-        listMenu = ArrayList()
-        adapterMenu = MenuHubAdapter(this, listMenu, intent.getStringExtra("jkAnak").toString())
+        binding.recyclerView2.isNestedScrollingEnabled = false
+        adapterMenu = MenuHubAdapter(listMenu, palette)
         binding.recyclerView2.adapter = adapterMenu
-        menuChangeListener()
     }
 
-    private fun eventChangeListener() {
-        db.collection("HUB")
-            .document(intent.getStringExtra("hubId").toString())
-            .collection("Nutrisi")
-            .orderBy("id")
-            .get()
-            .addOnSuccessListener { result ->
-                for (document in result.documentChanges) {
-                    if (document.type == DocumentChange.Type.ADDED) {
-                        val data = document.document.toObject(DetailHub::class.java)
-                        listTabel.add(data)
-                    }
-                }
-                adapterTabel.notifyDataSetChanged()
-            }
-    }
-
-    private fun menuChangeListener() {
-        db.collection("HUB")
-            .document(intent.getStringExtra("hubId").toString())
-            .collection("Recipes")
-            .orderBy("id")
-            .addSnapshotListener { snapshots, e ->
-                if (e != null) {
-                    // Handle the error
-                    return@addSnapshotListener
-                }
-
-                listMenu.clear() // Clear the existing data to avoid duplicates
-
-                for (document in snapshots!!.documentChanges) {
-                    when (document.type) {
-                        DocumentChange.Type.ADDED, DocumentChange.Type.MODIFIED -> {
-                            val data = document.document.toObject(MenuHub::class.java)
-                            data.id = document.document["id"].toString().toInt() + 1
-                            listMenu.add(data)
-                        }
-                        DocumentChange.Type.REMOVED -> {
-                            // Handle document removal if necessary
-                        }
-                    }
-                }
-                adapterMenu.notifyDataSetChanged()
-            }
-    }
-
-    private fun checkAdmin() {
-        db.collection("Users")
-            .document(Firebase.auth.currentUser!!.uid)
-            .get().addOnSuccessListener {
-                if (it.getBoolean("isUser") == false) {
-                    binding.fab.visibility = View.VISIBLE
-                    binding.fab.setOnClickListener {
-                        val intent = Intent(this, AddRecipeActivity::class.java)
-                        intent.putExtra("hubId", binding.title.text.toString())
-                        startActivity(intent)
-                    }
-                }
-            }
-    }
-
-    private fun theme() {
-        if (intent.getStringExtra("jkAnak") != "Laki-Laki") {
-            binding.main.setBackgroundColor(
-                ContextCompat.getColor(this, R.color.bgCewe)
-            )
-            binding.back.setCardBackgroundColor(
-                ContextCompat.getColor(this, R.color.pink)
-            )
-            binding.title.setTextColor(ContextCompat.getColor(this, R.color.pink))
-            binding.nutrisi.setTextColor(ContextCompat.getColor(this, R.color.pink))
-            binding.resep.setTextColor(ContextCompat.getColor(this, R.color.pink))
+    override fun onResume() {
+        super.onResume()
+        if (hubId > 0) {
+            loadHubDetail()
         }
+    }
+
+    @SuppressLint("NotifyDataSetChanged")
+    private fun loadHubDetail() {
+        if (listTabel.isEmpty() && listMenu.isEmpty()) {
+            binding.progressBar.visibility = View.VISIBLE
+        }
+        lifecycleScope.launch {
+            try {
+                val item = ApiClient.getService(this@DetailHubActivity).getHubDetail(hubId).item
+                binding.title.text = item.namaBahan
+
+                listTabel.clear()
+                listTabel.addAll(item.nutrisi.map { it.toDetailHub() })
+                adapterTabel.notifyDataSetChanged()
+                binding.emptyNutrisi.visibility = if (listTabel.isEmpty()) View.VISIBLE else View.GONE
+
+                listMenu.clear()
+                listMenu.addAll(item.recipes.mapIndexed { idx, recipe -> recipe.toMenuHub(idx + 1) })
+                adapterMenu.notifyDataSetChanged()
+                binding.emptyResep.visibility = if (listMenu.isEmpty()) View.VISIBLE else View.GONE
+            } catch (e: Exception) {
+                Log.e("DetailHubActivity", "Failed to load HUB detail", e)
+                Toast.makeText(
+                    this@DetailHubActivity,
+                    ApiClient.extractErrorMessage(e, "Gagal memuat detail HUB"),
+                    Toast.LENGTH_SHORT
+                ).show()
+            } finally {
+                binding.progressBar.visibility = View.GONE
+            }
+        }
+    }
+
+    private fun applyTheme() {
+        val header = palette.headerTextColor(this)
+        val hint = palette.darkHintColor(this)
+        binding.main.setBackgroundColor(palette.bgColor(this))
+        binding.back.setCardBackgroundColor(palette.darkColor(this))
+        binding.title.setTextColor(header)
+        binding.nutrisi.setTextColor(header)
+        binding.resep.setTextColor(header)
+        binding.emptyNutrisi.setTextColor(hint)
+        binding.emptyResep.setTextColor(hint)
+        binding.fab.backgroundTintList = palette.colorStateList(this, palette.primary)
     }
 }

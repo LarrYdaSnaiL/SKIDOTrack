@@ -1,25 +1,29 @@
 package com.skidotrack.skidotrack.fragments
 
+import android.annotation.SuppressLint
 import android.content.Intent
 import android.os.Bundle
-import androidx.fragment.app.Fragment
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
+import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.google.firebase.Firebase
-import com.google.firebase.firestore.DocumentChange
-import com.google.firebase.firestore.firestore
 import com.skidotrack.skidotrack.activities.DetailOrtuActivity
 import com.skidotrack.skidotrack.adapters.DataOrtuAdapter
 import com.skidotrack.skidotrack.databinding.FragmentDataOrtuBinding
 import com.skidotrack.skidotrack.datas.DataOrtu
+import com.skidotrack.skidotrack.network.ApiClient
+import com.skidotrack.skidotrack.network.toDataOrtu
+import com.skidotrack.skidotrack.ui.AppTheme
+import com.skidotrack.skidotrack.ui.AppThemeMode
+import kotlinx.coroutines.launch
 import java.util.Locale
 
 class DataOrtuFragment : Fragment() {
     private lateinit var binding: FragmentDataOrtuBinding
-
-    private var db = Firebase.firestore
 
     private lateinit var list: ArrayList<DataOrtu>
     private lateinit var adapter: DataOrtuAdapter
@@ -35,13 +39,15 @@ class DataOrtuFragment : Fragment() {
         list = ArrayList()
         adapter = DataOrtuAdapter(requireContext(), list)
         binding.recyclerView.adapter = adapter
-        eventChangeListener()
+        loadParents()
 
         adapter.setOnCardClickCallback(object : DataOrtuAdapter.OnCardClickCallback {
             override fun onCardClicked(data: DataOrtu) {
-                activity?.let {
-                    val intent = Intent(context, DetailOrtuActivity::class.java)
-                    intent.putExtra("docId", data.docId)
+                activity?.let { act ->
+                    val intent = Intent(act, DetailOrtuActivity::class.java)
+                    intent.putExtra("parentId", data.id)
+                    intent.putExtra("parentName", data.namaLengkap)
+                    AppTheme.putThemeExtra(intent, AppThemeMode.NEUTRAL)
                     startActivity(intent)
                 }
             }
@@ -50,29 +56,27 @@ class DataOrtuFragment : Fragment() {
         return binding.root
     }
 
-    private fun eventChangeListener() {
-        db.collection("Users")
-            .orderBy("namaLengkap")
-            .addSnapshotListener { snapshots, e ->
-                if (e != null) {
-                    // Handle the error, possibly logging or showing a user-friendly message
-                    return@addSnapshotListener
-                }
-
+    @SuppressLint("NotifyDataSetChanged")
+    private fun loadParents() {
+        binding.progressBar.visibility = View.VISIBLE
+        binding.emptyState.visibility = View.GONE
+        viewLifecycleOwner.lifecycleScope.launch {
+            try {
+                val parents = ApiClient.getService(requireContext()).listParents().parents
                 list.clear()
-                for (dc in snapshots!!.documentChanges) {
-                    if (dc.type == DocumentChange.Type.ADDED) {
-                        val isUser = dc.document.getBoolean("isUser") ?: false
-                        val isCheck = dc.document.getBoolean("isCheck") ?: false
-                        if (isUser && isCheck) {
-                            val ortu = dc.document.toObject(DataOrtu::class.java).apply {
-                                docId = dc.document.id
-                            }
-                            list.add(ortu)
-                        }
-                    }
-                }
+                list.addAll(parents.map { it.toDataOrtu() })
                 adapter.notifyDataSetChanged()
+                binding.emptyState.visibility = if (list.isEmpty()) View.VISIBLE else View.GONE
+            } catch (e: Exception) {
+                Log.e("DataOrtuFragment", "Failed to load parents", e)
+                Toast.makeText(
+                    context,
+                    ApiClient.extractErrorMessage(e, "Gagal memuat data orang tua"),
+                    Toast.LENGTH_SHORT
+                ).show()
+            } finally {
+                binding.progressBar.visibility = View.GONE
             }
+        }
     }
 }

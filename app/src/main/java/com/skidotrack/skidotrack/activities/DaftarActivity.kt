@@ -1,132 +1,103 @@
 package com.skidotrack.skidotrack.activities
 
-import android.app.Activity
-import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.text.InputType
-import android.view.View
-import android.view.inputmethod.InputMethodManager
+import android.util.Log
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.res.ResourcesCompat
-import com.google.firebase.Firebase
-import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.firestore.firestore
+import androidx.lifecycle.lifecycleScope
 import com.skidotrack.skidotrack.R
 import com.skidotrack.skidotrack.databinding.ActivityDaftarBinding
+import com.skidotrack.skidotrack.functions.capitalizeWord
+import com.skidotrack.skidotrack.functions.hideKeyboard
+import com.skidotrack.skidotrack.network.ApiClient
+import com.skidotrack.skidotrack.network.RegisterRequest
+import com.skidotrack.skidotrack.network.SessionManager
+import kotlinx.coroutines.launch
 
 class DaftarActivity : AppCompatActivity() {
     private lateinit var binding: ActivityDaftarBinding
 
-    private var auth = FirebaseAuth.getInstance()
-    private var db = Firebase.firestore
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityDaftarBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        binding.back.setOnClickListener {
-            val intent = Intent(this, MainActivity::class.java)
-            startActivity(intent)
+        val session = SessionManager(this)
+        val api = ApiClient.getService(this)
+
+        binding.back.setOnClickListener { finish() }
+
+        binding.tvGoMasuk.setOnClickListener {
+            startActivity(Intent(this, MasukActivity::class.java))
             finish()
         }
 
         binding.btnDaftar.setOnClickListener {
             hideKeyboard()
-            val nama = binding.daftarNama.text.toString().capitalizeWord()
-            val email = binding.daftarEmail.text.toString()
+            val nama = binding.daftarNama.text.toString().trim().capitalizeWord()
+            val email = binding.daftarEmail.text.toString().trim()
             val password = binding.daftarPassword.text.toString()
 
-            if (nama.isNotEmpty() && email.isNotEmpty() && password.isNotEmpty()) {
-                auth.createUserWithEmailAndPassword(email, password)
-                    .addOnCompleteListener { daftar ->
-                        if (daftar.isSuccessful) {
-                            Toast.makeText(
-                                this,
-                                "Pendaftaran Berhasil!",
-                                Toast.LENGTH_SHORT
-                            ).show()
+            if (nama.isEmpty() || email.isEmpty() || password.isEmpty()) {
+                Toast.makeText(this, "Pastikan semua kolom sudah terisi ya, Bunda", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
 
-                            val uid = FirebaseAuth.getInstance().currentUser!!.uid
-                            val user = hashMapOf(
-                                "email" to email,
-                                "namaLengkap" to nama,
-                                "password" to password,
-                                "uid" to uid,
-                                "isUser" to true,
-                                "isCheck" to false
-                            )
-                            db.collection("Users").document(uid).set(user)
-                            startActivity(Intent(this, IsiDataActivity::class.java))
-                            finish()
-                        } else {
-                            Toast.makeText(
-                                this,
-                                "Pendaftaran Gagal!",
-                                Toast.LENGTH_SHORT
-                            ).show()
-                        }
-                    }
-            } else {
-                Toast.makeText(
-                    this,
-                    "Pastikan Semua Bagian Terisi!",
-                    Toast.LENGTH_SHORT
-                ).show()
+            if (password.length < 6) {
+                Toast.makeText(this, "Kata sandi minimal 6 huruf atau angka", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
+            binding.btnDaftar.isEnabled = false
+            binding.btnDaftar.text = "Mendaftar..."
+            lifecycleScope.launch {
+                try {
+                    val response = api.register(
+                        RegisterRequest(
+                            namaLengkap = nama,
+                            email = email,
+                            password = password
+                        )
+                    )
+                    session.saveSession(response.token, response.user)
+                    Toast.makeText(this@DaftarActivity, "Pendaftaran berhasil!", Toast.LENGTH_SHORT).show()
+                    val intent = Intent(this@DaftarActivity, IsiDataActivity::class.java)
+                    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                    startActivity(intent)
+                    finish()
+                } catch (e: Exception) {
+                    Log.e("DaftarActivity", "Registration failed", e)
+                    Toast.makeText(
+                        this@DaftarActivity,
+                        ApiClient.extractErrorMessage(e, "Pendaftaran gagal!"),
+                        Toast.LENGTH_SHORT
+                    ).show()
+                    binding.btnDaftar.isEnabled = true
+                    binding.btnDaftar.text = "Daftar"
+                }
             }
         }
 
         binding.showPassword.setOnCheckedChangeListener { _, isChecked ->
+            val selection = binding.daftarPassword.selectionEnd
             if (isChecked) {
                 binding.daftarPassword.inputType = InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
-
-                binding.daftarPassword.includeFontPadding = false
-                binding.daftarPassword.typeface =
-                    ResourcesCompat.getFont(this, R.font.poppinssemibold)
-
                 binding.daftarPassword.setCompoundDrawablesWithIntrinsicBounds(
-                    R.drawable.app_password_on,
-                    0,
-                    0,
-                    0
+                    R.drawable.app_password_on, 0, 0, 0
                 )
             } else {
                 binding.daftarPassword.inputType =
                     InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
-
-                binding.daftarPassword.includeFontPadding = false
-                binding.daftarPassword.typeface =
-                    ResourcesCompat.getFont(this, R.font.poppinssemibold)
-
                 binding.daftarPassword.setCompoundDrawablesWithIntrinsicBounds(
-                    R.drawable.app_password_off,
-                    0,
-                    0,
-                    0
+                    R.drawable.app_password_off, 0, 0, 0
                 )
             }
+            binding.daftarPassword.includeFontPadding = false
+            binding.daftarPassword.typeface = ResourcesCompat.getFont(this, R.font.poppinsmedium)
+            if (selection >= 0) binding.daftarPassword.setSelection(selection)
         }
-    }
-
-    //    Untuk Menyembunyikan Keyboard
-    private fun hideKeyboard() {
-        hideKeyboard(currentFocus ?: View(this))
-    }
-
-    private fun Context.hideKeyboard(view: View) {
-        val imm = getSystemService(Activity.INPUT_METHOD_SERVICE) as InputMethodManager
-        imm.hideSoftInputFromWindow(view.windowToken, 0)
-    }
-
-    //    Untuk Membuat Huruf Awal di Setiap Kata UpCase
-    private fun String.capitalizeWord(): String =
-        split(" ")
-            .joinToString(" ") {
-                it.lowercase().replaceFirstChar(Char::titlecase)
-            }
-
-    override fun onBackPressed() {
-        //        Do Nothing
     }
 }

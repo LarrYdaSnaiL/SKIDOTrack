@@ -1,262 +1,186 @@
 package com.skidotrack.skidotrack.activities
 
-import android.app.Activity
-import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
-import android.view.View
-import android.view.inputmethod.InputMethodManager
+import android.util.Log
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
-import androidx.appcompat.content.res.AppCompatResources
+import androidx.core.widget.TextViewCompat
+import androidx.lifecycle.lifecycleScope
 import com.bumptech.glide.Glide
-import com.google.firebase.Firebase
-import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.auth.auth
-import com.google.firebase.firestore.SetOptions
-import com.google.firebase.firestore.firestore
-import com.google.firebase.storage.storage
-import com.skidotrack.skidotrack.R
 import com.skidotrack.skidotrack.databinding.ActivityPengaturanAkunBinding
+import com.skidotrack.skidotrack.functions.capitalizeWord
+import com.skidotrack.skidotrack.network.ApiClient
+import com.skidotrack.skidotrack.network.SessionManager
+import com.skidotrack.skidotrack.network.toTextPart
+import com.skidotrack.skidotrack.network.uriToImagePart
+import com.skidotrack.skidotrack.ui.AppTheme
+import com.skidotrack.skidotrack.ui.ThemePalette
+import kotlinx.coroutines.launch
 
 class PengaturanAkunActivity : AppCompatActivity() {
     private lateinit var binding: ActivityPengaturanAkunBinding
+    private lateinit var palette: ThemePalette
 
-    private val db = Firebase.firestore
-
-    private lateinit var pUri: Uri
-    private var value = false
+    private var pUri: Uri? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        if (intent.extras?.getString("jkAnak").toString() == "Laki-Laki") {
-            setTheme(R.style.Boy)
-        } else {
-            setTheme(R.style.Girl)
-        }
+        palette = AppTheme.applyActivityTheme(this)
         super.onCreate(savedInstanceState)
         binding = ActivityPengaturanAkunBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        theme()
+        applyTheme()
 
-        db.collection("Users").document(FirebaseAuth.getInstance().currentUser!!.uid).get()
-            .addOnSuccessListener {
-                binding.dataNama.setText(it.getString("namaLengkap"))
-                binding.alamat.setText(it.getString("alamat"))
-                binding.noHp.setText(it.getString("nomorTelepon").toString())
-                binding.pekerjaan.setText(it.getString("pekerjaan"))
-                binding.email.setText(it.getString("email"))
-                Glide.with(this)
-                    .load(it.getString("fotoOrtu"))
-                    .into(binding.foto)
+        val api = ApiClient.getService(this)
+        val session = SessionManager(this)
+
+        lifecycleScope.launch {
+            try {
+                val user = api.getMyProfile().user
+                session.updateUser(user)
+                binding.dataNama.setText(user.namaLengkap)
+                binding.alamat.setText(user.alamat.orEmpty())
+                binding.noHp.setText(user.nomorTelepon.orEmpty())
+                binding.pekerjaan.setText(user.pekerjaan.orEmpty())
+                binding.email.setText(user.email)
+                if (!user.fotoOrtu.isNullOrBlank()) {
+                    binding.foto.setPadding(0, 0, 0, 0)
+                    binding.foto.imageTintList = null
+                    Glide.with(this@PengaturanAkunActivity)
+                        .load(user.fotoOrtu)
+                        .into(binding.foto)
+                }
+            } catch (e: Exception) {
+                Log.e("PengaturanAkunActivity", "Failed to load profile", e)
+                Toast.makeText(
+                    this@PengaturanAkunActivity,
+                    ApiClient.extractErrorMessage(e, "Gagal memuat profil"),
+                    Toast.LENGTH_SHORT
+                ).show()
             }
-
-        binding.back.setOnClickListener {
-            finish()
         }
+
+        binding.back.setOnClickListener { finish() }
 
         binding.unggahFoto.setOnClickListener {
             picker.launch("image/*")
         }
 
         binding.btnSimpanData.setOnClickListener {
-            val nama = binding.dataNama.text.toString().capitalizeWord()
-            val alamat = binding.alamat.text.toString().capitalizeWord()
-            val pekerjaan = binding.pekerjaan.text.toString().capitalizeWord()
-            val email = binding.email.text.toString()
-            val nomor = binding.noHp.text.toString()
+            val nama = binding.dataNama.text.toString().trim().capitalizeWord()
+            val alamat = binding.alamat.text.toString().trim().capitalizeWord()
+            val pekerjaan = binding.pekerjaan.text.toString().trim().capitalizeWord()
+            val email = binding.email.text.toString().trim()
+            val nomor = binding.noHp.text.toString().trim()
 
-            if (nama.isNotEmpty() && alamat.isNotEmpty() && pekerjaan.isNotEmpty() && email.isNotEmpty() && nomor.isNotEmpty()) {
-                val data = hashMapOf(
-                    "namaLengkap" to nama,
-                    "alamat" to alamat,
-                    "pekerjaan" to pekerjaan,
-                    "email" to email,
-                    "nomorTelepon" to nomor
-                )
-
-                db.collection("Users").document(FirebaseAuth.getInstance().currentUser!!.uid)
-                    .set(data, SetOptions.merge())
-                    .addOnSuccessListener {
-                        Toast.makeText(this, "Data Berhasil Diubah!", Toast.LENGTH_SHORT).show()
-                        finish()
-                    }
-            } else if (nama.isNotEmpty() && alamat.isNotEmpty() && pekerjaan.isNotEmpty() && nomor.isNotEmpty() && value) {
-                val fileName = "fotoProfil"
-                val storage = Firebase.storage.reference
-                    .child("Foto/${FirebaseAuth.getInstance().currentUser?.uid!!}/$fileName")
-                storage.putFile(pUri).addOnSuccessListener {
-                    storage.downloadUrl.addOnCompleteListener { task ->
-                        val data = hashMapOf(
-                            "namaLengkap" to nama,
-                            "alamat" to alamat,
-                            "pekerjaan" to pekerjaan,
-                            "email" to email,
-                            "nomorTelepon" to nomor,
-                            "fotoOrtu" to task.result.toString()
-                        )
-
-                        db.collection("Users")
-                            .document(FirebaseAuth.getInstance().currentUser!!.uid)
-                            .set(data, SetOptions.merge())
-                            .addOnSuccessListener {
-                                Toast.makeText(this, "Data Berhasil Diubah!", Toast.LENGTH_SHORT)
-                                    .show()
-                                finish()
-                            }
-                    }
-                }
-            } else {
+            if (nama.isEmpty() || email.isEmpty() ||
+                (session.isUser() && (alamat.isEmpty() || pekerjaan.isEmpty() || nomor.isEmpty()))
+            ) {
                 Toast.makeText(this, "Data Tidak Boleh Kosong!", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
+            binding.btnSimpanData.isEnabled = false
+            binding.btnSimpanData.text = "Menyimpan..."
+            lifecycleScope.launch {
+                try {
+                    val photoPart = pUri?.let {
+                        uriToImagePart(this@PengaturanAkunActivity, it, "fotoOrtu")
+                    }
+                    val response = api.updateMyProfile(
+                        namaLengkap = nama.toTextPart(),
+                        email = email.toTextPart(),
+                        alamat = alamat.takeIf { it.isNotEmpty() }?.toTextPart(),
+                        pekerjaan = pekerjaan.takeIf { it.isNotEmpty() }?.toTextPart(),
+                        nomorTelepon = nomor.takeIf { it.isNotEmpty() }?.toTextPart(),
+                        fotoOrtu = photoPart
+                    )
+                    session.updateUser(response.user)
+                    Toast.makeText(
+                        this@PengaturanAkunActivity,
+                        "Data Berhasil Diubah!",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                    finish()
+                } catch (e: Exception) {
+                    Log.e("PengaturanAkunActivity", "Failed to update profile", e)
+                    Toast.makeText(
+                        this@PengaturanAkunActivity,
+                        ApiClient.extractErrorMessage(e, "Gagal mengubah data"),
+                        Toast.LENGTH_SHORT
+                    ).show()
+                    binding.btnSimpanData.isEnabled = true
+                    binding.btnSimpanData.text = "Simpan Data"
+                }
             }
         }
 
         binding.hapusAkun.setOnClickListener {
-            db.collection("Users").document(FirebaseAuth.getInstance().currentUser!!.uid).delete()
-                .addOnCompleteListener {
-                    Firebase.storage.reference.child("Foto/${FirebaseAuth.getInstance().currentUser!!.uid}/")
-                        .delete()
-                        .addOnCompleteListener {
-                            Firebase.auth.currentUser!!.delete()
-                                .addOnCompleteListener {
-                                    Toast.makeText(
-                                        this,
-                                        "Akun Berhasil Dihapus!",
-                                        Toast.LENGTH_SHORT
-                                    ).show()
-                                    startActivity(Intent(this, MainActivity::class.java))
-                                    finish()
-                                }
-                        }
+            AppTheme.confirmDialog(
+                context = this,
+                title = "Hapus Akun Permanen?",
+                message = "Tindakan ini tidak dapat dibatalkan. Seluruh data profil, anak, dan riwayat pertumbuhan akan dihapus permanen.",
+                positiveLabel = "Hapus Akun"
+            ) {
+                binding.hapusAkun.isEnabled = false
+                lifecycleScope.launch {
+                    try {
+                        api.deleteMyAccount()
+                        session.clear()
+                        Toast.makeText(
+                            this@PengaturanAkunActivity,
+                            "Akun Berhasil Dihapus!",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                        val intent = Intent(this@PengaturanAkunActivity, MainActivity::class.java)
+                        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                        startActivity(intent)
+                        finish()
+                    } catch (e: Exception) {
+                        Log.e("PengaturanAkunActivity", "Failed to delete account", e)
+                        Toast.makeText(
+                            this@PengaturanAkunActivity,
+                            ApiClient.extractErrorMessage(e, "Gagal menghapus akun"),
+                            Toast.LENGTH_SHORT
+                        ).show()
+                        binding.hapusAkun.isEnabled = true
+                    }
                 }
-        }
-    }
-
-    //    Untuk Membuat Huruf Awal di Setiap Kata UpCase
-    private fun String.capitalizeWord(): String =
-        split(" ")
-            .joinToString(" ") {
-                it.lowercase().replaceFirstChar(Char::titlecase)
             }
-
-    //    Untuk Menyembunyikan Keyboard
-    private fun hideKeyboard() {
-        hideKeyboard(currentFocus ?: View(this))
-    }
-
-    private fun Context.hideKeyboard(view: View) {
-        val imm = getSystemService(Activity.INPUT_METHOD_SERVICE) as InputMethodManager
-        imm.hideSoftInputFromWindow(view.windowToken, 0)
+        }
     }
 
     private val picker =
         registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
             if (uri != null) {
                 pUri = uri
-                value = true
-
-                binding.foto.setImageURI(pUri)
+                binding.foto.setPadding(0, 0, 0, 0)
+                binding.foto.imageTintList = null
+                binding.foto.setImageURI(uri)
             }
         }
 
-    private fun theme() {
-        if (intent.extras?.getString("jkAnak").toString() != "Laki-Laki") {
-            binding.back.setCardBackgroundColor(
-                AppCompatResources.getColorStateList(
-                    this,
-                    R.color.darkPink
-                )
-            )
-            binding.tvPengaturan.setTextColor(
-                AppCompatResources.getColorStateList(
-                    this,
-                    R.color.darkPink
-                )
-            )
-            binding.tvFoto.setTextColor(
-                AppCompatResources.getColorStateList(
-                    this,
-                    R.color.darkPink
-                )
-            )
+    private fun applyTheme() {
+        val darkColor = palette.darkColor(this)
+        val hintColor = palette.darkHintColor(this)
+        val darkTint = palette.colorStateList(this, palette.dark)
 
-            binding.dataNama.setBackgroundResource(R.drawable.profil_input_cewe)
-            binding.dataNama.setTextColor(
-                AppCompatResources.getColorStateList(
-                    this,
-                    R.color.darkPink
-                )
-            )
-            binding.dataNama.setHintTextColor(
-                AppCompatResources.getColorStateList(
-                    this,
-                    R.color.darkPink70
-                )
-            )
-
-            binding.alamat.setBackgroundResource(R.drawable.profil_input_cewe)
-            binding.alamat.setTextColor(
-                AppCompatResources.getColorStateList(
-                    this,
-                    R.color.darkPink
-                )
-            )
-            binding.alamat.setHintTextColor(
-                AppCompatResources.getColorStateList(
-                    this,
-                    R.color.darkPink70
-                )
-            )
-
-            binding.noHp.setBackgroundResource(R.drawable.profil_input_cewe)
-            binding.noHp.setTextColor(
-                AppCompatResources.getColorStateList(
-                    this,
-                    R.color.darkPink
-                )
-            )
-            binding.noHp.setHintTextColor(
-                AppCompatResources.getColorStateList(
-                    this,
-                    R.color.darkPink70
-                )
-            )
-
-            binding.pekerjaan.setBackgroundResource(R.drawable.profil_input_cewe)
-            binding.pekerjaan.setTextColor(
-                AppCompatResources.getColorStateList(
-                    this,
-                    R.color.darkPink
-                )
-            )
-            binding.pekerjaan.setHintTextColor(
-                AppCompatResources.getColorStateList(
-                    this,
-                    R.color.darkPink70
-                )
-            )
-
-            binding.email.setBackgroundResource(R.drawable.profil_input_cewe)
-            binding.email.setTextColor(
-                AppCompatResources.getColorStateList(
-                    this,
-                    R.color.darkPink
-                )
-            )
-            binding.email.setHintTextColor(
-                AppCompatResources.getColorStateList(
-                    this,
-                    R.color.darkPink70
-                )
-            )
-
-            binding.btnSimpanData.setBackgroundResource(R.drawable.profil_button_cewe)
+        binding.main.setBackgroundColor(palette.bgColor(this))
+        binding.back.setCardBackgroundColor(darkColor)
+        binding.tvPengaturan.setTextColor(darkColor)
+        binding.tvFoto.setTextColor(darkColor)
+        if (pUri == null && binding.foto.imageTintList != null) {
+            binding.foto.imageTintList = palette.colorStateList(this, palette.primary)
         }
-    }
+        binding.btnSimpanData.background = AppTheme.roundedFill(this, palette.dark, 12f)
 
-    override fun onBackPressed() {
-        super.onBackPressed()
-        finish()
+        listOf(binding.email, binding.dataNama, binding.noHp, binding.alamat, binding.pekerjaan).forEach { edit ->
+            edit.background = AppTheme.roundedOutline(this, palette.dark, 10f, 2f)
+            edit.setTextColor(darkColor)
+            edit.setHintTextColor(hintColor)
+            TextViewCompat.setCompoundDrawableTintList(edit, darkTint)
+        }
     }
 }

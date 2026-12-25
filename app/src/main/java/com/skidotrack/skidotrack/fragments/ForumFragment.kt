@@ -3,119 +3,106 @@ package com.skidotrack.skidotrack.fragments
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
-import android.content.res.ColorStateList
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
 import android.util.Log
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputMethodManager
-import androidx.appcompat.content.res.AppCompatResources
-import androidx.core.content.ContextCompat.getColor
+import android.widget.Toast
+import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.google.firebase.Firebase
-import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.database.DataSnapshot
-import com.google.firebase.database.DatabaseError
-import com.google.firebase.database.ValueEventListener
-import com.google.firebase.database.database
-import com.google.firebase.firestore.firestore
-import com.skidotrack.skidotrack.R
 import com.skidotrack.skidotrack.activities.AddForumActivity
 import com.skidotrack.skidotrack.activities.BookmarkActivity
 import com.skidotrack.skidotrack.activities.ForumActivity
 import com.skidotrack.skidotrack.adapters.ForumAdapter
 import com.skidotrack.skidotrack.databinding.FragmentForumBinding
 import com.skidotrack.skidotrack.datas.Forum
+import com.skidotrack.skidotrack.network.ApiClient
+import com.skidotrack.skidotrack.network.toForum
+import com.skidotrack.skidotrack.ui.AppTheme
+import com.skidotrack.skidotrack.ui.ThemePalette
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 class ForumFragment : Fragment() {
     private lateinit var binding: FragmentForumBinding
+    private lateinit var palette: ThemePalette
 
-    private var db = Firebase.firestore
-    private var dbRef = Firebase.database.reference
-
-    private lateinit var dataAnak: ArrayList<Forum>
+    private lateinit var dataForum: ArrayList<Forum>
     private lateinit var adapter: ForumAdapter
+    private var searchJob: Job? = null
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
         binding = FragmentForumBinding.inflate(inflater, container, false)
-        theme()
+        palette = AppTheme.resolve(requireActivity().intent)
+        applyTheme()
 
         binding.recyclerView.layoutManager = LinearLayoutManager(context)
         binding.recyclerView.setHasFixedSize(true)
-        dataAnak = ArrayList()
-        adapter = ForumAdapter(
-            requireContext(),
-            dataAnak,
-            requireActivity().intent.extras?.getString("jkAnak")!!
-        )
+        dataForum = ArrayList()
+        adapter = ForumAdapter(requireContext(), dataForum, palette)
         binding.recyclerView.adapter = adapter
-        onRealtimeDatabase()
 
         adapter.setOnClickCallback(object : ForumAdapter.OnItemClickCallback {
             override fun onItemClicked(data: Forum) {
-                activity?.let {
-                    val intent = Intent(it, ForumActivity::class.java)
-                    intent.putExtra("id", data.id.toString())
-                    intent.putExtra("idForum", data.idForum.toString())
-                    intent.putExtra(
-                        "jkAnak",
-                        requireActivity().intent.extras?.getString("jkAnak").toString()
-                    )
-                    it.startActivity(intent)
+                activity?.let { act ->
+                    val intent = Intent(act, ForumActivity::class.java)
+                    intent.putExtra("postId", data.id)
+                    intent.putExtra("idForum", data.idForum)
+                    AppTheme.putThemeExtra(intent, palette.mode)
+                    act.startActivity(intent)
                 }
             }
         })
 
         adapter.setBookmarkCallback(object : ForumAdapter.OnBookmarkClickCallback {
-            @SuppressLint("NotifyDataSetChanged")
             override fun onBookmarkClicked(data: Forum) {
-                val saved = Firebase.database.reference.child("Forum")
-                    .child(data.idForum.toString())
-                    .child("BookmarkedBy")
-                    .child(FirebaseAuth.getInstance().currentUser!!.uid)
-                saved.get().addOnSuccessListener {
-                    if (it.exists()) {
-                        saved.removeValue()
-                        adapter.notifyDataSetChanged()
-                    } else {
-                        saved.setValue(
-                            hashMapOf(
-                                "id" to FirebaseAuth.getInstance().currentUser!!.uid
-                            )
-                        )
-                        adapter.notifyDataSetChanged()
+                viewLifecycleOwner.lifecycleScope.launch {
+                    try {
+                        val res = ApiClient.getService(requireContext()).toggleBookmark(data.id)
+                        val idx = dataForum.indexOfFirst { it.id == data.id }
+                        if (idx >= 0) {
+                            dataForum[idx].isBookmarked = res.bookmarked
+                            adapter.notifyItemChanged(idx)
+                        }
+                    } catch (e: Exception) {
+                        Log.e("ForumFragment", "Failed to toggle bookmark", e)
+                        Toast.makeText(
+                            context,
+                            ApiClient.extractErrorMessage(e, "Gagal memperbarui bookmark"),
+                            Toast.LENGTH_SHORT
+                        ).show()
                     }
                 }
             }
         })
 
         binding.search.addTextChangedListener(object : TextWatcher {
-            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {
-                // Do nothing
-            }
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
 
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
-                if (!s.isNullOrEmpty()) {
-                    searchForumPosts(s.toString())
-                } else {
-                    onRealtimeDatabase()
+                val query = s?.toString()?.trim().orEmpty()
+                searchJob?.cancel()
+                searchJob = viewLifecycleOwner.lifecycleScope.launch {
+                    delay(250)
+                    loadForumPosts(query.ifEmpty { null })
                 }
             }
 
-            override fun afterTextChanged(s: Editable?) {
-                // Do nothing
-            }
+            override fun afterTextChanged(s: Editable?) {}
         })
 
-        binding.search.setOnEditorActionListener { v, actionId, event ->
+        binding.search.setOnEditorActionListener { v, actionId, _ ->
             if (actionId == EditorInfo.IME_ACTION_DONE) {
                 val imm =
                     activity?.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
@@ -127,102 +114,80 @@ class ForumFragment : Fragment() {
         }
 
         binding.fab.setOnClickListener {
-            activity?.let {
-                val intent = Intent(it, AddForumActivity::class.java)
-                intent.putExtra(
-                    "jkAnak",
-                    requireActivity().intent.extras?.getString("jkAnak").toString()
-                )
-                it.startActivity(intent)
+            activity?.let { act ->
+                val intent = Intent(act, AddForumActivity::class.java)
+                AppTheme.putThemeExtra(intent, palette.mode)
+                act.startActivity(intent)
             }
         }
 
         binding.bookmark.setOnClickListener {
-            activity?.let {
-                val intent = Intent(it, BookmarkActivity::class.java)
-                intent.putExtra(
-                    "jkAnak",
-                    requireActivity().intent.extras?.getString("jkAnak").toString()
-                )
-                it.startActivity(intent)
+            activity?.let { act ->
+                val intent = Intent(act, BookmarkActivity::class.java)
+                AppTheme.putThemeExtra(intent, palette.mode)
+                act.startActivity(intent)
             }
         }
 
         return binding.root
     }
 
-    private fun searchForumPosts(query: String) {
-        dbRef.child("Forum")
-            .orderByChild("isiPesan") // Replace "isiPesan" with the name of the field you want to search by.
-            .startAt(query)
-            .endAt(query + "\uf8ff")
-            .addValueEventListener(object : ValueEventListener {
-                @SuppressLint("NotifyDataSetChanged")
-                override fun onDataChange(snapshot: DataSnapshot) {
-                    dataAnak.clear()
-                    if (snapshot.exists()) {
-                        for (postSnapshot in snapshot.children) {
-                            val message = postSnapshot.getValue(Forum::class.java)
-                            if (message != null) {
-                                dataAnak.add(message)
-                            }
-                        }
-                        adapter.notifyDataSetChanged()
+    override fun onResume() {
+        super.onResume()
+        val query = binding.search.text?.toString()?.trim().orEmpty()
+        loadForumPosts(query.ifEmpty { null })
+    }
+
+    @SuppressLint("NotifyDataSetChanged")
+    private fun loadForumPosts(query: String?) {
+        binding.progressBar.visibility = View.VISIBLE
+        binding.emptyState.visibility = View.GONE
+        viewLifecycleOwner.lifecycleScope.launch {
+            try {
+                val posts = ApiClient.getService(requireContext()).listForumPosts(query).posts
+                dataForum.clear()
+                dataForum.addAll(posts.map { it.toForum() })
+                adapter.notifyDataSetChanged()
+                if (dataForum.isEmpty()) {
+                    binding.emptyState.text = if (query.isNullOrBlank()) {
+                        "Belum ada diskusi di forum.\nKetuk tombol \"Tulis Diskusi\" di bawah untuk mulai bertanya."
+                    } else {
+                        "Tidak ada diskusi yang cocok dengan \"$query\"."
                     }
+                    binding.emptyState.visibility = View.VISIBLE
                 }
-
-                override fun onCancelled(error: DatabaseError) {
-                    // Handle the error
-                    Log.e("DataAnak", "Error: ${error.message}")
-                }
-            })
-    }
-
-    private fun onRealtimeDatabase() {
-        dbRef.child("Forum").orderByChild("id")
-            .addValueEventListener(object : ValueEventListener {
-                @SuppressLint("NotifyDataSetChanged")
-                override fun onDataChange(snapshot: DataSnapshot) {
-                    if (snapshot.exists()) {
-                        dataAnak.clear()
-
-                        for (postSnapshot in snapshot.children) {
-                            val message = postSnapshot.getValue(Forum::class.java)
-                            if (message != null) {
-                                dataAnak.add(message)
-                            }
-                        }
-                        dataAnak.reverse()
-                        adapter.notifyDataSetChanged()
-                    }
-                }
-
-                override fun onCancelled(error: DatabaseError) {
-                    // Handle the error
-                    Log.e("DataAnak", "Error: ${error.message}")
-                }
-            })
-    }
-
-    //    Bikin Random String
-    private fun getRandomString(): String {
-        val allowedChars = ('A'..'Z') + ('a'..'z') + ('0'..'9')
-        return (1..20)
-            .map { allowedChars.random() }
-            .joinToString("")
-    }
-
-    private fun theme() {
-        if (requireActivity().intent.extras?.getString("jkAnak") != "Laki-Laki") {
-            binding.main.background =
-                AppCompatResources.getDrawable(requireContext(), R.color.bgCewe)
-
-            binding.search.background =
-                AppCompatResources.getDrawable(requireContext(), R.drawable.inp_cewe)
-            binding.bookmark.background =
-                AppCompatResources.getDrawable(requireContext(), R.drawable.inp_cewe)
-            binding.fab.backgroundTintList =
-                ColorStateList.valueOf(getColor(requireContext(), R.color.lightPink))
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.e("ForumFragment", "Failed to load forum posts", e)
+                Toast.makeText(
+                    context,
+                    ApiClient.extractErrorMessage(e, "Gagal memuat forum"),
+                    Toast.LENGTH_SHORT
+                ).show()
+            } finally {
+                binding.progressBar.visibility = View.GONE
+            }
         }
+    }
+
+    private fun applyTheme() {
+        val ctx = requireContext()
+        val dark = palette.darkColor(ctx)
+        val hint = palette.darkHintColor(ctx)
+        val primaryTint = palette.colorStateList(ctx, palette.primary)
+
+        binding.main.setBackgroundColor(palette.bgColor(ctx))
+        binding.search.background = AppTheme.cardSurface(ctx, palette, 14f)
+        binding.search.setTextColor(dark)
+        binding.search.setHintTextColor(hint)
+        androidx.core.widget.TextViewCompat.setCompoundDrawableTintList(binding.search, primaryTint)
+
+        binding.bookmark.background = AppTheme.roundedOutline(ctx, palette.border, 12f, 1f, palette.softSurface)
+        binding.bookmark.setTextColor(dark)
+        androidx.core.widget.TextViewCompat.setCompoundDrawableTintList(binding.bookmark, primaryTint)
+
+        binding.fab.backgroundTintList = primaryTint
+        binding.emptyState.setTextColor(hint)
     }
 }

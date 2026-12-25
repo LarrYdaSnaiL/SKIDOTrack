@@ -1,156 +1,163 @@
 package com.skidotrack.skidotrack.activities
 
+import android.annotation.SuppressLint
+import android.app.AlertDialog
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import androidx.appcompat.content.res.AppCompatResources
-import androidx.core.content.ContextCompat
-import com.google.firebase.Firebase
-import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.auth.auth
-import com.google.firebase.firestore.firestore
-import com.skidotrack.skidotrack.R
+import androidx.lifecycle.lifecycleScope
+import androidx.recyclerview.widget.GridLayoutManager
 import com.skidotrack.skidotrack.adapters.HubAdapter
 import com.skidotrack.skidotrack.databinding.ActivityHubBinding
 import com.skidotrack.skidotrack.datas.HUB
+import com.skidotrack.skidotrack.network.ApiClient
+import com.skidotrack.skidotrack.network.SessionManager
+import com.skidotrack.skidotrack.network.toHub
+import com.skidotrack.skidotrack.ui.AppTheme
+import com.skidotrack.skidotrack.ui.ThemePalette
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.launch
 
 class HubActivity : AppCompatActivity() {
     private lateinit var binding: ActivityHubBinding
-
-    private var db = Firebase.firestore
-
+    private lateinit var palette: ThemePalette
     private lateinit var hubAdapter: HubAdapter
-    private var listHub = ArrayList<HUB>()
+    private val listHub = ArrayList<HUB>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        if (intent.getStringExtra("jkAnak") == "Laki-Laki") {
-            setTheme(R.style.Boy)
-        } else {
-            setTheme(R.style.Girl)
-        }
+        palette = AppTheme.applyActivityTheme(this)
         super.onCreate(savedInstanceState)
         binding = ActivityHubBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        theme()
-        checkAdmin()
+        applyTheme()
+
+        val isAdmin = !SessionManager(this).isUser()
         val jkAnak = intent.getStringExtra("jkAnak")
 
-        binding.back.setOnClickListener {
-            finish()
-        }
-
-        listHub = ArrayList()
-        hubAdapter = HubAdapter(this, listHub, jkAnak.toString())
-        binding.gridView.adapter = hubAdapter
-        eventChangeListener()
-
-        hubAdapter.setOnItemClickCallback(object : HubAdapter.OnItemClickCallback {
-            override fun onItemClicked(data: HUB) {
-                val intent = Intent(this@HubActivity, DetailHubActivity::class.java)
-                intent.putExtra("hubId", data.namaBahan)
-                intent.putExtra("jkAnak", jkAnak.toString())
+        if (isAdmin) {
+            binding.fab.visibility = View.VISIBLE
+            binding.fab.setOnClickListener {
+                val intent = Intent(this, AddHubActivity::class.java)
+                AppTheme.putThemeExtra(intent, palette.mode)
                 startActivity(intent)
-                finish()
             }
-        })
-
-        hubAdapter.setOnItemLongClickCallback(object : HubAdapter.OnLongItemClickCallback {
-            override fun onItemLongClicked(data: HUB) {
-                val builder = android.app.AlertDialog.Builder(this@HubActivity)
-                builder.setMessage("Pilih Salah Satu dari Pilihan Dibawah!")
-
-                builder.setPositiveButton("Edit") { _, _ ->
-                    val intent = Intent(this@HubActivity, EditHubActivity::class.java)
-                    intent.putExtra("hubId", data.docId)
-                    startActivity(intent)
-                    finish()
-                }
-
-                builder.setNegativeButton("Hapus") { _, _ ->
-                    db.collection("HUB").document(data.namaBahan.toString()).delete()
-                        .addOnSuccessListener {
-                            Toast.makeText(
-                                this@HubActivity,
-                                "Data Berhasil Dihapus!",
-                                Toast.LENGTH_SHORT
-                            ).show()
-                        }
-                        .addOnFailureListener {
-                            Toast.makeText(
-                                this@HubActivity,
-                                "Data Gagal Dihapus!",
-                                Toast.LENGTH_SHORT
-                            ).show()
-                        }
-                }
-                builder.show()
-            }
-        })
-    }
-
-    private fun eventChangeListener() {
-        val ref = db.collection("HUB")
-        ref.orderBy("namaBahan").addSnapshotListener { value, error ->
-            if (error != null) {
-                return@addSnapshotListener
-            }
-
-            listHub.clear()
-            for (doc in value!!) {
-                val hub = doc.toObject(HUB::class.java)
-                hub.docId = doc.id
-                listHub.add(hub)
-            }
-
-            hubAdapter.notifyDataSetChanged()
         }
+
+        binding.back.setOnClickListener { finish() }
+
+        hubAdapter = HubAdapter(
+            list = listHub,
+            palette = palette,
+            isAdmin = isAdmin,
+            onItemClick = { data ->
+                val intent = Intent(this@HubActivity, DetailHubActivity::class.java).apply {
+                    putExtra("hubId", data.id)
+                    AppTheme.putThemeExtra(this, palette.mode)
+                    jkAnak?.let { putExtra("jkAnak", it) }
+                }
+                startActivity(intent)
+            },
+            onAdminAction = { data ->
+                if (!isAdmin) return@HubAdapter
+                showAdminOptionsDialog(data)
+            },
+        )
+        binding.recyclerView.layoutManager = GridLayoutManager(this, 2)
+        binding.recyclerView.adapter = hubAdapter
     }
 
-    private fun checkAdmin() {
-        db.collection("Users")
-            .document(Firebase.auth.currentUser!!.uid)
-            .get().addOnSuccessListener {
-                if (it.getBoolean("isUser") == false) {
-                    binding.fab.visibility = View.VISIBLE
-                    binding.fab.setOnClickListener {
-                        val intent = Intent(this, AddHubActivity::class.java)
+    override fun onResume() {
+        super.onResume()
+        loadHubItems()
+    }
+
+    private fun showAdminOptionsDialog(data: HUB) {
+        val options = arrayOf("Edit Bahan", "Hapus Bahan")
+        AlertDialog.Builder(this)
+            .setTitle(data.namaBahan ?: "Kelola Bahan")
+            .setItems(options) { _, which ->
+                when (which) {
+                    0 -> {
+                        val intent = Intent(this, EditHubActivity::class.java).apply {
+                            putExtra("hubId", data.id)
+                            AppTheme.putThemeExtra(this, palette.mode)
+                        }
                         startActivity(intent)
+                    }
+                    1 -> {
+                        AppTheme.confirmDialog(
+                            context = this,
+                            title = "Hapus Bahan",
+                            message = "Yakin ingin menghapus \"${data.namaBahan}\"? Data nutrisi dan resep di dalamnya juga akan terhapus.",
+                            positiveLabel = "Hapus",
+                        ) {
+                            deleteHubItem(data)
+                        }
                     }
                 }
             }
+            .setNegativeButton("Batal", null)
+            .show()
     }
 
-    private fun theme() {
-        if (intent.getStringExtra("jkAnak") != "Laki-Laki") {
-            binding.main.setBackgroundColor(
-                ContextCompat.getColor(
-                    this,
-                    R.color.bgCewe
-                )
-            )
-            binding.back.setCardBackgroundColor(
-                ContextCompat.getColor(
-                    this,
-                    R.color.pink
-                )
-            )
-
-            binding.title.setTextColor(
-                ContextCompat.getColor(
-                    this,
-                    R.color.pink
-                )
-            )
-
-            binding.fab.backgroundTintList =
-                AppCompatResources.getColorStateList(this, R.color.lightPink)
+    private fun deleteHubItem(data: HUB) {
+        lifecycleScope.launch {
+            try {
+                ApiClient.getService(this@HubActivity).deleteHubItem(data.id)
+                Toast.makeText(
+                    this@HubActivity,
+                    "Data Berhasil Dihapus!",
+                    Toast.LENGTH_SHORT
+                ).show()
+                loadHubItems()
+            } catch (e: Exception) {
+                Log.e("HubActivity", "Failed to delete HUB item", e)
+                Toast.makeText(
+                    this@HubActivity,
+                    ApiClient.extractErrorMessage(e, "Data Gagal Dihapus!"),
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
         }
     }
 
-    override fun onBackPressed() {
-        super.onBackPressed()
-        finish()
+    @SuppressLint("NotifyDataSetChanged")
+    private fun loadHubItems() {
+        if (listHub.isEmpty()) {
+            binding.progressBar.visibility = View.VISIBLE
+        }
+        binding.emptyState.visibility = View.GONE
+        lifecycleScope.launch {
+            try {
+                val items = ApiClient.getService(this@HubActivity).listHubItems().items
+                listHub.clear()
+                listHub.addAll(items.map { it.toHub() })
+                hubAdapter.notifyDataSetChanged()
+                binding.emptyState.visibility = if (listHub.isEmpty()) View.VISIBLE else View.GONE
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.e("HubActivity", "Failed to load HUB items", e)
+                Toast.makeText(
+                    this@HubActivity,
+                    ApiClient.extractErrorMessage(e, "Gagal memuat data HUB"),
+                    Toast.LENGTH_SHORT
+                ).show()
+                binding.emptyState.visibility = if (listHub.isEmpty()) View.VISIBLE else View.GONE
+            } finally {
+                binding.progressBar.visibility = View.GONE
+            }
+        }
+    }
+
+    private fun applyTheme() {
+        binding.main.setBackgroundColor(palette.bgColor(this))
+        binding.back.setCardBackgroundColor(palette.darkColor(this))
+        binding.title.setTextColor(palette.headerTextColor(this))
+        binding.emptyState.setTextColor(palette.darkHintColor(this))
+        binding.fab.backgroundTintList = palette.colorStateList(this, palette.primary)
     }
 }

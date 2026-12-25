@@ -23,9 +23,6 @@
         android:theme="@style/Theme.SKIDOTrack"
         tools:targetApi="34">
         <activity
-            android:name=".activities.PrivacyPolicyActivity"
-            android:exported="false" />
-        <activity
             android:name=".activities.EditHubActivity"
             android:exported="false" />
         <activity
@@ -39,7 +36,8 @@
             android:exported="false" />
         <activity
             android:name=".activities.SplashActivity"
-            android:exported="true">
+            android:exported="true"
+            android:theme="@style/Theme.SKIDOTrack.Splash">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
@@ -87,6 +85,9 @@
             android:exported="false" />
         <activity
             android:name=".activities.MasukActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activities.ForgotPasswordActivity"
             android:exported="false" />
         <activity
             android:name=".activities.DataAnakActivity"

@@ -1,203 +1,203 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bgCowo"
-    android:orientation="vertical"
+    android:background="@color/bgDefault"
+    android:fillViewport="true"
     tools:context=".activities.PengaturanAkunActivity">
-
-    <androidx.cardview.widget.CardView
-        android:id="@+id/back"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="15dp"
-        android:layout_marginTop="15dp"
-        app:cardBackgroundColor="@color/darkBlue"
-        app:cardCornerRadius="100dp"
-        app:cardElevation="0dp">
-
-        <ImageView
-            android:layout_width="35dp"
-            android:layout_height="35dp"
-            android:src="@drawable/app_back"
-            app:tint="@color/white" />
-
-    </androidx.cardview.widget.CardView>
-
-    <TextView
-        android:id="@+id/tvPengaturan"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="30dp"
-        android:fontFamily="@font/poppinsextra"
-        android:includeFontPadding="false"
-        android:text="Pengaturan Akun"
-        android:textAlignment="center"
-        android:textColor="@color/darkBlue"
-        android:textSize="20sp" />
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_marginStart="30dp"
-        android:layout_marginEnd="30dp"
-        android:orientation="vertical">
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="32dp">
 
-        <LinearLayout
-            android:id="@+id/unggahFoto"
+        <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:padding="10dp">
+            android:padding="15dp">
 
-            <com.google.android.material.imageview.ShapeableImageView
-                android:id="@+id/foto"
-                android:layout_width="70dp"
-                android:layout_height="70dp"
-                android:scaleType="centerCrop"
-                app:shapeAppearanceOverlay="@style/circle" />
-
-            <TextView
-                android:id="@+id/tvFoto"
+            <androidx.cardview.widget.CardView
+                android:id="@+id/back"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center_vertical"
-                android:layout_marginStart="20dp"
-                android:alpha="0.75"
-                android:fontFamily="@font/poppinssemibold"
+                android:layout_alignParentStart="true"
+                android:layout_centerVertical="true"
+                app:cardBackgroundColor="@color/darkBrown"
+                app:cardCornerRadius="100dp"
+                app:cardElevation="0dp">
+
+                <ImageView
+                    android:layout_width="35dp"
+                    android:layout_height="35dp"
+                    android:padding="4dp"
+                    android:src="@drawable/app_back"
+                    app:tint="@color/white"
+                    tools:ignore="ContentDescription" />
+
+            </androidx.cardview.widget.CardView>
+
+            <TextView
+                android:id="@+id/tvPengaturan"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:fontFamily="@font/poppinsextra"
                 android:includeFontPadding="false"
-                android:text="Unggah Foto Profil Anda"
-                android:textColor="@color/darkBlue"
+                android:text="Pengaturan Akun"
+                android:textColor="@color/darkBrown"
+                android:textSize="20sp" />
+        </RelativeLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="28dp"
+            android:layout_marginEnd="28dp"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:id="@+id/unggahFoto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="8dp">
+
+                <com.google.android.material.imageview.ShapeableImageView
+                    android:id="@+id/foto"
+                    android:layout_width="70dp"
+                    android:layout_height="70dp"
+                    android:background="@color/white"
+                    android:padding="14dp"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/app_person"
+                    app:shapeAppearanceOverlay="@style/circle"
+                    app:tint="@color/brown" />
+
+                <TextView
+                    android:id="@+id/tvFoto"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:fontFamily="@font/poppinssemibold"
+                    android:includeFontPadding="false"
+                    android:text="Ubah Foto Profil Anda"
+                    android:textColor="@color/darkBrown"
+                    android:textSize="14sp" />
+
+            </LinearLayout>
+
+            <EditText
+                android:id="@+id/email"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="16dp"
+                android:drawableStart="@drawable/app_email"
+                android:drawablePadding="8dp"
+                android:fontFamily="@font/poppinssemibold"
+                android:hint="Alamat Email"
+                android:includeFontPadding="false"
+                android:inputType="textEmailAddress"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:textCursorDrawable="@null"
                 android:textSize="14sp" />
 
+            <EditText
+                android:id="@+id/dataNama"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="16dp"
+                android:drawableStart="@drawable/app_person"
+                android:drawablePadding="8dp"
+                android:fontFamily="@font/poppinssemibold"
+                android:hint="Nama Lengkap"
+                android:includeFontPadding="false"
+                android:inputType="textPersonName"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:textCursorDrawable="@null"
+                android:textSize="14sp" />
+
+            <EditText
+                android:id="@+id/noHp"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="16dp"
+                android:drawableStart="@drawable/profil_nomor"
+                android:drawablePadding="8dp"
+                android:fontFamily="@font/poppinssemibold"
+                android:hint="Nomor Telepon"
+                android:includeFontPadding="false"
+                android:inputType="phone"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:textCursorDrawable="@null"
+                android:textSize="14sp" />
+
+            <EditText
+                android:id="@+id/alamat"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="16dp"
+                android:drawableStart="@drawable/isi_data_location"
+                android:drawablePadding="8dp"
+                android:fontFamily="@font/poppinssemibold"
+                android:hint="Alamat"
+                android:includeFontPadding="false"
+                android:inputType="textPostalAddress"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:textCursorDrawable="@null"
+                android:textSize="14sp" />
+
+            <EditText
+                android:id="@+id/pekerjaan"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="16dp"
+                android:drawableStart="@drawable/isi_data_work"
+                android:drawablePadding="8dp"
+                android:fontFamily="@font/poppinssemibold"
+                android:hint="Pekerjaan"
+                android:includeFontPadding="false"
+                android:inputType="text"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:textCursorDrawable="@null"
+                android:textSize="14sp" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnSimpanData"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_gravity="center"
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="24dp"
+                android:layout_marginEnd="24dp"
+                android:layout_marginBottom="12dp"
+                android:fontFamily="@font/poppinssemibold"
+                android:includeFontPadding="false"
+                android:text="Simpan Data"
+                android:textColor="@color/white"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/hapusAkun"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:fontFamily="@font/poppinsextra"
+                android:includeFontPadding="false"
+                android:padding="10dp"
+                android:text="@string/hapus_akun"
+                android:textColor="@color/red"
+                android:textSize="15sp" />
+
         </LinearLayout>
-
-        <EditText
-            android:id="@+id/email"
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:layout_marginTop="20dp"
-            android:background="@drawable/profil_input_cowo"
-            android:drawableStart="@drawable/app_email"
-            android:drawablePadding="5dp"
-            android:drawableTint="@color/darkBlue"
-            android:enabled="false"
-            android:fontFamily="@font/poppinssemibold"
-            android:hint="Alamat Email"
-            android:includeFontPadding="false"
-            android:inputType="textEmailAddress"
-            android:paddingStart="5dp"
-            android:textColor="@color/darkBlue"
-            android:textColorHint="@color/darkBlue70"
-            android:textCursorDrawable="@null"
-            android:textSize="14sp" />
-
-        <EditText
-            android:id="@+id/dataNama"
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:layout_marginTop="20dp"
-            android:background="@drawable/profil_input_cowo"
-            android:drawableStart="@drawable/app_person"
-            android:drawablePadding="5dp"
-            android:drawableTint="@color/darkBlue"
-            android:fontFamily="@font/poppinssemibold"
-            android:hint="Nama Lengkap"
-            android:includeFontPadding="false"
-            android:inputType="text"
-            android:paddingStart="5dp"
-            android:textColor="@color/darkBlue"
-            android:textColorHint="@color/darkBlue70"
-            android:textCursorDrawable="@null"
-            android:textSize="14sp" />
-
-        <EditText
-            android:id="@+id/noHp"
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:layout_marginTop="20dp"
-            android:background="@drawable/profil_input_cowo"
-            android:drawableStart="@drawable/profil_nomor"
-            android:drawablePadding="5dp"
-            android:drawableTint="@color/darkBlue"
-            android:fontFamily="@font/poppinssemibold"
-            android:hint="Nomor Telepon"
-            android:includeFontPadding="false"
-            android:inputType="number"
-            android:paddingStart="5dp"
-            android:textColor="@color/darkBlue"
-            android:textColorHint="@color/darkBlue70"
-            android:textCursorDrawable="@null"
-            android:textSize="14sp" />
-
-        <EditText
-            android:id="@+id/alamat"
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:layout_marginTop="20dp"
-            android:background="@drawable/profil_input_cowo"
-            android:drawableStart="@drawable/isi_data_location"
-            android:drawablePadding="5dp"
-            android:drawableTint="@color/darkBlue"
-            android:fontFamily="@font/poppinssemibold"
-            android:hint="Alamat"
-            android:includeFontPadding="false"
-            android:inputType="textLongMessage"
-            android:paddingStart="5dp"
-            android:textColor="@color/darkBlue"
-            android:textColorHint="@color/darkBlue70"
-            android:textCursorDrawable="@null"
-            android:textSize="14sp" />
-
-        <EditText
-            android:id="@+id/pekerjaan"
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:layout_marginTop="20dp"
-            android:background="@drawable/profil_input_cowo"
-            android:drawableStart="@drawable/isi_data_work"
-            android:drawablePadding="5dp"
-            android:drawableTint="@color/darkBlue"
-            android:fontFamily="@font/poppinssemibold"
-            android:hint="Pekerjaan"
-            android:includeFontPadding="false"
-            android:inputType="text"
-            android:paddingStart="5dp"
-            android:textColor="@color/darkBlue"
-            android:textColorHint="@color/darkBlue70"
-            android:textCursorDrawable="@null"
-            android:textSize="14sp" />
-
-        <Button
-            android:id="@+id/btnSimpanData"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:layout_marginTop="20dp"
-            android:layout_marginBottom="5dp"
-            android:background="@drawable/profil_button_cowo"
-            android:fontFamily="@font/poppinssemibold"
-            android:hint="Simpan Data"
-            android:includeFontPadding="false"
-            android:paddingStart="10dp"
-            android:paddingEnd="10dp"
-            android:textColorHint="@color/white"
-            android:textSize="14sp" />
-
-        <TextView
-            android:id="@+id/hapusAkun"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:fontFamily="@font/poppinsextra"
-            android:includeFontPadding="false"
-            android:padding="5dp"
-            android:text="@string/hapus_akun"
-            android:textColor="@color/red"
-            android:textSize="16sp" />
-
     </LinearLayout>
-</LinearLayout>
+</ScrollView>

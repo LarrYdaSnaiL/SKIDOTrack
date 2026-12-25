@@ -2,43 +2,40 @@ package com.skidotrack.skidotrack.activities
 
 import android.content.Intent
 import android.os.Bundle
-import android.util.Log
 import androidx.appcompat.app.AppCompatActivity
-import com.google.firebase.Firebase
-import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.firestore.firestore
 import com.skidotrack.skidotrack.databinding.ActivityMainBinding
+import com.skidotrack.skidotrack.network.SessionManager
+import com.skidotrack.skidotrack.ui.AppTheme
+import com.skidotrack.skidotrack.ui.AppThemeMode
 
 class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
-
-    private var auth = FirebaseAuth.getInstance()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        if (auth.currentUser != null) {
-            val intent = Intent(this, DataAnakActivity::class.java)
-            startActivity(intent)
+        val session = SessionManager(this)
+        if (session.isLoggedIn()) {
+            val nextIntent = when {
+                !session.isUser() -> Intent(this, HomeAdminActivity::class.java).also {
+                    AppTheme.putThemeExtra(it, AppThemeMode.NEUTRAL)
+                }
+                !session.isCheck() -> Intent(this, IsiDataActivity::class.java)
+                else -> Intent(this, DataAnakActivity::class.java)
+            }
+            startActivity(nextIntent)
             finish()
+            return
         }
 
         binding.btnLogin.setOnClickListener {
-            val intent = Intent(this, MasukActivity::class.java)
-            startActivity(intent)
-            finish()
+            startActivity(Intent(this, MasukActivity::class.java))
         }
 
         binding.btnDaftar.setOnClickListener {
-            val intent = Intent(this, DaftarActivity::class.java)
-            startActivity(intent)
-            finish()
+            startActivity(Intent(this, DaftarActivity::class.java))
         }
-    }
-
-    override fun onBackPressed() {
-        //        Do Nothing
     }
 }
